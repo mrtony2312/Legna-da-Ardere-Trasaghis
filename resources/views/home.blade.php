@@ -40,7 +40,7 @@
 																								
 												
 																									<div class="motta-slide__title">Pellet di legno</div>
-																									<div class="motta-slide__description">Su pallet, pronta consegna</div>
+																									<div class="motta-slide__description">Su pallet, consegna in Italia</div>
 												
 																								<div class="motta-slide-button ">
 													<a href="{{ route('category', 'pellet-di-legno') }}" class="motta-button motta-button-primary motta-button--medium  motta-button--base "><span class="motta-button__text">Acquista ora</span></a>																									</div>

@@ -12,7 +12,7 @@
 			<div class="contact-intro">
 				<p><strong>Siamo qui per te</strong></p>
 				<p>Hai domande sui nostri prodotti, sul tuo ordine, sulle condizioni di consegna oppure hai bisogno di una consulenza personalizzata?</p>
-				<p>Il team di Legna da Ardere Trasaghis è a tua disposizione. Supportiamo clienti privati e aziende per legna da ardere, pellet e bombole GPL.</p>
+				<p>Il team di Legna da Ardere Trasaghis è a tua disposizione. Supportiamo clienti privati e aziende per i prodotti in vendita sul negozio: legna da ardere, pellet, bricchetti e stufe a pellet.</p>
 				<p>Il negozio è gestito da LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC, società in nome collettivo. Puoi chiamarci o scrivere tramite il modulo: un indirizzo e-mail commerciale non è ancora pubblicato.</p>
 			</div>
 
