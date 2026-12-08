@@ -9,17 +9,26 @@
 @php
     $homeCartCount = (int) ($cartCount ?? collect(session('cart', []))->sum());
     $fashionSlides = [
-        ['image' => asset('images/hero-legna.jpg'), 'tag' => 'Legna da Ardere Trasaghis', 'title' => 'Calore per la tua casa', 'text' => 'Legna da ardere, bricchetti, pellet e stufe a pellet. Consegna gratuita in tutta l’Italia, in 2–4 giorni lavorativi.', 'href' => route('category', 'legna-da-ardere'), 'label' => 'Scopri la legna'],
-        ['image' => asset('wp-content/uploads/2026/08/slider-934274-43347-44704.jpg'), 'tag' => 'Pellet di legno', 'title' => 'Pellet su pallet', 'text' => 'Pellet per stufe e caldaie, consegnati su pallet in tutta l’Italia.', 'href' => route('category', 'pellet-di-legno'), 'label' => 'Vedi i pellet'],
-        ['image' => asset('wp-content/uploads/2026/05/slider-zermatt-pellets-2.jpg'), 'tag' => 'Consegna in Italia', 'title' => 'Calore, anche fuori casa', 'text' => 'Legna, bricchetti, pellet e stufe a pellet, consegnati in tutta l’Italia.', 'href' => route('shop'), 'label' => 'Tutti i prodotti'],
+        ['image' => asset('images/home/cat-legna.webp'), 'width' => 2048, 'height' => 2048, 'tag' => 'Legna da Ardere Trasaghis', 'title' => 'Calore per la tua casa', 'text' => 'Legna da ardere, bricchetti, pellet e stufe a pellet. Consegna gratuita in tutta l’Italia, in 2–4 giorni lavorativi.', 'href' => route('category', 'legna-da-ardere'), 'label' => 'Scopri la legna'],
+        ['image' => asset('wp-content/uploads/2026/08/slider-934274-43347-44704.jpg'), 'width' => 1920, 'height' => 750, 'tag' => 'Pellet di legno', 'title' => 'Pellet su pallet', 'text' => 'Pellet per stufe e caldaie, consegnati su pallet in tutta l’Italia.', 'href' => route('category', 'pellet-di-legno'), 'label' => 'Vedi i pellet'],
+        ['image' => asset('wp-content/uploads/2026/05/slider-zermatt-pellets-2.jpg'), 'width' => 1800, 'height' => 1000, 'tag' => 'Consegna in Italia', 'title' => 'Calore, anche fuori casa', 'text' => 'Legna, bricchetti, pellet e stufe a pellet, consegnati in tutta l’Italia.', 'href' => route('shop'), 'label' => 'Tutti i prodotti'],
     ];
-    $allProducts = collect($homeRails)->flatMap(fn (array $rail) => $rail['products']->take(2));
+    $flowProducts = collect();
+    foreach (range(0, 3) as $flowIndex) {
+        foreach ($homeRails as $rail) {
+            $flowProduct = $rail['products'][$flowIndex] ?? null;
+            if ($flowProduct) {
+                $flowProducts->push(['product' => $flowProduct, 'category' => $rail['title']]);
+            }
+        }
+    }
+    $allProducts = collect($homeRails)->flatMap(fn (array $rail) => $rail['products']->take(1))->take(4);
     $panels = array_merge(
         [['key' => 'tutti', 'title' => 'Tutti', 'products' => $allProducts]],
         collect($homeRails)->map(fn (array $rail) => [
             'key' => $rail['slug'],
             'title' => $rail['title'],
-            'products' => $rail['products'],
+            'products' => $rail['products']->take(4),
         ])->all()
     );
 @endphp
@@ -35,8 +44,8 @@ body.home #site-content { margin:0; padding:0; }
 #fx button { font-family:inherit; min-width:0 !important; width:auto; padding:0; background:transparent; border:0; color:inherit; box-shadow:none; }
 .fx-top { background:#000; color:#fff; text-align:center; font-size:12px; letter-spacing:.04em; padding:10px 16px; }
 .fx-head { background:#fff; border-bottom:1px solid var(--line); position:relative; z-index:20; }
-.fx-head__row { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; max-width:1440px; margin:0 auto; padding:18px 28px 8px; }
-.fx-logo img { display:block; width:150px; height:auto; margin:0 auto; }
+.fx-head__row { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; max-width:1440px; margin:0 auto; padding:8px 28px 2px; }
+.fx-logo img { display:block; width:84px; height:auto; margin:0 auto; }
 .fx-iconbtn, .fx-icons a { position:relative; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; color:#1A1A1A; text-decoration:none; cursor:pointer; }
 .fx-icons { display:flex; justify-content:flex-end; align-items:center; gap:4px; }
 .fx-icons b { position:absolute; top:2px; right:0; min-width:16px; height:16px; padding:0 4px; border-radius:99px; background:#000; color:#fff; font-size:10px; line-height:16px; text-align:center; }
@@ -44,10 +53,11 @@ body.home #site-content { margin:0; padding:0; }
 .fx-search.is-on { display:flex; }
 .fx-search input { flex:1; height:44px; border:1px solid var(--line); padding:0 14px; font:inherit; font-size:14px; }
 #fx .fx-search button { height:44px; padding:0 18px; background:#1A1A1A; color:#fff; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
-.fx-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 28px; max-width:1440px; margin:0 auto; padding:8px 20px 16px; }
-.fx-nav a { color:#1A1A1A; text-decoration:none; font-size:14px; font-weight:500; padding:8px 0; border-bottom:1px solid transparent; }
+.fx-nav { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:4px 22px; max-width:1440px; margin:0 auto; padding:2px 20px 10px; }
+.fx-nav a { color:#1A1A1A; text-decoration:none; font-size:13px; font-weight:500; padding:6px 0; border-bottom:1px solid transparent; }
 .fx-nav a:hover, .fx-nav a.is-on { border-bottom-color:#1A1A1A; }
-.fx-hero { position:relative; min-height:78vh; display:flex; align-items:center; background:#1A1A1A center/cover no-repeat; }
+.fx-hero { position:relative; min-height:78vh; display:flex; align-items:center; overflow:hidden; background:#1A1A1A; }
+.fx-hero__img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
 .fx-hero__shade { position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.12) 70%); }
 .fx-hero__inner { position:relative; z-index:1; max-width:640px; padding:72px 8vw; color:#fff; }
 .fx-hero__tag { margin:0 0 14px; font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
@@ -67,10 +77,10 @@ body.home #site-content { margin:0; padding:0; }
 #fx .fx-tabs button.is-on { border-bottom-color:#1A1A1A; }
 .fx-panel { display:none; }
 .fx-panel.is-on { display:block; }
-.fx-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+.fx-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:22px; max-width:920px; margin:0 auto; }
 .fx-card { min-width:0; }
-.fx-card__media { display:block; aspect-ratio:1 / 1.05; background:#fff; overflow:hidden; }
-#fx .fx-card__media img { width:100%; height:100%; object-fit:contain; object-position:center; display:block; background:#fff; }
+.fx-card__media { display:flex; align-items:center; justify-content:center; aspect-ratio:1 / 1.05; background:#fff; overflow:hidden; }
+#fx .fx-card__media img { width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; object-position:center; display:block; background:#fff; }
 .fx-card__cart { margin-top:12px; }
 #fx .fx-card__cart button { width:100%; min-width:0; height:42px; padding:0 12px; border:0; background:#1A1A1A; color:#fff; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
 #fx .fx-card__cart button:disabled { background:#b9b9b9; cursor:default; }
@@ -81,15 +91,26 @@ body.home #site-content { margin:0; padding:0; }
 .fx-dark .fx-kicker, .fx-dark .fx-lead { color:rgba(255,255,255,.72); }
 .fx-dark h2 { color:#fff; }
 .fx-dark .fx-kicker { color:#F4C7A4; }
-.fx-mosaic { max-width:1100px; margin:36px auto 0; display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; }
-.fx-mosaic a { position:relative; display:block; overflow:hidden; background:#fff; color:#fff; text-decoration:none; }
-.fx-mosaic img { display:block; width:100%; height:340px; object-fit:contain; background:#fff; }
-.fx-mosaic a.is-photo { background:#1A1A1A; }
-.fx-mosaic a.is-photo img { object-fit:cover; background:#1A1A1A; }
-.fx-mosaic span { position:absolute; left:0; right:0; bottom:0; padding:28px 14px 14px; background:linear-gradient(transparent, rgba(0,0,0,.72)); font-size:15px; font-weight:600; }
+.fx-flow { position:relative; margin:36px -28px 8px; }
+.fx-flow__viewport { overflow:hidden; }
+.fx-flow__track { display:flex; gap:16px; width:max-content; }
+.fx-flow__card { flex:none; width:260px; display:flex; flex-direction:column; background:#fff; color:#1A1A1A; text-decoration:none; }
+.fx-flow__media { display:flex; align-items:center; justify-content:center; height:220px; background:#fff; }
+.fx-flow__media img { display:block; max-width:86%; max-height:86%; width:auto; height:auto; object-fit:contain; }
+.fx-flow__body { display:block; padding:14px 14px 16px; }
+.fx-flow__body em { display:block; color:#8A6230; font-style:normal; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.fx-flow__body strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.7em; margin-top:6px; font-size:15px; font-weight:500; line-height:1.35; }
+.fx-flow__body b { display:block; margin-top:8px; font-size:15px; }
+#fx .fx-flow__btn { position:absolute; top:96px; z-index:2; width:40px; height:40px; border-radius:50%; background:#fff; color:#1A1A1A; box-shadow:0 2px 10px rgba(0,0,0,.18); cursor:pointer; font-size:22px; line-height:1; }
+.fx-flow__btn--prev { left:12px; }
+.fx-flow__btn--next { right:12px; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-flow__viewport { overflow-x:auto; }
+}
 .fx-split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; max-width:1440px; margin:0 auto; padding:72px 28px; }
 .fx-split h2, .fx-split .fx-kicker { text-align:left; }
-.fx-split__photo { min-height:520px; background:#eee center/cover no-repeat; }
+.fx-split__photo { overflow:hidden; background:#f3f0ea; }
+.fx-split__photo img { display:block; width:100%; height:auto; object-fit:cover; object-position:center; }
 .fx-lines { margin:24px 0 0; padding:0; list-style:none; }
 .fx-lines a { display:grid; grid-template-columns:42px 1fr auto; gap:12px; align-items:center; padding:16px 0; border-top:1px solid var(--line); text-decoration:none; }
 .fx-lines li:last-child a { border-bottom:1px solid var(--line); }
@@ -102,20 +123,32 @@ body.home #site-content { margin:0; padding:0; }
 .fx-perk strong { display:block; font-size:16px; font-weight:600; }
 .fx-perk span { display:block; color:var(--muted); font-size:13px; line-height:1.4; }
 @media (max-width: 980px) {
-  .fx-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-  .fx-split, .fx-mosaic, .fx-perks { grid-template-columns:1fr 1fr; }
-  .fx-split__photo { min-height:320px; }
+  .fx-split, .fx-perks { grid-template-columns:1fr 1fr; }
 }
 @media (max-width: 680px) {
-  .fx-head__row { grid-template-columns:auto 1fr auto; }
-  .fx-logo { grid-column:1 / -1; grid-row:1; }
-  .fx-head__row > div:first-child { grid-row:2; }
-  .fx-icons { grid-row:2; }
-  .fx-nav { justify-content:flex-start; flex-wrap:nowrap; overflow:auto; gap:18px; padding-bottom:12px; }
-  .fx-nav a { white-space:nowrap; }
-  .fx-split, .fx-mosaic, .fx-perks { grid-template-columns:1fr; }
+  body.home { padding-bottom:64px; }
+  .fx-top { font-size:11px; line-height:1.4; padding:8px 12px; }
+  .fx-head__row { grid-template-columns:auto 1fr auto; align-items:center; gap:4px; padding:6px 12px 0; }
+  .fx-logo { grid-column:2; grid-row:1; }
+  .fx-logo img, body.home img[src*="logo-trasaghis.png"] { width:52px !important; height:auto !important; }
+  .fx-head__row > div:first-child { grid-column:1; grid-row:1; }
+  .fx-icons { grid-column:3; grid-row:1; gap:0; }
+  .fx-iconbtn, .fx-icons a { width:34px; height:34px; }
+  .fx-nav { justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; gap:16px; padding:2px 12px 8px; }
+  .fx-nav::-webkit-scrollbar { display:none; }
+  .fx-nav a { white-space:nowrap; font-size:12px; padding:8px 0; }
+  .fx-section { padding:40px 16px; }
+  .fx-grid { gap:12px; }
+  .fx-card h3 { font-size:13px; }
+  #fx .fx-card__cart button { height:36px; font-size:10px; letter-spacing:.04em; }
+  .fx-dark { padding:40px 16px 28px; }
+  .fx-flow { margin:28px -16px 4px; }
+  #fx .fx-flow__btn { width:32px; height:32px; top:78px; font-size:18px; }
+  .fx-split, .fx-perks { grid-template-columns:1fr; }
+  .fx-split { gap:24px; padding:40px 16px; }
   .fx-hero { min-height:70vh; }
-  .fx-grid { grid-template-columns:1fr 1fr; gap:10px; }
+  .fx-hero__inner { padding:48px 24px; }
+  .fx-flow__card { width:220px; }
 }
 </style>
 
@@ -128,7 +161,7 @@ body.home #site-content { margin:0; padding:0; }
                     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm6.2-1.3L21 21"/></svg>
                 </button>
             </div>
-            <a class="fx-logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-trasaghis.png') }}" alt="Legna da Ardere Trasaghis"></a>
+            <a class="fx-logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-trasaghis.png') }}" width="1024" height="682" alt="Legna da Ardere Trasaghis"></a>
             <div class="fx-icons">
                 <a href="{{ auth()->check() ? route('account') : route('login') }}" aria-label="Il mio account">
                     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></svg>
@@ -156,7 +189,8 @@ body.home #site-content { margin:0; padding:0; }
         </nav>
     </header>
 
-    <section class="fx-hero" data-hero style="background-image:url('{{ $fashionSlides[0]['image'] }}')">
+    <section class="fx-hero" data-hero>
+        <img class="fx-hero__img" data-hero-image src="{{ $fashionSlides[0]['image'] }}" width="{{ $fashionSlides[0]['width'] }}" height="{{ $fashionSlides[0]['height'] }}" alt="" fetchpriority="high" decoding="async">
         <div class="fx-hero__shade"></div>
         <div class="fx-hero__inner">
             <p class="fx-hero__tag">{{ $fashionSlides[0]['tag'] }}</p>
@@ -186,7 +220,7 @@ body.home #site-content { margin:0; padding:0; }
                     @foreach($panel['products'] as $product)
                         <article class="fx-card">
                             <a class="fx-card__media" href="{{ route('product', $product->slug) }}">
-                                <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
+                                <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" decoding="async">
                             </a>
                             <h3><a href="{{ route('product', $product->slug) }}">{{ $product->name }}</a></h3>
                             <div class="price"><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price, 2) }}</div>
@@ -213,16 +247,30 @@ body.home #site-content { margin:0; padding:0; }
         <h2>Il calore, scelto bene</h2>
         <p class="fx-lead">Dalla legna da ardere alle stufe a pellet, ogni prodotto è consegnato in Italia.</p>
         <div style="text-align:center;"><a class="fx-btn fx-btn--light" href="{{ route('shop') }}">Tutti i prodotti</a></div>
-        <div class="fx-mosaic">
-            <a class="is-photo" href="{{ route('category', 'legna-da-ardere') }}"><img src="{{ asset('images/hero-legna.jpg') }}" alt=""><span>Legna da ardere</span></a>
-            <a href="{{ route('category', 'bricchetti-di-legno') }}"><img src="{{ asset('wp-content/uploads/2026/06/BNA10-Nestro-XL-Red-Hartholz-3erBrikett-schraeg.webp') }}" alt=""><span>Bricchetti di legno</span></a>
-            <a class="is-photo" href="{{ route('category', 'pellet-di-legno') }}"><img src="{{ asset('wp-content/uploads/2026/08/slider-934274-43347-44704.jpg') }}" alt=""><span>Pellet di legno</span></a>
-            <a href="{{ route('category', 'stufe-a-pellet') }}"><img src="{{ asset('wp-content/uploads/2026/05/ID_191098_orig.jpg') }}" alt=""><span>Stufe a pellet</span></a>
+        <div class="fx-flow" data-flow>
+            <button type="button" class="fx-flow__btn fx-flow__btn--prev" data-flow-prev aria-label="Prodotti precedenti">‹</button>
+            <div class="fx-flow__viewport">
+                <div class="fx-flow__track" data-flow-track>
+                    @foreach([false, true] as $flowCopy)
+                        @foreach($flowProducts as $item)
+                            <a class="fx-flow__card" href="{{ route('product', $item['product']->slug) }}" @if($flowCopy) aria-hidden="true" tabindex="-1" @endif>
+                                <span class="fx-flow__media"><img src="{{ $item['product']->imageUrl() }}" alt="{{ $flowCopy ? '' : $item['product']->name }}" decoding="async"></span>
+                                <span class="fx-flow__body">
+                                    <em>{{ $item['category'] }}</em>
+                                    <strong>{{ $item['product']->name }}</strong>
+                                    <b>&euro;{{ number_format($item['product']->price, 2) }}</b>
+                                </span>
+                            </a>
+                        @endforeach
+                    @endforeach
+                </div>
+            </div>
+            <button type="button" class="fx-flow__btn fx-flow__btn--next" data-flow-next aria-label="Prodotti successivi">›</button>
         </div>
     </section>
 
     <section class="fx-split">
-        <div class="fx-split__photo" style="background-image:url('{{ asset('images/hero-legna.jpg') }}')"></div>
+        <div class="fx-split__photo"><img src="{{ asset('images/home/scegliere-legna.jpg') }}" width="1024" height="768" alt="Magazzino Legna da Ardere Trasaghis" decoding="async"></div>
         <div>
             <p class="fx-kicker">Come scegliere</p>
             <h2>Un prodotto per ogni stufa</h2>
@@ -255,7 +303,8 @@ const hero = document.querySelector('[data-hero]');
 const dots = [...document.querySelectorAll('[data-hero-dot]')];
 function showSlide(index) {
     const slide = slides[index];
-    hero.style.backgroundImage = "url('" + slide.image + "')";
+    const image = hero.querySelector('[data-hero-image]');
+    image.src = slide.image;
     hero.querySelector('.fx-hero__tag').textContent = slide.tag;
     hero.querySelector('h1').textContent = slide.title;
     hero.querySelector('[data-hero-text]').textContent = slide.text;
@@ -274,6 +323,46 @@ searchOpen.addEventListener('click', () => {
         searchForm.querySelector('input').focus();
     }
 });
+const flow = document.querySelector('[data-flow]');
+if (flow) {
+    const track = flow.querySelector('[data-flow-track]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let offset = 0;
+    let paused = false;
+    let resumeTimer = 0;
+    const halfWidth = () => track.scrollWidth / 2;
+    const nudge = (direction) => {
+        paused = true;
+        window.clearTimeout(resumeTimer);
+        offset += direction * 276;
+        const half = halfWidth();
+        if (offset > 0) {
+            offset -= half;
+        }
+        if (-offset >= half) {
+            offset += half;
+        }
+        track.style.transform = 'translate3d(' + offset + 'px,0,0)';
+        resumeTimer = window.setTimeout(() => { paused = false; }, 1400);
+    };
+    flow.querySelector('[data-flow-prev]').addEventListener('click', () => nudge(1));
+    flow.querySelector('[data-flow-next]').addEventListener('click', () => nudge(-1));
+    flow.addEventListener('mouseenter', () => { paused = true; });
+    flow.addEventListener('mouseleave', () => { paused = false; });
+    flow.addEventListener('focusin', () => { paused = true; });
+    flow.addEventListener('focusout', () => { paused = false; });
+    const tick = () => {
+        if (!paused && !reduced) {
+            offset -= 0.55;
+            if (-offset >= halfWidth()) {
+                offset += halfWidth();
+            }
+            track.style.transform = 'translate3d(' + offset + 'px,0,0)';
+        }
+        requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+}
 document.querySelectorAll('[data-tab]').forEach((tab) => {
     tab.addEventListener('click', () => {
         document.querySelectorAll('[data-tab]').forEach((item) => item.classList.toggle('is-on', item === tab));

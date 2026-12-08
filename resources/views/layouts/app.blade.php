@@ -617,7 +617,7 @@
         }
 
         .site-header__desktop .header-main {
-            min-height: 112px;
+            min-height: 72px;
         }
 
         .site-header__desktop .header-main .header-items,
@@ -630,18 +630,18 @@
         .header-logo>a svg {
             display: block;
             width: auto !important;
-            height: 96px !important;
-            max-width: 168px !important;
-            max-height: 96px !important;
+            height: 58px !important;
+            max-width: 104px !important;
+            max-height: 58px !important;
             object-fit: contain;
         }
 
         .site-header__mobile .header-logo>a img,
         .site-header__mobile .header-logo>a svg {
             width: auto !important;
-            height: 64px !important;
-            max-width: 112px !important;
-            max-height: 64px !important;
+            height: 44px !important;
+            max-width: 78px !important;
+            max-height: 44px !important;
             object-fit: contain;
         }
 
@@ -1776,7 +1776,7 @@
                                 <div>
 
                                     <img src="{{ asset('images/logo-trasaghis.png') }}" alt="Legna da Ardere Trasaghis"
-                                        style="width:min(240px, 70vw);height:auto;max-width:100%;margin-bottom:12px;">
+                                        style="width:110px;height:auto;max-width:100%;margin-bottom:12px;">
 
                                     <div style="font-size:14px;line-height:1.55;">
 
@@ -2192,7 +2192,7 @@
                                 <div>
 
                                     <img src="{{ asset('images/logo-trasaghis.png') }}" alt="Legna da Ardere Trasaghis"
-                                        style="width:min(240px, 70vw);height:auto;max-width:100%;margin-bottom:12px;">
+                                        style="width:110px;height:auto;max-width:100%;margin-bottom:12px;">
 
                                     <div style="font-size:14px;line-height:1.55;">
 
