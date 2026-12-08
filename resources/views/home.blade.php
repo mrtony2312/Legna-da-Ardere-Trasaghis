@@ -40,26 +40,29 @@ body.home { background:#fff; }
 .sbh-home { --sbh-green:#6FA33F; --sbh-green-dark:#3E5C2E; --sbh-cream:#FBF7F1; --sbh-ink:#241C16; margin:0 auto 48px; max-width:1280px; padding:0 16px; }
 .sbh-more { display:flex; justify-content:center; margin:-8px 0 28px; }
 .sbh-more a { display:inline-flex; align-items:center; height:44px; padding:0 18px; border:1px solid #E4D6C5; border-radius:999px; color:#241C16; text-decoration:none; font-weight:700; }
-.sbh-rails { background:#FBF7F1; margin:8px -16px 28px; padding:28px 16px 8px; }
+.sbh-rails { width:100vw; margin:8px calc(50% - 50vw) 28px; padding:36px max(16px, calc(50vw - 640px)) 8px; background:#FBF7F1; box-sizing:border-box; }
 .sbh-block { margin:0 0 36px; }
-.sbh-block__head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin:0 0 14px; }
-.sbh-block__head p { margin:0; color:#6FA33F; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
-.sbh-block__head h2 { margin:4px 0 0; font-family:Georgia, "Times New Roman", serif; font-size:32px; font-weight:500; }
-.sbh-block__tools { display:flex; align-items:center; gap:10px; }
-.sbh-block__tools a { color:#7A4423; font-weight:700; text-decoration:none; white-space:nowrap; }
-.sbh-arrow { width:40px; height:40px; border:1px solid #E4D6C5; border-radius:50%; background:#fff; color:#241C16; font-size:20px; line-height:1; cursor:pointer; }
-.sbh-rail { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:4px; }
+.sbh-block__head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin:0 0 18px; }
+.sbh-block__head p { margin:0 0 6px; color:#7A4423; font-size:12.5px; letter-spacing:.8px; text-transform:uppercase; font-weight:700; }
+.sbh-block__head h2 { margin:0; font-family:Georgia, "Times New Roman", serif; font-size:30px; font-weight:500; line-height:1.2; }
+.sbh-block__tools { display:flex; align-items:center; gap:16px; flex:none; }
+.sbh-block__tools a { color:#7A4423; font-size:14.5px; font-weight:700; text-decoration:none; white-space:nowrap; }
+#sbh-home button.sbh-arrow { width:40px !important; min-width:40px !important; max-width:40px !important; height:40px !important; padding:0 !important; border:1px solid #D9C8B2 !important; border-radius:50% !important; background:#fff !important; color:#7A4423 !important; display:inline-flex !important; align-items:center; justify-content:center; cursor:pointer; line-height:0; }
+#sbh-home button.sbh-arrow svg { width:18px; height:18px; display:block; }
+.sbh-rail { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:4px; }
 .sbh-rail::-webkit-scrollbar { display:none; }
-.sbh-card { flex:0 0 calc((100% - 42px) / 4); scroll-snap-align:start; display:flex; flex-direction:column; min-height:100%; border:1px solid #E4D6C5; border-radius:16px; background:#fff; overflow:hidden; }
-.sbh-card img { display:block; width:100%; height:230px; object-fit:contain; background:#f7f4ef; }
-.sbh-card div { display:flex; flex-direction:column; flex:1; padding:14px 14px 16px; }
-.sbh-card h3 { margin:0 0 10px; min-height:4.05em; font-size:15px; line-height:1.35; font-weight:650; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-.sbh-card h3 a { color:#241C16; text-decoration:none; }
-.sbh-card .price { color:#3E5C2E; font-weight:700; font-size:18px; }
-.sbh-card .ship { margin:6px 0 12px; color:#4E463D; font-size:13px; }
+.sbh-card { flex:0 0 calc((100% - 54px) / 4); scroll-snap-align:start; display:flex; flex-direction:column; min-width:0; border:1px solid #E4D6C5; border-radius:14px; background:#fff; overflow:hidden; }
+.sbh-card__media { display:block; aspect-ratio:1 / 1; background:#FBF7F1; overflow:hidden; }
+#sbh-home .sbh-card__media img { display:block; width:100% !important; height:100% !important; max-width:none; object-fit:cover; }
+.sbh-card__body { display:flex; flex-direction:column; flex:1 1 auto; padding:14px 16px 16px; }
+#sbh-home .sbh-card h3 { margin:0 0 10px; min-height:0; font-size:16px; line-height:1.3; font-weight:650; }
+#sbh-home .sbh-card h3 a { color:#241C16; text-decoration:none; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.sbh-card .price { margin:0 0 8px; color:#3E5C2E; font-weight:700; font-size:19px; }
+.sbh-card .ship { display:flex; align-items:flex-start; gap:7px; margin:0 0 14px; color:#4E463D; font-size:12.5px; line-height:1.4; }
+.sbh-card .ship svg { flex:none; width:16px; height:16px; margin-top:1px; color:#7A4423; }
 .sbh-card form, .sbh-card .sbh-sold { margin-top:auto; }
-.sbh-card button { width:100%; height:42px; border:0; border-radius:999px; background:#6FA33F; color:#fff; font-weight:700; cursor:pointer; }
-.sbh-card button:disabled { background:#cfc8be; cursor:default; }
+#sbh-home .sbh-card button { width:100% !important; min-width:0 !important; height:auto !important; padding:12px 14px !important; border:0 !important; border-radius:999px !important; background:#6FA33F !important; color:#fff !important; font-size:14.5px; font-weight:700; cursor:pointer; }
+#sbh-home .sbh-card button:disabled { background:#cfc8be !important; cursor:default; }
 .sbh-advice { display:grid; grid-template-columns:1.3fr .7fr; gap:22px; align-items:center; margin:10px 0 28px; padding:28px; border-radius:18px; background:#FBF7F1; }
 .sbh-advice p { margin:8px 0 16px; color:#4E463D; }
 .sbh-advice h2 { margin:6px 0 0; font-family:Georgia, "Times New Roman", serif; font-size:32px; font-weight:500; }
@@ -122,13 +125,14 @@ body.home { background:#fff; }
   .sbh-hero__inner { padding:40px 22px; }
   .sbh-hero h1 { font-size:40px; }
   .sbh-cats, .sbh-showcase { grid-template-columns:1fr 1fr; }
-  .sbh-card { flex-basis:calc((100% - 14px) / 2); }
+  .sbh-card { flex-basis:calc((100% - 36px) / 3); }
   .sbh-perks, .sbh-values, .sbh-advice, .sbh-foot__inner { grid-template-columns:1fr; }
 }
 @media (max-width: 640px) {
   .sbh-account span { display:none; }
   .sbh-cats, .sbh-perks, .sbh-showcase, .sbh-values { grid-template-columns:1fr; }
-  .sbh-card { flex-basis:82%; }
+  .sbh-rails { padding-left:14px; padding-right:14px; }
+  .sbh-card { flex-basis:78%; }
   .sbh-block__tools a { display:none; }
   .sbh-cat { min-height:260px; }
 }
@@ -188,7 +192,7 @@ body.home { background:#fff; }
         <a class="sbh-track" href="{{ route('tracking-order') }}">Traccia ordine</a>
     </div>
 </header>
-<div class="sbh-home">
+<div class="sbh-home" id="sbh-home">
     <div class="sbh-frame">
         <section class="sbh-hero" style="background-image:url('{{ asset('images/hero-legna.jpg') }}')">
             <div class="sbh-hero__shade"></div>
@@ -273,18 +277,18 @@ body.home { background:#fff; }
         </div>
         <div class="sbh-block__tools">
             <a href="{{ route('category', $rail['slug']) }}">Vedi tutto →</a>
-            <button class="sbh-arrow" type="button" data-rail-dir="-1" aria-label="Prodotti precedenti">‹</button>
-            <button class="sbh-arrow" type="button" data-rail-dir="1" aria-label="Prodotti successivi">›</button>
+            <button class="sbh-arrow" type="button" data-rail-dir="-1" aria-label="Prodotti precedenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="sbh-arrow" type="button" data-rail-dir="1" aria-label="Prodotti successivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
     </div>
     <div class="sbh-rail">
         @foreach($rail['products'] as $product)
         <article class="sbh-card">
-            <a href="{{ route('product', $product->slug) }}"><img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}"></a>
-            <div>
+            <a class="sbh-card__media" href="{{ route('product', $product->slug) }}"><img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}"></a>
+            <div class="sbh-card__body">
                 <h3><a href="{{ route('product', $product->slug) }}">{{ $product->name }}</a></h3>
-                <div class="price">€ {{ number_format($product->price, 2, ',', '.') }}</div>
-                <p class="ship">Spedizione gratuita · consegna in 2–4 giorni</p>
+                <div class="price">{{ number_format($product->price, 2, ',', '.') }} €</div>
+                <p class="ship"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="7" width="13" height="9"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><span>Spedizione gratuita · consegna in 2–4 giorni</span></p>
                 @if($product->in_stock)
                 <form action="{{ route('cart.add', $product) }}" method="POST">
                     @csrf
@@ -307,7 +311,7 @@ document.querySelectorAll('[data-rail]').forEach((block) => {
     block.querySelectorAll('[data-rail-dir]').forEach((button) => {
         button.addEventListener('click', () => {
             const card = rail.querySelector('.sbh-card');
-            const step = card ? card.getBoundingClientRect().width + 14 : 280;
+            const step = card ? card.getBoundingClientRect().width + 18 : 280;
             rail.scrollBy({ left: Number(button.dataset.railDir) * step, behavior: 'smooth' });
         });
     });
