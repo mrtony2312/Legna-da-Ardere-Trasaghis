@@ -11,7 +11,7 @@
     $fashionSlides = [
         ['image' => asset('images/hero-legna.jpg'), 'tag' => 'Legna da Ardere Trasaghis', 'title' => 'Calore per la tua casa', 'text' => 'Legna da ardere, bricchetti, pellet e stufe a pellet. Consegna gratuita in tutta l’Italia, in 2–4 giorni lavorativi.', 'href' => route('category', 'legna-da-ardere'), 'label' => 'Scopri la legna'],
         ['image' => asset('wp-content/uploads/2026/08/slider-934274-43347-44704.jpg'), 'tag' => 'Pellet di legno', 'title' => 'Pellet su pallet', 'text' => 'Pellet per stufe e caldaie, consegnati su pallet in tutta l’Italia.', 'href' => route('category', 'pellet-di-legno'), 'label' => 'Vedi i pellet'],
-        ['image' => asset('wp-content/uploads/2026/05/ID_191098_orig.jpg'), 'tag' => 'Stufe a pellet', 'title' => 'Stufe a pellet', 'text' => 'Stufe compatte e canalizzabili, con consegna in Italia.', 'href' => route('category', 'stufe-a-pellet'), 'label' => 'Vedi le stufe'],
+        ['image' => asset('wp-content/uploads/2026/05/slider-zermatt-pellets-2.jpg'), 'tag' => 'Consegna in Italia', 'title' => 'Calore, anche fuori casa', 'text' => 'Legna, bricchetti, pellet e stufe a pellet, consegnati in tutta l’Italia.', 'href' => route('shop'), 'label' => 'Tutti i prodotti'],
     ];
     $allProducts = collect($homeRails)->flatMap(fn (array $rail) => $rail['products']->take(2));
     $panels = array_merge(
@@ -26,62 +26,66 @@
 
 <div id="site-content" class="site-content">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Instrument+Serif&display=swap');
 body.home #site-header, body.home .motta-mobile-navigation { display:none !important; }
-body.home { background:#fff; overflow-x:hidden; color:#1d2128; }
+body.home { background:#fff; overflow-x:hidden; color:#1A1A1A; }
 body.home #site-content { margin:0; padding:0; }
-#fx { --ink:#1d2128; --muted:#6d7178; --line:#e6e6e6; font-family:var(--mt-font__main, "Outfit", Arial, sans-serif); }
+#fx { --ink:#1A1A1A; --muted:#686868; --line:#EBEBEB; --gold:#D5A734; --dark:#2F3723; font-family:"DM Sans", Arial, sans-serif; color:var(--ink); }
 #fx a { color:inherit; }
 #fx button { font-family:inherit; min-width:0 !important; width:auto; padding:0; background:transparent; border:0; color:inherit; box-shadow:none; }
-.fx-top { background:#111; color:#fff; text-align:center; font-size:12px; letter-spacing:.04em; padding:10px 16px; }
+.fx-top { background:#000; color:#fff; text-align:center; font-size:12px; letter-spacing:.04em; padding:10px 16px; }
 .fx-head { background:#fff; border-bottom:1px solid var(--line); position:relative; z-index:20; }
 .fx-head__row { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; max-width:1440px; margin:0 auto; padding:18px 28px 8px; }
 .fx-logo img { display:block; width:150px; height:auto; margin:0 auto; }
-.fx-iconbtn, .fx-icons a { position:relative; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; color:#1d2128; text-decoration:none; cursor:pointer; }
+.fx-iconbtn, .fx-icons a { position:relative; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; color:#1A1A1A; text-decoration:none; cursor:pointer; }
 .fx-icons { display:flex; justify-content:flex-end; align-items:center; gap:4px; }
-.fx-icons b { position:absolute; top:2px; right:0; min-width:16px; height:16px; padding:0 4px; border-radius:99px; background:#111; color:#fff; font-size:10px; line-height:16px; text-align:center; }
+.fx-icons b { position:absolute; top:2px; right:0; min-width:16px; height:16px; padding:0 4px; border-radius:99px; background:#000; color:#fff; font-size:10px; line-height:16px; text-align:center; }
 .fx-search { display:none; align-items:center; gap:8px; max-width:720px; margin:0 auto 14px; padding:0 28px; }
 .fx-search.is-on { display:flex; }
 .fx-search input { flex:1; height:44px; border:1px solid var(--line); padding:0 14px; font:inherit; font-size:14px; }
-#fx .fx-search button { height:44px; padding:0 18px; background:#111; color:#fff; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
+#fx .fx-search button { height:44px; padding:0 18px; background:#1A1A1A; color:#fff; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
 .fx-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 28px; max-width:1440px; margin:0 auto; padding:8px 20px 16px; }
-.fx-nav a { color:#1d2128; text-decoration:none; font-size:14px; font-weight:500; padding:8px 0; border-bottom:1px solid transparent; }
-.fx-nav a:hover, .fx-nav a.is-on { border-bottom-color:#111; }
-.fx-hero { position:relative; min-height:78vh; display:flex; align-items:center; background:#111 center/cover no-repeat; }
+.fx-nav a { color:#1A1A1A; text-decoration:none; font-size:14px; font-weight:500; padding:8px 0; border-bottom:1px solid transparent; }
+.fx-nav a:hover, .fx-nav a.is-on { border-bottom-color:#1A1A1A; }
+.fx-hero { position:relative; min-height:78vh; display:flex; align-items:center; background:#1A1A1A center/cover no-repeat; }
 .fx-hero__shade { position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.12) 70%); }
 .fx-hero__inner { position:relative; z-index:1; max-width:640px; padding:72px 8vw; color:#fff; }
 .fx-hero__tag { margin:0 0 14px; font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
-.fx-hero h1 { margin:0 0 16px; font-family:Georgia, "Times New Roman", serif; font-size:clamp(42px, 6vw, 76px); font-weight:500; line-height:1.02; color:#fff; }
+.fx-hero h1 { margin:0 0 16px; font-family:"Instrument Serif", Georgia, serif; font-size:clamp(42px, 6vw, 72px); font-weight:400; line-height:1.08; color:#fff; }
 .fx-hero p { margin:0 0 28px; max-width:480px; font-size:16px; line-height:1.6; }
-.fx-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 26px; background:#111; color:#fff !important; text-decoration:none; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border:0; cursor:pointer; }
-.fx-btn--light { background:#fff; color:#111 !important; }
+.fx-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 26px; background:#1A1A1A; color:#fff !important; text-decoration:none; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border:0; cursor:pointer; }
+.fx-btn--light { background:#fff; color:#1A1A1A !important; }
 .fx-dots { position:absolute; left:8vw; bottom:28px; z-index:1; display:flex; gap:8px; }
 #fx .fx-dots button { width:28px; min-width:28px; height:3px; padding:0; border:0; background:rgba(255,255,255,.45); cursor:pointer; }
 .fx-dots button.is-on { background:#fff; }
 .fx-section { max-width:1440px; margin:0 auto; padding:72px 28px; }
-.fx-kicker { margin:0 0 10px; color:#8a8f98; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; text-align:center; }
-.fx-section h2, .fx-dark h2, .fx-split h2 { margin:0 0 12px; font-family:Georgia, "Times New Roman", serif; font-size:clamp(32px, 4vw, 48px); font-weight:500; text-align:center; }
+.fx-kicker { margin:0 0 10px; color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; text-align:center; }
+.fx-section h2, .fx-dark h2, .fx-split h2 { margin:0 0 12px; font-family:"Instrument Serif", Georgia, serif; font-size:clamp(32px, 4vw, 48px); font-weight:400; text-align:center; color:var(--ink); }
 .fx-lead { margin:0 auto 28px; max-width:560px; color:var(--muted); text-align:center; line-height:1.6; }
 .fx-tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 0; margin:0 0 28px; padding:0; list-style:none; }
-#fx .fx-tabs button { background:none; border:0; border-bottom:1px solid transparent; padding:10px 18px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; color:#1d2128; }
-#fx .fx-tabs button.is-on { border-bottom-color:#111; }
+#fx .fx-tabs button { background:none; border:0; border-bottom:1px solid transparent; padding:10px 18px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; color:#1A1A1A; }
+#fx .fx-tabs button.is-on { border-bottom-color:#1A1A1A; }
 .fx-panel { display:none; }
 .fx-panel.is-on { display:block; }
 .fx-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
 .fx-card { min-width:0; }
-.fx-card__media { display:block; aspect-ratio:1 / 1; background:#f6f6f6; overflow:hidden; }
-#fx .fx-card__media img { width:100%; height:100%; object-fit:contain; display:block; }
+.fx-card__media { display:block; aspect-ratio:1 / 1.05; background:#fff; overflow:hidden; }
+#fx .fx-card__media img { width:100%; height:100%; object-fit:contain; object-position:center; display:block; background:#fff; }
 .fx-card__cart { margin-top:12px; }
-#fx .fx-card__cart button { width:100%; min-width:0; height:42px; padding:0 12px; border:0; background:#111; color:#fff; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+#fx .fx-card__cart button { width:100%; min-width:0; height:42px; padding:0 12px; border:0; background:#1A1A1A; color:#fff; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
 #fx .fx-card__cart button:disabled { background:#b9b9b9; cursor:default; }
 .fx-card h3 { margin:12px 0 4px; font-size:15px; font-weight:500; line-height:1.35; }
 .fx-card h3 a { text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .fx-card .price { font-size:15px; font-weight:600; }
-.fx-dark { background:#161616; color:#fff; padding:72px 28px 36px; }
+.fx-dark { background:var(--dark); color:#fff; padding:72px 28px 36px; }
 .fx-dark .fx-kicker, .fx-dark .fx-lead { color:rgba(255,255,255,.72); }
 .fx-dark h2 { color:#fff; }
+.fx-dark .fx-kicker { color:#F4C7A4; }
 .fx-mosaic { max-width:1100px; margin:36px auto 0; display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; }
-.fx-mosaic a { position:relative; display:block; overflow:hidden; background:#222; color:#fff; text-decoration:none; }
-.fx-mosaic img { display:block; width:100%; height:320px; object-fit:cover; }
+.fx-mosaic a { position:relative; display:block; overflow:hidden; background:#fff; color:#fff; text-decoration:none; }
+.fx-mosaic img { display:block; width:100%; height:340px; object-fit:contain; background:#fff; }
+.fx-mosaic a.is-photo { background:#1A1A1A; }
+.fx-mosaic a.is-photo img { object-fit:cover; background:#1A1A1A; }
 .fx-mosaic span { position:absolute; left:0; right:0; bottom:0; padding:28px 14px 14px; background:linear-gradient(transparent, rgba(0,0,0,.72)); font-size:15px; font-weight:600; }
 .fx-split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; max-width:1440px; margin:0 auto; padding:72px 28px; }
 .fx-split h2, .fx-split .fx-kicker { text-align:left; }
@@ -89,7 +93,7 @@ body.home #site-content { margin:0; padding:0; }
 .fx-lines { margin:24px 0 0; padding:0; list-style:none; }
 .fx-lines a { display:grid; grid-template-columns:42px 1fr auto; gap:12px; align-items:center; padding:16px 0; border-top:1px solid var(--line); text-decoration:none; }
 .fx-lines li:last-child a { border-bottom:1px solid var(--line); }
-.fx-lines b { font-family:Georgia, serif; font-size:20px; font-weight:500; }
+.fx-lines b { font-family:"Instrument Serif", Georgia, serif; font-size:22px; font-weight:400; }
 .fx-lines strong { display:block; }
 .fx-lines span { color:var(--muted); font-size:13px; }
 .fx-perks { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; max-width:1440px; margin:0 auto; padding:28px 28px 56px; }
@@ -210,9 +214,9 @@ body.home #site-content { margin:0; padding:0; }
         <p class="fx-lead">Dalla legna da ardere alle stufe a pellet, ogni prodotto è consegnato in Italia.</p>
         <div style="text-align:center;"><a class="fx-btn fx-btn--light" href="{{ route('shop') }}">Tutti i prodotti</a></div>
         <div class="fx-mosaic">
-            <a href="{{ route('category', 'legna-da-ardere') }}"><img src="{{ asset('wp-content/uploads/2026/05/pr-kaminholz-birke.jpg') }}" alt=""><span>Legna da ardere</span></a>
+            <a class="is-photo" href="{{ route('category', 'legna-da-ardere') }}"><img src="{{ asset('images/hero-legna.jpg') }}" alt=""><span>Legna da ardere</span></a>
             <a href="{{ route('category', 'bricchetti-di-legno') }}"><img src="{{ asset('wp-content/uploads/2026/06/BNA10-Nestro-XL-Red-Hartholz-3erBrikett-schraeg.webp') }}" alt=""><span>Bricchetti di legno</span></a>
-            <a href="{{ route('category', 'pellet-di-legno') }}"><img src="{{ asset('wp-content/uploads/2026/08/slider-934274-43347-44704.jpg') }}" alt=""><span>Pellet di legno</span></a>
+            <a class="is-photo" href="{{ route('category', 'pellet-di-legno') }}"><img src="{{ asset('wp-content/uploads/2026/08/slider-934274-43347-44704.jpg') }}" alt=""><span>Pellet di legno</span></a>
             <a href="{{ route('category', 'stufe-a-pellet') }}"><img src="{{ asset('wp-content/uploads/2026/05/ID_191098_orig.jpg') }}" alt=""><span>Stufe a pellet</span></a>
         </div>
     </section>

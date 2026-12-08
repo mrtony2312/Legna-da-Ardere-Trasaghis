@@ -521,7 +521,24 @@
     <link rel='stylesheet' id='checkout-css' href="{{ asset('css/checkout.css') }}?ver=4" media='all' />
     <link rel='stylesheet' id='pages-css' href="{{ asset('css/pages.css') }}?ver=7" media='all' />
     <style id="motta-inline-css">
-        body {}
+        :root {
+            --mt-color__primary: #1a1a1a;
+            --mt-color__primary--dark: #000;
+            --mt-color__primary--darker: #000;
+        }
+
+        .header-search__button.motta-button--base,
+        .motta-button--atc {
+            background-color: #1a1a1a;
+        }
+
+        .product-thumbnail img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: #fff;
+        }
 
         body,
         .block-editor .editor-styles-wrapper {
