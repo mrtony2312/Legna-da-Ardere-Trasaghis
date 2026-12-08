@@ -12,12 +12,6 @@ $adminAddress = is_string($configuredAdmin) && $configuredAdmin !== '' && ! str_
     ? $configuredAdmin
     : $contactAddress;
 
-$configuredMailer = env('MAIL_MAILER', 'log');
-$onShop = str_contains((string) ($_SERVER['HTTP_HOST'] ?? ''), 'legnatrasaghis.it');
-$defaultMailer = $onShop && (! is_string($configuredMailer) || $configuredMailer === '' || $configuredMailer === 'log')
-    ? 'sendmail'
-    : $configuredMailer;
-
 return [
 
     /*
@@ -32,7 +26,7 @@ return [
     |
     */
 
-    'default' => $defaultMailer,
+    'default' => env('MAIL_MAILER', 'log'),
 
     /*
     |--------------------------------------------------------------------------
@@ -85,9 +79,7 @@ return [
 
         'sendmail' => [
             'transport' => 'sendmail',
-            'path' => $onShop
-                ? '/usr/sbin/sendmail -t -i'
-                : env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i'),
+            'path' => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i'),
         ],
 
         'log' => [

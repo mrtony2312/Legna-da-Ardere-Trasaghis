@@ -6,245 +6,332 @@
 
 @section('content')
 
-            
 <div id="site-content" class="site-content">
-
-					<div data-elementor-type="wp-page" data-elementor-id="4442" class="elementor elementor-4442" data-elementor-post-type="page">
-						<section class="elementor-section elementor-top-section elementor-element elementor-element-e380e9f elementor-section-boxed elementor-section-height-default elementor-section-height-default motta-responsive-column motta-tablet-column--default motta-responsive-column motta-mobile-column--default" data-id="e380e9f" data-element_type="section" data-e-type="section">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-c9c9551" data-id="c9c9551" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-7828ff5 motta-slides__centeredslides-yes motta-slides__arrow-position-center-center motta-slides__dots-position-center elementor-widget elementor-widget-motta-slides" data-id="7828ff5" data-element_type="widget" data-e-type="widget" data-settings="{&quot;navigation&quot;:&quot;both&quot;,&quot;navigation_tablet&quot;:&quot;dots&quot;,&quot;infinite&quot;:&quot;yes&quot;,&quot;centeredSlides&quot;:&quot;yes&quot;,&quot;navigation_mobile&quot;:&quot;dots&quot;,&quot;slides_to_show&quot;:1,&quot;slides_to_scroll&quot;:1,&quot;effect&quot;:&quot;fade&quot;,&quot;autoplay&quot;:&quot;yes&quot;,&quot;delay&quot;:3000,&quot;autoplay_speed&quot;:1000,&quot;space_between&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;space_between_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;space_between_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="motta-slides.default">
-				<div class="elementor-widget-container">
-								<div class="motta-slides-elementor motta-swiper-carousel-elementor motta-swiper-slider-elementor navigation-both navigation-tablet-dots navigation-mobile-dots">
-				<div class="motta-slides-elementor__wrapper swiper-container">
-					<div class="motta-slides-elementor__inner swiper-wrapper">
-															<div class="elementor-repeater-item-d2b607b item-slider swiper-slide" data-dots="[]" data-arrow="[]">
-										<div class="slick-slide-inner ">
-											<div class="motta-slide__content">
-																																					<div class="motta-slide__title">Legna da ardere</div>
-												
-												
-																									<div class="motta-slide__description">Consegna in tutta Italia</div>
-												
-																								<div class="motta-slide-button ">
-													<a href="{{ route('category', 'legna-da-ardere') }}" class="motta-button motta-button-primary motta-button--medium  motta-button--base "><span class="motta-button__text">Acquista ora</span></a>																									</div>
-												
-											</div>
-
-																					</div>
-																			</div>
-																	<div class="elementor-repeater-item-235218b item-slider swiper-slide" data-dots="[]" data-arrow="[]">
-										<div class="slick-slide-inner ">
-											<div class="motta-slide__content">
-																								
-												
-																									<div class="motta-slide__title">Pellet di legno</div>
-																									<div class="motta-slide__description">Su pallet, consegna in Italia</div>
-												
-																								<div class="motta-slide-button ">
-													<a href="{{ route('category', 'pellet-di-legno') }}" class="motta-button motta-button-primary motta-button--medium  motta-button--base "><span class="motta-button__text">Acquista ora</span></a>																									</div>
-												
-											</div>
-
-																					</div>
-																			</div>
-													</div>
-				</div>
-				<div class="motta-swiper-arrows-inner">
-					<span class="motta-svg-icon motta-svg-icon--arrow-left-long motta-swiper-button-prev swiper-button motta-swiper-button" ><svg width="24" height="24" aria-hidden="true" role="img" focusable="false" viewBox="0 0 19 32"><path d="M13.552 0.72l2.656 1.76-9.008 13.52 9.008 13.52-2.656 1.76-10.192-15.28z"></path></svg></span><span class="motta-svg-icon motta-svg-icon--arrow-right-long motta-swiper-button-next swiper-button motta-swiper-button" ><svg width="24" height="24" aria-hidden="true" role="img" focusable="false" viewBox="0 0 19 32"><path d="M5.648 31.28l-2.656-1.76 9.008-13.52-9.008-13.52 2.656-1.76 10.192 15.28z"></path></svg></span>				</div>
-				<div class="swiper-pagination "></div>
-			</div>
-						</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				<section class="elementor-section elementor-top-section elementor-element elementor-element-1c7f45d elementor-section-boxed elementor-section-height-default elementor-section-height-default motta-responsive-column motta-tablet-column--default motta-responsive-column motta-mobile-column--default" data-id="1c7f45d" data-element_type="section" data-e-type="section">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-689a9491" data-id="689a9491" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-5957e32e elementor-widget elementor-widget-motta-heading" data-id="5957e32e" data-element_type="widget" data-e-type="widget" data-widget_type="motta-heading.default">
-				<div class="elementor-widget-container">
-							<div class="motta-heading-elementor motta-heading__button-on">
-				<h4 class="motta-heading motta-heading--large">
-					Legna da ardere				</h4>
-							</div>
-						</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				<section class="elementor-section elementor-top-section elementor-element elementor-element-706111ae elementor-section-boxed elementor-section-height-default elementor-section-height-default motta-responsive-column motta-tablet-column--default motta-responsive-column motta-mobile-column--default" data-id="706111ae" data-element_type="section" data-e-type="section">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-64db9a77" data-id="64db9a77" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-0a45784 elementor-widget elementor-widget-motta-product-grid" data-id="0a45784" data-element_type="widget" data-e-type="widget" data-settings="{&quot;limit&quot;:20,&quot;product_cat&quot;:&quot;legna-da-ardere&quot;,&quot;columns&quot;:&quot;4&quot;,&quot;products&quot;:&quot;recent&quot;,&quot;product_outofstock&quot;:&quot;yes&quot;}" data-widget_type="motta-product-grid.default">
-				<div class="elementor-widget-container">
-					<div class="motta-product-grid "><ul class="products product-card-layout-4 columns-4 mobile-col-2 mobile-featured-icons--load mobile-show-atc">
-@foreach($brennholzProducts as $product)
-<x-product-card-wc :product="$product" />
+@php($homeCartCount = (int) ($cartCount ?? collect(session('cart', []))->sum()))
+<style>
+body.home #site-header, body.home #site-footer { display:none !important; }
+body.home { background:#fff; }
+.sbh-chrome { --sbh-green:#6FA33F; --sbh-bar:#3E5C2E; --sbh-orange:#e87722; background:#fff; color:#241C16; }
+.sbh-topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:38px; padding:6px 28px; background:var(--sbh-bar); color:#fff; font-size:13px; }
+.sbh-topbar p { margin:0; text-align:center; flex:1; }
+.sbh-topbar span { opacity:.7; margin:0 8px; }
+.sbh-topbar nav { display:flex; gap:16px; white-space:nowrap; }
+.sbh-topbar a { color:#fff; text-decoration:none; }
+.sbh-bar { display:flex; flex-wrap:wrap; align-items:center; gap:18px; max-width:1280px; margin:0 auto; padding:16px 20px 8px; }
+.sbh-logo img { display:block; width:150px; height:auto; }
+.sbh-search { display:flex; align-items:center; flex:1 1 320px; height:48px; border:1px solid #d9d3c8; border-radius:999px; overflow:hidden; background:#fff; }
+.sbh-search input { flex:1; border:0; outline:0; padding:0 18px; font-size:15px; background:transparent; }
+.sbh-search button { flex:0 0 42px; width:42px; min-width:42px; height:42px; margin-right:3px; padding:0; border:0; border-radius:50%; background:var(--sbh-green); color:#fff; cursor:pointer; }
+.sbh-account, .sbh-cart { display:inline-flex; align-items:center; gap:8px; height:46px; padding:0 18px; border-radius:999px; text-decoration:none; font-weight:700; white-space:nowrap; }
+.sbh-account { border:1px solid #d7d1c6; color:#1c1c1c; background:#fff; }
+.sbh-cart { background:var(--sbh-green); color:#fff; }
+.sbh-cart b { display:inline-flex; min-width:20px; height:20px; padding:0 6px; border-radius:999px; background:#fff; color:var(--sbh-green); align-items:center; justify-content:center; font-size:12px; }
+.sbh-nav { display:flex; align-items:center; justify-content:center; gap:28px; max-width:1280px; margin:0 auto; padding:6px 20px 16px; position:relative; }
+.sbh-nav nav { display:flex; align-items:center; gap:26px; }
+.sbh-nav a, .sbh-drop > span { color:#1c1c1c; text-decoration:none; font-weight:600; font-size:15px; }
+.sbh-drop { position:relative; }
+.sbh-drop > span { cursor:default; }
+.sbh-drop__menu { display:none; position:absolute; top:100%; left:0; z-index:20; min-width:220px; padding:8px; border:1px solid #eee; border-radius:12px; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+.sbh-drop:hover .sbh-drop__menu, .sbh-drop:focus-within .sbh-drop__menu { display:grid; }
+.sbh-drop__menu a { padding:8px 10px; border-radius:8px; }
+.sbh-drop__menu a:hover { background:#f6f1e7; }
+.sbh-track { margin-left:auto; display:inline-flex; align-items:center; height:40px; padding:0 16px; border-radius:999px; background:var(--sbh-orange); color:#fff !important; font-weight:700; text-decoration:none; }
+.sbh-burger { display:none; }
+.sbh-home { --sbh-green:#6FA33F; --sbh-green-dark:#3E5C2E; --sbh-cream:#FBF7F1; --sbh-ink:#241C16; margin:0 auto 48px; max-width:1280px; padding:0 16px; }
+.sbh-more { display:flex; justify-content:center; margin:-8px 0 28px; }
+.sbh-more a { display:inline-flex; align-items:center; height:44px; padding:0 18px; border:1px solid #E4D6C5; border-radius:999px; color:#241C16; text-decoration:none; font-weight:700; }
+.sbh-block { margin:8px 0 34px; }
+.sbh-block__head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin:0 0 14px; }
+.sbh-block__head p { margin:0; color:#6FA33F; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
+.sbh-block__head h2 { margin:4px 0 0; font-family:Georgia, "Times New Roman", serif; font-size:32px; font-weight:500; }
+.sbh-block__head a { color:#7A4423; font-weight:700; text-decoration:none; white-space:nowrap; }
+.sbh-rail { display:flex; gap:14px; overflow-x:auto; padding-bottom:8px; }
+.sbh-card { flex:0 0 250px; border:1px solid #E4D6C5; border-radius:14px; background:#fff; overflow:hidden; }
+.sbh-card img { display:block; width:100%; height:200px; object-fit:cover; background:#F6EEE4; }
+.sbh-card div { padding:12px 14px 14px; }
+.sbh-card h3 { margin:0 0 8px; font-size:15px; line-height:1.35; font-weight:650; }
+.sbh-card h3 a { color:#241C16; text-decoration:none; }
+.sbh-card .price { color:#3E5C2E; font-weight:700; }
+.sbh-card .ship { margin:6px 0 10px; color:#4E463D; font-size:13px; }
+.sbh-card button { width:100%; height:40px; border:0; border-radius:999px; background:#6FA33F; color:#fff; font-weight:700; cursor:pointer; }
+.sbh-advice { display:grid; grid-template-columns:1.3fr .7fr; gap:22px; align-items:center; margin:10px 0 28px; padding:28px; border-radius:18px; background:#FBF7F1; }
+.sbh-advice p { margin:8px 0 16px; color:#4E463D; }
+.sbh-advice h2 { margin:6px 0 0; font-family:Georgia, "Times New Roman", serif; font-size:32px; font-weight:500; }
+.sbh-advice ul { margin:0; padding:0; list-style:none; }
+.sbh-advice li { margin:0 0 12px; }
+.sbh-advice li strong { display:block; }
+.sbh-advice li span { color:#4E463D; font-size:14px; }
+.sbh-foot { background:#3E5C2E; color:#FBF7F1; }
+.sbh-foot__inner { max-width:1280px; margin:0 auto; padding:36px 20px 18px; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:28px; }
+.sbh-foot h2, .sbh-foot h3 { margin:0 0 10px; font-family:Georgia, "Times New Roman", serif; font-weight:500; color:#fff; }
+.sbh-foot a { color:#fff; text-decoration:none; }
+.sbh-foot li { margin:0 0 6px; }
+.sbh-foot ul { margin:0; padding:0; list-style:none; }
+.sbh-foot p { margin:0 0 8px; line-height:1.45; }
+.sbh-foot__bar { max-width:1280px; margin:0 auto; padding:12px 20px 18px; border-top:1px solid rgba(255,255,255,.2); font-size:13px; }
+.sbh-frame { border:3px solid var(--sbh-green); background:#fff; }
+.sbh-hero { position:relative; min-height:620px; display:flex; align-items:center; background:#1c140e center/cover no-repeat; }
+.sbh-hero__shade { position:absolute; inset:0; background:linear-gradient(90deg, rgba(18,14,8,.72) 0%, rgba(18,14,8,.38) 55%, rgba(18,14,8,.18) 100%); }
+.sbh-hero__inner { position:relative; z-index:1; max-width:640px; padding:64px 48px; color:#fff; }
+.sbh-hero__eyebrow { display:inline-block; margin:0 0 16px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.16); font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+.sbh-hero h1 { margin:0 0 14px; font-family:Georgia, "Times New Roman", serif; font-size:58px; line-height:1.05; font-weight:500; color:#fff; }
+.sbh-hero p { margin:0 0 26px; font-size:18px; line-height:1.45; color:#f4f1ea; }
+.sbh-hero__actions { display:flex; flex-wrap:wrap; gap:12px; }
+.sbh-btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 22px; border-radius:999px; font-weight:700; text-decoration:none; }
+.sbh-btn--solid { background:var(--sbh-green); color:#fff; }
+.sbh-btn--ghost { border:1px solid #fff; color:#fff; background:transparent; }
+.sbh-cats { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; padding:8px; background:#fff; }
+.sbh-cat { position:relative; display:block; min-height:340px; overflow:hidden; color:#fff; text-decoration:none; background:#243024 center/cover no-repeat; }
+.sbh-cat::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.05) 20%, rgba(0,0,0,.72) 100%); }
+.sbh-cat__body { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:22px 16px 20px; text-align:center; }
+.sbh-cat h2 { margin:0 0 6px; color:#fff; font-family:Georgia, "Times New Roman", serif; font-size:28px; font-weight:500; }
+.sbh-cat p { margin:0 0 14px; color:#f3f3f3; font-size:14px; }
+.sbh-cat .sbh-btn { background:var(--sbh-green); color:#fff; font-size:14px; }
+.sbh-showcase { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin:8px 0 42px; }
+.sbh-showcase a { display:block; overflow:hidden; border:1px solid #eee; border-radius:18px; background:#fff; color:#1c1c1c; text-decoration:none; }
+.sbh-showcase img { display:block; width:100%; height:180px; object-fit:cover; }
+.sbh-showcase div { padding:14px 16px 16px; }
+.sbh-showcase strong { display:block; margin-bottom:4px; font-size:18px; }
+.sbh-showcase span { display:block; color:#6b6560; font-size:14px; }
+.sbh-showcase em { display:inline-block; margin-top:10px; color:#8a5a24; font-style:normal; font-weight:700; }
+.sbh-values { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin:28px 0 10px; }
+.sbh-values article { padding:22px; border-radius:18px; background:var(--sbh-cream); }
+.sbh-values h3 { margin:0 0 8px; font-family:Georgia, "Times New Roman", serif; font-size:24px; font-weight:500; }
+.sbh-values p { margin:0; color:#5c584f; line-height:1.45; }
+.sbh-perks { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin:18px 0 36px; padding:16px; background:var(--sbh-cream); }
+.sbh-perk { display:flex; gap:12px; align-items:flex-start; padding:14px 12px; border-radius:16px; background:#fff; }
+.sbh-perk strong { display:block; color:var(--sbh-ink); font-size:15px; }
+.sbh-perk span { display:block; color:#5c584f; font-size:13px; line-height:1.35; }
+.sbh-perk i { flex:0 0 36px; width:36px; height:36px; border-radius:50%; background:#eef6ee; color:var(--sbh-green-dark); display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:700; }
+.sbh-intro { text-align:center; margin:10px 0 28px; }
+.sbh-intro__kicker { margin:0; color:var(--sbh-green); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; }
+.sbh-intro h2 { margin:8px 0; font-family:Georgia, "Times New Roman", serif; font-size:40px; font-weight:500; color:var(--sbh-ink); }
+.sbh-intro p { margin:0; color:#5c584f; }
+.sbh-home .motta-heading { font-family:Georgia, "Times New Roman", serif; font-size:32px; font-weight:500; }
+@media (max-width: 900px) {
+  .sbh-topbar p { display:none; }
+  .sbh-search { flex-basis:100%; order:4; }
+  .sbh-nav { justify-content:flex-start; overflow:auto; }
+  .sbh-hero { min-height:460px; }
+  .sbh-hero__inner { padding:40px 22px; }
+  .sbh-hero h1 { font-size:40px; }
+  .sbh-cats, .sbh-showcase { grid-template-columns:1fr 1fr; }
+  .sbh-perks, .sbh-values, .sbh-advice, .sbh-foot__inner { grid-template-columns:1fr; }
+}
+@media (max-width: 640px) {
+  .sbh-account span { display:none; }
+  .sbh-cats, .sbh-perks, .sbh-showcase, .sbh-values { grid-template-columns:1fr; }
+  .sbh-cat { min-height:260px; }
+}
+</style>
+<header class="sbh-chrome">
+    <div class="sbh-topbar">
+        <p>Consegna gratuita in tutta l’Italia <span>|</span> Legna, pellet, bricchetti e stufe a pellet <span>|</span> Assistenza telefonica e via e-mail</p>
+        <nav>
+            <a href="{{ route('contact') }}">Contattaci</a>
+            <a href="{{ auth()->check() ? route('account') : route('login') }}">Il mio account</a>
+        </nav>
+    </div>
+    <div class="sbh-bar">
+        <a class="sbh-logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-trasaghis.png') }}" alt="Legna da Ardere Trasaghis"></a>
+        <form class="sbh-search" method="get" action="{{ route('shop') }}">
+            <input type="search" name="s" placeholder="Cerca legna, pellet, bricchetti e stufe…" aria-label="Cerca prodotti">
+            <button type="submit" aria-label="Cerca">
+                <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M28.8 26.544l-5.44-5.44c1.392-1.872 2.24-4.192 2.24-6.704 0-6.176-5.024-11.2-11.2-11.2s-11.2 5.024-11.2 11.2 5.024 11.2 11.2 11.2c2.512 0 4.832-0.848 6.688-2.24l5.44 5.44 2.272-2.256zM6.4 14.4c0-4.416 3.584-8 8-8s8 3.584 8 8-3.584 8-8 8-8-3.584-8-8z"></path></svg>
+            </button>
+        </form>
+        <a class="sbh-account" href="{{ auth()->check() ? route('account') : route('login') }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"></path></svg>
+            <span>Il mio account</span>
+        </a>
+        <a class="sbh-cart" href="{{ route('cart') }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 2 2 2 2 0 0 0-2-2zm10 0a2 2 0 1 0 2 2 2 2 0 0 0-2-2zM7.2 14h9.9a1 1 0 0 0 1-.8l1.6-7.2H6.2L5.7 4H3V2h3.4l.6 2h14.2l-2.2 10H7.2z"></path></svg>
+            Carrello
+            @if($homeCartCount > 0)<b>{{ $homeCartCount }}</b>@endif
+        </a>
+    </div>
+    <div class="sbh-nav">
+        <nav aria-label="Menu principale">
+            <a href="{{ route('home') }}">Pagina iniziale</a>
+            <a href="{{ route('shop') }}">Tutti i prodotti</a>
+            <div class="sbh-drop">
+                <span>Categorie ▾</span>
+                <div class="sbh-drop__menu">
+                    <a href="{{ route('category', 'legna-da-ardere') }}">Legna da ardere</a>
+                    <a href="{{ route('category', 'bricchetti-di-legno') }}">Bricchetti di legno</a>
+                    <a href="{{ route('category', 'pellet-di-legno') }}">Pellet di legno</a>
+                    <a href="{{ route('category', 'stufe-a-pellet') }}">Stufe a pellet</a>
+                </div>
+            </div>
+            <div class="sbh-drop">
+                <span>Condizioni ▾</span>
+                <div class="sbh-drop__menu">
+                    <a href="{{ url('/termini-e-condizioni') }}">Termini e condizioni</a>
+                    <a href="{{ url('/spedizione-e-consegna') }}">Spedizione e consegna</a>
+                    <a href="{{ url('/resi-e-rimborsi') }}">Resi e rimborsi</a>
+                    <a href="{{ url('/metodi-di-pagamento') }}">Metodi di pagamento</a>
+                    <a href="{{ url('/privacy') }}">Privacy</a>
+                    <a href="{{ url('/note-legali') }}">Note legali</a>
+                </div>
+            </div>
+            <a href="{{ route('contact') }}">Contattaci</a>
+        </nav>
+        <a class="sbh-track" href="{{ route('tracking-order') }}">Traccia ordine</a>
+    </div>
+</header>
+<div class="sbh-home">
+    <div class="sbh-frame">
+        <section class="sbh-hero" style="background-image:url('{{ asset('images/hero-legna.jpg') }}')">
+            <div class="sbh-hero__shade"></div>
+            <div class="sbh-hero__inner">
+                <p class="sbh-hero__eyebrow">Legna da Ardere Trasaghis</p>
+                <h1>Calore per la tua casa</h1>
+                <p>Legna da ardere, pellet, bricchetti e stufe a pellet. Consegna gratuita in tutta l’Italia, in 2–4 giorni lavorativi.</p>
+                <div class="sbh-hero__actions">
+                    <a class="sbh-btn sbh-btn--solid" href="{{ route('category', 'legna-da-ardere') }}">Scopri i combustibili</a>
+                    <a class="sbh-btn sbh-btn--ghost" href="{{ route('shop') }}">Tutti i prodotti</a>
+                </div>
+            </div>
+        </section>
+        <section class="sbh-cats" aria-label="Categorie">
+            <a class="sbh-cat" href="{{ route('category', 'legna-da-ardere') }}" style="background-image:url('{{ asset('wp-content/uploads/2026/05/pr-kaminholz-birke.jpg') }}')">
+                <span class="sbh-cat__body">
+                    <h2>Legna da ardere</h2>
+                    <p>Legna selezionata per stufe e camini</p>
+                    <span class="sbh-btn">Scopri →</span>
+                </span>
+            </a>
+            <a class="sbh-cat" href="{{ route('category', 'bricchetti-di-legno') }}" style="background-image:url('{{ asset('wp-content/uploads/2026/06/BNA10-Nestro-XL-Red-Hartholz-3erBrikett-schraeg.webp') }}')">
+                <span class="sbh-cat__body">
+                    <h2>Bricchetti di legno</h2>
+                    <p>Calore regolare e combustione lunga</p>
+                    <span class="sbh-btn">Scopri →</span>
+                </span>
+            </a>
+            <a class="sbh-cat" href="{{ route('category', 'pellet-di-legno') }}" style="background-image:url('{{ asset('wp-content/uploads/2026/08/slider-934274-43347-44704.jpg') }}')">
+                <span class="sbh-cat__body">
+                    <h2>Pellet di legno</h2>
+                    <p>Su pallet, per un riscaldamento pratico</p>
+                    <span class="sbh-btn">Scopri →</span>
+                </span>
+            </a>
+            <a class="sbh-cat" href="{{ route('category', 'stufe-a-pellet') }}" style="background-image:url('{{ asset('wp-content/uploads/2026/05/pelletofen-rekord-pellets_1280.webp') }}')">
+                <span class="sbh-cat__body">
+                    <h2>Stufe a pellet</h2>
+                    <p>Calore costante per la casa</p>
+                    <span class="sbh-btn">Scopri →</span>
+                </span>
+            </a>
+        </section>
+    </div>
+    <section class="sbh-perks" aria-label="Vantaggi">
+        <div class="sbh-perk"><i>€</i><div><strong>Bonifico anticipato</strong><span>L’ordine parte dopo la ricezione del pagamento</span></div></div>
+        <div class="sbh-perk"><i>→</i><div><strong>Spedizione gratuita in tutta l’Italia</strong><span>Consegna in 2–4 giorni lavorativi</span></div></div>
+        <div class="sbh-perk"><i>14</i><div><strong>Reso entro 14 giorni</strong><span>Il reso è a carico del cliente</span></div></div>
+        <div class="sbh-perk"><i>@</i><div><strong>Assistenza telefonica e via e-mail</strong><span>contatto@legnatrasaghis.it</span></div></div>
+    </section>
+    <div class="sbh-intro">
+        <p class="sbh-intro__kicker">Le nostre categorie</p>
+        <h2>Combustibili e stufe a pellet</h2>
+        <p>Scegli il prodotto adatto per il riscaldamento di casa.</p>
+    </div>
+    <section class="sbh-showcase" aria-label="Le nostre categorie">
+        <a href="{{ route('category', 'legna-da-ardere') }}">
+            <img src="{{ asset('wp-content/uploads/2026/05/pr-kaminholz-birke.jpg') }}" alt="Legna da ardere">
+            <div><strong>Legna da ardere</strong><span>Legna selezionata per stufe e camini</span><em>Vedi →</em></div>
+        </a>
+        <a href="{{ route('category', 'bricchetti-di-legno') }}">
+            <img src="{{ asset('wp-content/uploads/2026/06/BNA10-Nestro-XL-Red-Hartholz-3erBrikett-schraeg.webp') }}" alt="Bricchetti di legno">
+            <div><strong>Bricchetti di legno</strong><span>Calore regolare e combustione lunga</span><em>Vedi →</em></div>
+        </a>
+        <a href="{{ route('category', 'pellet-di-legno') }}">
+            <img src="{{ asset('wp-content/uploads/2026/08/slider-934274-43347-44704.jpg') }}" alt="Pellet di legno">
+            <div><strong>Pellet di legno</strong><span>Su pallet, per un riscaldamento pratico</span><em>Vedi →</em></div>
+        </a>
+        <a href="{{ route('category', 'stufe-a-pellet') }}">
+            <img src="{{ asset('wp-content/uploads/2026/05/pelletofen-rekord-pellets_1280.webp') }}" alt="Stufe a pellet">
+            <div><strong>Stufe a pellet</strong><span>Calore costante per la casa</span><em>Vedi →</em></div>
+        </a>
+    </section>
+<div class="sbh-more"><a href="{{ route('shop') }}">Tutti i prodotti</a></div>
+@foreach($homeRails as $rail)
+<section class="sbh-block" aria-label="{{ $rail['title'] }}">
+    <div class="sbh-block__head">
+        <div>
+            <p>Calore per la tua casa</p>
+            <h2>{{ $rail['title'] }}</h2>
+        </div>
+        <a href="{{ route('category', $rail['slug']) }}">Vedi tutto →</a>
+    </div>
+    <div class="sbh-rail">
+        @foreach($rail['products'] as $product)
+        <article class="sbh-card">
+            <a href="{{ route('product', $product->slug) }}"><img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}"></a>
+            <div>
+                <h3><a href="{{ route('product', $product->slug) }}">{{ $product->name }}</a></h3>
+                <div class="price">€ {{ number_format($product->price, 2, ',', '.') }}</div>
+                <p class="ship">Spedizione gratuita · consegna in 2–4 giorni</p>
+                @if($product->in_stock)
+                <form action="{{ route('cart.add', $product) }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit">Aggiungi al carrello</button>
+                </form>
+                @else
+                <button type="button" disabled>Esaurito</button>
+                @endif
+            </div>
+        </article>
+        @endforeach
+    </div>
+</section>
 @endforeach
-</ul>
-</div>				</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-		<div class="elementor-element elementor-element-880fdb5 e-con e-atomic-element e-flexbox-base e-98ce3fa " data-id="880fdb5" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="880fdb5">
-    <div class="elementor-element elementor-element-428c552 e-flex e-con-boxed e-con e-parent" data-id="428c552" data-element_type="container" data-e-type="container">
-					<div class="e-con-inner">
-				<div class="elementor-element elementor-element-e89c6b5 elementor-widget elementor-widget-motta-heading" data-id="e89c6b5" data-element_type="widget" data-e-type="widget" data-widget_type="motta-heading.default">
-				<div class="elementor-widget-container">
-							<div class="motta-heading-elementor motta-heading__button-on">
-				<h4 class="motta-heading motta-heading--default">
-					Pellet di legno				</h4>
-							</div>
-						</div>
-				</div>
-				<div class="elementor-element elementor-element-26b8bfa elementor-widget elementor-widget-motta-product-grid" data-id="26b8bfa" data-element_type="widget" data-e-type="widget" data-settings="{&quot;limit&quot;:20,&quot;product_cat&quot;:&quot;pellet-di-legno&quot;,&quot;columns&quot;:&quot;4&quot;,&quot;products&quot;:&quot;recent&quot;,&quot;product_outofstock&quot;:&quot;yes&quot;}" data-widget_type="motta-product-grid.default">
-				<div class="elementor-widget-container">
-					<div class="motta-product-grid "><ul class="products product-card-layout-4 columns-4 mobile-col-2 mobile-featured-icons--load mobile-show-atc">
-@foreach($holzpelletsProducts as $product)
-<x-product-card-wc :product="$product" />
-@endforeach
-</ul>
-</div>				</div>
-				</div>
-					</div>
-				</div>
-		
+<section class="sbh-advice" aria-label="Consulenza">
+    <div>
+        <p class="sbh-intro__kicker">Consulenza</p>
+        <h2>Non sai quale prodotto fa per te?</h2>
+        <p>Chiamaci o scrivi a contatto@legnatrasaghis.it: ti aiutiamo a scegliere la legna, i bricchetti, il pellet o la stufa.</p>
+        <a class="sbh-btn sbh-btn--solid" href="{{ route('contact') }}">Scrivici</a>
+    </div>
+    <ul>
+        <li><strong>Consegna in Italia</strong><span>Spedizione gratuita in tutta l’Italia, in 2–4 giorni lavorativi.</span></li>
+        <li><strong>Ampia scelta</strong><span>Legna da ardere, bricchetti, pellet e stufe a pellet.</span></li>
+        <li><strong>Pagamento chiaro</strong><span>Bonifico anticipato, con informazioni trasparenti prima dell’invio.</span></li>
+    </ul>
+</section>
 </div>
-<div class="elementor-element elementor-element-dc647f8 e-con e-atomic-element e-flexbox-base e-b8532f8 " data-id="dc647f8" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="dc647f8">
-    <div class="elementor-element elementor-element-44e50ea e-flex e-con-boxed e-con e-parent" data-id="44e50ea" data-element_type="container" data-e-type="container">
-					<div class="e-con-inner">
-				<div class="elementor-element elementor-element-341885a elementor-widget elementor-widget-motta-heading" data-id="341885a" data-element_type="widget" data-e-type="widget" data-widget_type="motta-heading.default">
-				<div class="elementor-widget-container">
-							<div class="motta-heading-elementor motta-heading__button-on">
-				<h4 class="motta-heading motta-heading--default">
-					Stufe a pellet				</h4>
-							</div>
-						</div>
-				</div>
-				<div class="elementor-element elementor-element-d2686be elementor-widget elementor-widget-motta-product-grid" data-id="d2686be" data-element_type="widget" data-e-type="widget" data-settings="{&quot;limit&quot;:20,&quot;product_cat&quot;:&quot;stufe-a-pellet&quot;,&quot;columns&quot;:&quot;4&quot;,&quot;products&quot;:&quot;recent&quot;,&quot;product_outofstock&quot;:&quot;yes&quot;}" data-widget_type="motta-product-grid.default">
-				<div class="elementor-widget-container">
-					<div class="motta-product-grid "><ul class="products product-card-layout-4 columns-4 mobile-col-2 mobile-featured-icons--load mobile-show-atc">
-@foreach($pelletofenProducts as $product)
-<x-product-card-wc :product="$product" />
-@endforeach
-</ul>
-</div>				</div>
-				</div>
-					</div>
-				</div>
-		
 </div>
-		<section class="elementor-section elementor-top-section elementor-element elementor-element-254208ff" elementor-section-boxed elementor-section-height-default elementor-section-height-default motta-responsive-column motta-tablet-column--default motta-responsive-column motta-mobile-column--default" data-id="254208ff" data-element_type="section" data-e-type="section">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-2c001a6d" data-id="2c001a6d" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-35310820 elementor-widget elementor-widget-motta-heading" data-id="35310820" data-element_type="widget" data-e-type="widget" data-widget_type="motta-heading.default">
-				<div class="elementor-widget-container">
-							<div class="motta-heading-elementor motta-heading__button-on">
-				<h4 class="motta-heading motta-heading--large">
-					Acquista con fiducia				</h4>
-							</div>
-						</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-		<div class="elementor-element elementor-element-9884b9c e-grid e-con-boxed e-con e-parent" data-id="9884b9c" data-element_type="container" data-e-type="container">
-					<div class="e-con-inner">
-		<div class="elementor-element elementor-element-2af6f6b e-con-full e-flex e-con e-child" data-id="2af6f6b" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-ed06045 elementor-view-stacked elementor-shape-circle elementor-position-block-start elementor-mobile-position-block-start elementor-widget elementor-widget-icon-box" data-id="ed06045" data-element_type="widget" data-e-type="widget" data-widget_type="icon-box.default">
-							<div class="elementor-icon-box-wrapper">
-
-						<div class="elementor-icon-box-icon">
-				<span  class="elementor-icon">
-				<svg aria-hidden="true" class="e-font-icon-svg e-fas-truck" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M624 352h-16V243.9c0-12.7-5.1-24.9-14.1-33.9L494 110.1c-9-9-21.2-14.1-33.9-14.1H416V48c0-26.5-21.5-48-48-48H48C21.5 0 0 21.5 0 48v320c0 26.5 21.5 48 48 48h16c0 53 43 96 96 96s96-43 96-96h128c0 53 43 96 96 96s96-43 96-96h48c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zM160 464c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm320 0c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm80-208H416V144h44.1l99.9 99.9V256z"></path></svg>				</span>
-			</div>
-			
-						<div class="elementor-icon-box-content">
-
-				
-									<p class="elementor-icon-box-description">
-						Spedizione gratuita in Italia					</p>
-				
-			</div>
-			
-		</div>
-						</div>
-				</div>
-		<div class="elementor-element elementor-element-78a1219 e-con-full e-flex e-con e-child" data-id="78a1219" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-4973f92 elementor-view-stacked elementor-shape-circle elementor-position-block-start elementor-mobile-position-block-start elementor-widget elementor-widget-icon-box" data-id="4973f92" data-element_type="widget" data-e-type="widget" data-widget_type="icon-box.default">
-							<div class="elementor-icon-box-wrapper">
-
-						<div class="elementor-icon-box-icon">
-				<span  class="elementor-icon">
-				<svg aria-hidden="true" class="e-font-icon-svg e-fas-truck-loading" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M50.2 375.6c2.3 8.5 11.1 13.6 19.6 11.3l216.4-58c8.5-2.3 13.6-11.1 11.3-19.6l-49.7-185.5c-2.3-8.5-11.1-13.6-19.6-11.3L151 133.3l24.8 92.7-61.8 16.5-24.8-92.7-77.3 20.7C3.4 172.8-1.7 181.6.6 190.1l49.6 185.5zM384 0c-17.7 0-32 14.3-32 32v323.6L5.9 450c-4.3 1.2-6.8 5.6-5.6 9.8l12.6 46.3c1.2 4.3 5.6 6.8 9.8 5.6l393.7-107.4C418.8 464.1 467.6 512 528 512c61.9 0 112-50.1 112-112V0H384zm144 448c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48z"></path></svg>				</span>
-			</div>
-			
-						<div class="elementor-icon-box-content">
-
-				
-									<p class="elementor-icon-box-description">
-						Consegna totale in 2–4 giorni					</p>
-				
-			</div>
-			
-		</div>
-						</div>
-				</div>
-		<div class="elementor-element elementor-element-53d416b e-con-full e-flex e-con e-child" data-id="53d416b" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-ead00e5 elementor-view-stacked elementor-shape-circle elementor-position-block-start elementor-mobile-position-block-start elementor-widget elementor-widget-icon-box" data-id="ead00e5" data-element_type="widget" data-e-type="widget" data-widget_type="icon-box.default">
-							<div class="elementor-icon-box-wrapper">
-
-						<div class="elementor-icon-box-icon">
-				<span  class="elementor-icon">
-				<svg aria-hidden="true" class="e-font-icon-svg e-fas-undo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M212.333 224.333H12c-6.627 0-12-5.373-12-12V12C0 5.373 5.373 0 12 0h48c6.627 0 12 5.373 12 12v78.112C117.773 39.279 184.26 7.47 258.175 8.007c136.906.994 246.448 111.623 246.157 248.532C504.041 393.258 393.12 504 256.333 504c-64.089 0-122.496-24.313-166.51-64.215-5.099-4.622-5.334-12.554-.467-17.42l33.967-33.967c4.474-4.474 11.662-4.717 16.401-.525C170.76 415.336 211.58 432 256.333 432c97.268 0 176-78.716 176-176 0-97.267-78.716-176-176-176-58.496 0-110.28 28.476-142.274 72.333h98.274c6.627 0 12 5.373 12 12v48c0 6.627-5.373 12-12 12z"></path></svg>				</span>
-			</div>
-			
-						<div class="elementor-icon-box-content">
-
-				
-									<p class="elementor-icon-box-description">
-						Diritto di reso entro 14 giorni					</p>
-				
-			</div>
-			
-		</div>
-						</div>
-				</div>
-		<div class="elementor-element elementor-element-a2b959d e-con-full e-flex e-con e-child" data-id="a2b959d" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-eff329f elementor-view-stacked elementor-shape-circle elementor-position-block-start elementor-mobile-position-block-start elementor-widget elementor-widget-icon-box" data-id="eff329f" data-element_type="widget" data-e-type="widget" data-widget_type="icon-box.default">
-							<div class="elementor-icon-box-wrapper">
-
-						<div class="elementor-icon-box-icon">
-				<span  class="elementor-icon">
-				<svg aria-hidden="true" class="e-font-icon-svg e-fab-rocketchat" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M284.046,224.8a34.114,34.114,0,1,0,34.317,34.113A34.217,34.217,0,0,0,284.046,224.8Zm-110.45,0a34.114,34.114,0,1,0,34.317,34.113A34.217,34.217,0,0,0,173.6,224.8Zm220.923,0a34.114,34.114,0,1,0,34.317,34.113A34.215,34.215,0,0,0,394.519,224.8Zm153.807-55.319c-15.535-24.172-37.31-45.57-64.681-63.618-52.886-34.817-122.374-54-195.666-54a405.975,405.975,0,0,0-72.032,6.357,238.524,238.524,0,0,0-49.51-36.588C99.684-11.7,40.859.711,11.135,11.421A14.291,14.291,0,0,0,5.58,34.782C26.542,56.458,61.222,99.3,52.7,138.252c-33.142,33.9-51.112,74.776-51.112,117.337,0,43.372,17.97,84.248,51.112,118.148,8.526,38.956-26.154,81.816-47.116,103.491a14.284,14.284,0,0,0,5.555,23.34c29.724,10.709,88.549,23.147,155.324-10.2a238.679,238.679,0,0,0,49.51-36.589A405.972,405.972,0,0,0,288,460.14c73.313,0,142.8-19.159,195.667-53.975,27.371-18.049,49.145-39.426,64.679-63.619,17.309-26.923,26.07-55.916,26.07-86.125C574.394,225.4,565.634,196.43,548.326,169.485ZM284.987,409.9a345.65,345.65,0,0,1-89.446-11.5l-20.129,19.393a184.366,184.366,0,0,1-37.138,27.585,145.767,145.767,0,0,1-52.522,14.87c.983-1.771,1.881-3.563,2.842-5.356q30.258-55.68,16.325-100.078c-32.992-25.962-52.778-59.2-52.778-95.4,0-83.1,104.254-150.469,232.846-150.469s232.867,67.373,232.867,150.469C517.854,342.525,413.6,409.9,284.987,409.9Z"></path></svg>				</span>
-			</div>
-			
-						<div class="elementor-icon-box-content">
-
-				
-									<p class="elementor-icon-box-description">
-						Assistenza telefonica e via e-mail					</p>
-				
-			</div>
-			
-		</div>
-						</div>
-				</div>
-					</div>
-				</div>
-				</div>
-			
-
+<footer class="sbh-foot">
+    <div class="sbh-foot__inner">
+        <div>
+            <h2>Legna da Ardere Trasaghis</h2>
+            <p>LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC<br>Via Armando Diaz, SNC, 33010 Trasaghis (UD)<br>P.IVA e C.F. 03162980308</p>
+            <p><a href="tel:+393471566134">+39 347 156 6134</a><br><a href="tel:+393332320916">+39 333 232 0916</a><br><a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a></p>
+        </div>
+        <div>
+            <h3>Informazioni</h3>
+            <ul>
+                <li><a href="{{ url('/chi-siamo') }}">Chi siamo</a></li>
+                <li><a href="{{ route('shop') }}">Tutti i prodotti</a></li>
+                <li><a href="{{ route('contact') }}">Contattaci</a></li>
+                <li><a href="{{ route('tracking-order') }}">Traccia ordine</a></li>
+                <li><a href="{{ auth()->check() ? route('account') : route('login') }}">Il mio account</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Condizioni</h3>
+            <ul>
+                <li><a href="{{ url('/termini-e-condizioni') }}">Termini e condizioni</a></li>
+                <li><a href="{{ url('/spedizione-e-consegna') }}">Spedizione e consegna</a></li>
+                <li><a href="{{ url('/resi-e-rimborsi') }}">Resi e rimborsi</a></li>
+                <li><a href="{{ url('/metodi-di-pagamento') }}">Metodi di pagamento</a></li>
+                <li><a href="{{ url('/privacy') }}">Privacy</a></li>
+                <li><a href="{{ url('/note-legali') }}">Note legali</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="sbh-foot__bar">© {{ date('Y') }} Legna da Ardere Trasaghis</div>
+</footer>
 </div><!-- #content -->
-	
+
 @endsection

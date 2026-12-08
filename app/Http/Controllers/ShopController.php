@@ -23,10 +23,18 @@ class ShopController extends Controller
         $pelletofenProducts = $byCategory('stufe-a-pellet');
         $holzpelletsProducts = $byCategory('pellet-di-legno');
         $brennholzProducts = $byCategory('legna-da-ardere');
+        $briquetteProducts = $byCategory('bricchetti-di-legno');
+
+        $homeRails = [
+            ['title' => 'Legna da ardere', 'slug' => 'legna-da-ardere', 'products' => $brennholzProducts],
+            ['title' => 'Bricchetti di legno', 'slug' => 'bricchetti-di-legno', 'products' => $briquetteProducts],
+            ['title' => 'Pellet di legno', 'slug' => 'pellet-di-legno', 'products' => $holzpelletsProducts],
+            ['title' => 'Stufe a pellet', 'slug' => 'stufe-a-pellet', 'products' => $pelletofenProducts],
+        ];
 
         return view('home', compact(
-            'categories', 'featured',
-            'pelletofenProducts', 'holzpelletsProducts', 'brennholzProducts'
+            'categories', 'featured', 'homeRails',
+            'pelletofenProducts', 'holzpelletsProducts', 'brennholzProducts', 'briquetteProducts'
         ));
     }
 
