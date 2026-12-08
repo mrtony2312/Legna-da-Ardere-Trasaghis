@@ -10,7 +10,7 @@
 @php($homeCartCount = (int) ($cartCount ?? collect(session('cart', []))->sum()))
 <style>
 body.home #site-header, body.home #site-footer { display:none !important; }
-body.home { background:#fff; }
+body.home { background:#fff; overflow-x:hidden; }
 .sbh-chrome { --sbh-green:#6FA33F; --sbh-bar:#3E5C2E; --sbh-orange:#e87722; background:#fff; color:#241C16; }
 .sbh-topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:38px; padding:6px 28px; background:var(--sbh-bar); color:#fff; font-size:13px; }
 .sbh-topbar p { margin:0; text-align:center; flex:1; }
