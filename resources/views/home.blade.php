@@ -233,7 +233,7 @@
 
 				
 									<p class="elementor-icon-box-description">
-						Assistenza telefonica					</p>
+						Assistenza telefonica e via e-mail					</p>
 				
 			</div>
 			

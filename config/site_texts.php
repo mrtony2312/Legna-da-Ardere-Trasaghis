@@ -45,7 +45,7 @@ return [
     ],
 
     'defaults' => [
-        'bank.message_html' => '<p>Paga direttamente sul nostro conto bancario. L\'ordine verrà spedito solo dopo la ricezione del pagamento.</p><p>Dopo aver effettuato il bonifico, puoi inviarci la ricevuta via WhatsApp per velocizzare la spedizione.</p><p>Ti preghiamo di inviarci una copia del bonifico al +39 347 156 6134.</p>',
+        'bank.message_html' => '<p>Paga direttamente sul nostro conto bancario. L\'ordine verrà spedito solo dopo la ricezione del pagamento.</p><p>Dopo aver effettuato il bonifico, puoi inviarci la ricevuta via WhatsApp per velocizzare la spedizione.</p><p>Ti preghiamo di inviarci una copia del bonifico al +39 347 156 6134 oppure a contatto@legnatrasaghis.it.</p>',
         'bank.show_on_confirmation' => '0',
         'bank.holder' => '',
         'bank.iban' => '',

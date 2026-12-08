@@ -22,10 +22,14 @@ Legna da Ardere Trasaghis
 <x-slot:footer>
 <x-mail::footer>
 **Legna da Ardere Trasaghis**<br>
+LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC<br>
+Via Armando Diaz, SNC, 33010 Trasaghis (UD), Italia<br>
+P.IVA e C.F. 03162980308<br>
 <a href="tel:+393471566134">+39 347 156 6134</a>
 · <a href="tel:+393332320916">+39 333 232 0916</a><br>
-Via Armando Diaz, SNC, 33010 Trasaghis (UD), Italia<br><br>
-© {{ date('Y') }} LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC. Tutti i diritti riservati.
+<a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a><br>
+<a href="{{ config('app.url') }}">{{ config('app.url') }}</a><br><br>
+© {{ date('Y') }} Legna da Ardere Trasaghis. Tutti i diritti riservati.
 </x-mail::footer>
 </x-slot:footer>
 </x-mail::layout>

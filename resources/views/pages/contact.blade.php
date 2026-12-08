@@ -13,7 +13,7 @@
 				<p><strong>Siamo qui per te</strong></p>
 				<p>Hai domande sui nostri prodotti, sul tuo ordine, sulle condizioni di consegna oppure hai bisogno di una consulenza personalizzata?</p>
 				<p>Il team di Legna da Ardere Trasaghis è a tua disposizione. Supportiamo clienti privati e aziende per i prodotti in vendita sul negozio: legna da ardere, pellet, bricchetti e stufe a pellet.</p>
-				<p>Il negozio è gestito da LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC, società in nome collettivo. Puoi chiamarci o scrivere tramite il modulo: un indirizzo e-mail commerciale non è ancora pubblicato.</p>
+				<p>Il negozio è gestito da LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC, società in nome collettivo. Puoi chiamarci, scriverci a <a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a> o usare il modulo.</p>
 			</div>
 
 			<div class="contact-info">
@@ -22,6 +22,12 @@
 						<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.4 0 .7-.3 1l-2.2 2.2z"/></svg>
 					</span>
 					<a href="tel:+393471566134">+39 347 156 6134</a>
+				</div>
+				<div class="contact-info__item">
+					<span class="contact-info__icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
+					</span>
+					<a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a>
 				</div>
 				<div class="contact-info__item">
 					<a href="tel:+393332320916">+39 333 232 0916</a>

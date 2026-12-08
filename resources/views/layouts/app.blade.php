@@ -40,6 +40,7 @@
             "legalName": "LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC",
             "url": "{{ url('/') }}",
             "telephone": "+39 347 156 6134",
+            "email": "contatto@legnatrasaghis.it",
             "vatID": "IT03162980308",
             "taxID": "03162980308",
             "logo": "{{ asset('images/logo-trasaghis.png') }}",
@@ -1739,6 +1740,11 @@
                                         </div>
 
                                         <div>
+                                            <span style="font-weight:600;">E-mail:</span>
+                                            <a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a>
+                                        </div>
+
+                                        <div>
                                             <span style="font-weight:600;">Telefono:</span>
                                             <a href="tel:+393332320916">+39 333 232 0916</a>
                                         </div>
@@ -2147,6 +2153,11 @@
                                         <div>
                                             <span style="color:#000;font-weight:600;">Telefono:</span>
                                             <a href="tel:+393471566134">+39 347 156 6134</a>
+                                        </div>
+
+                                        <div>
+                                            <span style="font-weight:600;">E-mail:</span>
+                                            <a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a>
                                         </div>
 
                                         <div>
