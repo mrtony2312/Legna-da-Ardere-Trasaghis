@@ -26,25 +26,26 @@
 
 <div id="site-content" class="site-content">
 <style>
-body.home #site-header, body.home #site-footer, body.home .motta-mobile-navigation { display:none !important; }
+body.home #site-header, body.home .motta-mobile-navigation { display:none !important; }
 body.home { background:#fff; overflow-x:hidden; color:#1d2128; }
 body.home #site-content { margin:0; padding:0; }
-#fx { --ink:#1d2128; --muted:#6d7178; --line:#e6e6e6; font-family:Arial, Helvetica, sans-serif; }
+#fx { --ink:#1d2128; --muted:#6d7178; --line:#e6e6e6; font-family:var(--mt-font__main, "Outfit", Arial, sans-serif); }
 #fx a { color:inherit; }
-#fx button { font-family:inherit; }
+#fx button { font-family:inherit; min-width:0 !important; width:auto; padding:0; background:transparent; border:0; color:inherit; box-shadow:none; }
 .fx-top { background:#111; color:#fff; text-align:center; font-size:12px; letter-spacing:.04em; padding:10px 16px; }
-.fx-head { background:#fff; border-bottom:1px solid var(--line); }
+.fx-head { background:#fff; border-bottom:1px solid var(--line); position:relative; z-index:20; }
 .fx-head__row { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; max-width:1440px; margin:0 auto; padding:18px 28px 8px; }
 .fx-logo img { display:block; width:150px; height:auto; margin:0 auto; }
-.fx-icons { display:flex; justify-content:flex-end; align-items:center; gap:18px; }
-.fx-icons a { position:relative; display:inline-flex; color:#1d2128; text-decoration:none; }
-.fx-icons b { position:absolute; top:-7px; right:-9px; min-width:16px; height:16px; padding:0 4px; border-radius:99px; background:#111; color:#fff; font-size:10px; line-height:16px; text-align:center; }
-.fx-nav { display:flex; justify-content:center; gap:28px; max-width:1440px; margin:0 auto; padding:8px 20px 16px; }
-.fx-nav a, .fx-drop > span { color:#1d2128; text-decoration:none; font-size:14px; font-weight:500; }
-.fx-drop { position:relative; }
-.fx-drop__menu { display:none; position:absolute; top:100%; left:0; z-index:5; min-width:220px; padding:8px; background:#fff; border:1px solid var(--line); }
-.fx-drop:hover .fx-drop__menu, .fx-drop:focus-within .fx-drop__menu { display:grid; }
-.fx-drop__menu a { padding:8px 10px; }
+.fx-iconbtn, .fx-icons a { position:relative; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; color:#1d2128; text-decoration:none; cursor:pointer; }
+.fx-icons { display:flex; justify-content:flex-end; align-items:center; gap:4px; }
+.fx-icons b { position:absolute; top:2px; right:0; min-width:16px; height:16px; padding:0 4px; border-radius:99px; background:#111; color:#fff; font-size:10px; line-height:16px; text-align:center; }
+.fx-search { display:none; align-items:center; gap:8px; max-width:720px; margin:0 auto 14px; padding:0 28px; }
+.fx-search.is-on { display:flex; }
+.fx-search input { flex:1; height:44px; border:1px solid var(--line); padding:0 14px; font:inherit; font-size:14px; }
+#fx .fx-search button { height:44px; padding:0 18px; background:#111; color:#fff; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
+.fx-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 28px; max-width:1440px; margin:0 auto; padding:8px 20px 16px; }
+.fx-nav a { color:#1d2128; text-decoration:none; font-size:14px; font-weight:500; padding:8px 0; border-bottom:1px solid transparent; }
+.fx-nav a:hover, .fx-nav a.is-on { border-bottom-color:#111; }
 .fx-hero { position:relative; min-height:78vh; display:flex; align-items:center; background:#111 center/cover no-repeat; }
 .fx-hero__shade { position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.12) 70%); }
 .fx-hero__inner { position:relative; z-index:1; max-width:640px; padding:72px 8vw; color:#fff; }
@@ -54,24 +55,22 @@ body.home #site-content { margin:0; padding:0; }
 .fx-btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 26px; background:#111; color:#fff !important; text-decoration:none; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border:0; cursor:pointer; }
 .fx-btn--light { background:#fff; color:#111 !important; }
 .fx-dots { position:absolute; left:8vw; bottom:28px; z-index:1; display:flex; gap:8px; }
-.fx-dots button { width:28px; height:3px; padding:0; border:0; background:rgba(255,255,255,.45); cursor:pointer; }
+#fx .fx-dots button { width:28px; min-width:28px; height:3px; padding:0; border:0; background:rgba(255,255,255,.45); cursor:pointer; }
 .fx-dots button.is-on { background:#fff; }
 .fx-section { max-width:1440px; margin:0 auto; padding:72px 28px; }
 .fx-kicker { margin:0 0 10px; color:#8a8f98; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; text-align:center; }
 .fx-section h2, .fx-dark h2, .fx-split h2 { margin:0 0 12px; font-family:Georgia, "Times New Roman", serif; font-size:clamp(32px, 4vw, 48px); font-weight:500; text-align:center; }
 .fx-lead { margin:0 auto 28px; max-width:560px; color:var(--muted); text-align:center; line-height:1.6; }
 .fx-tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 0; margin:0 0 28px; padding:0; list-style:none; }
-.fx-tabs button { background:none; border:0; border-bottom:1px solid transparent; padding:10px 18px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; color:#1d2128; }
-.fx-tabs button.is-on { border-bottom-color:#111; }
-.fx-tabs span { margin-left:6px; color:#8a8f98; font-weight:500; }
+#fx .fx-tabs button { background:none; border:0; border-bottom:1px solid transparent; padding:10px 18px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; color:#1d2128; }
+#fx .fx-tabs button.is-on { border-bottom-color:#111; }
 .fx-panel { display:none; }
 .fx-panel.is-on { display:block; }
 .fx-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
 .fx-card { min-width:0; }
-.fx-card__media { position:relative; aspect-ratio:1 / 1.15; background:#f6f6f6; overflow:hidden; }
-.fx-card__media > a { display:block; height:100%; }
-#fx .fx-card__media img { width:100%; height:100%; object-fit:cover; display:block; }
-.fx-card__cart { position:absolute; left:12px; right:12px; bottom:12px; }
+.fx-card__media { display:block; aspect-ratio:1 / 1; background:#f6f6f6; overflow:hidden; }
+#fx .fx-card__media img { width:100%; height:100%; object-fit:contain; display:block; }
+.fx-card__cart { margin-top:12px; }
 #fx .fx-card__cart button { width:100%; min-width:0; height:42px; padding:0 12px; border:0; background:#111; color:#fff; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
 #fx .fx-card__cart button:disabled { background:#b9b9b9; cursor:default; }
 .fx-card h3 { margin:12px 0 4px; font-size:15px; font-weight:500; line-height:1.35; }
@@ -80,11 +79,10 @@ body.home #site-content { margin:0; padding:0; }
 .fx-dark { background:#161616; color:#fff; padding:72px 28px 36px; }
 .fx-dark .fx-kicker, .fx-dark .fx-lead { color:rgba(255,255,255,.72); }
 .fx-dark h2 { color:#fff; }
-.fx-mosaic { max-width:1100px; margin:36px auto 0; display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; align-items:end; }
-.fx-mosaic a { display:block; overflow:hidden; background:#222; }
-.fx-mosaic img { display:block; width:100%; height:280px; object-fit:cover; }
-.fx-mosaic a:nth-child(2) { transform:translateY(-28px); }
-.fx-mosaic a:nth-child(3) { transform:translateY(18px); }
+.fx-mosaic { max-width:1100px; margin:36px auto 0; display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; }
+.fx-mosaic a { position:relative; display:block; overflow:hidden; background:#222; color:#fff; text-decoration:none; }
+.fx-mosaic img { display:block; width:100%; height:320px; object-fit:cover; }
+.fx-mosaic span { position:absolute; left:0; right:0; bottom:0; padding:28px 14px 14px; background:linear-gradient(transparent, rgba(0,0,0,.72)); font-size:15px; font-weight:600; }
 .fx-split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; max-width:1440px; margin:0 auto; padding:72px 28px; }
 .fx-split h2, .fx-split .fx-kicker { text-align:left; }
 .fx-split__photo { min-height:520px; background:#eee center/cover no-repeat; }
@@ -94,28 +92,24 @@ body.home #site-content { margin:0; padding:0; }
 .fx-lines b { font-family:Georgia, serif; font-size:20px; font-weight:500; }
 .fx-lines strong { display:block; }
 .fx-lines span { color:var(--muted); font-size:13px; }
-.fx-perks { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; max-width:1440px; margin:0 auto; padding:28px; }
+.fx-perks { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; max-width:1440px; margin:0 auto; padding:28px 28px 56px; }
 .fx-perk { display:flex; gap:14px; align-items:flex-start; padding:8px; }
 .fx-perk i { flex:none; width:42px; height:42px; border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; font-style:normal; }
 .fx-perk strong { display:block; font-size:16px; font-weight:600; }
 .fx-perk span { display:block; color:var(--muted); font-size:13px; line-height:1.4; }
-.fx-foot { border-top:1px solid var(--line); padding:40px 28px 24px; }
-.fx-foot__grid { max-width:1440px; margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:28px; }
-.fx-foot h2 { margin:0 0 10px; font-family:Georgia, serif; font-size:28px; font-weight:500; text-align:left; }
-.fx-foot p, .fx-foot a { color:#1d2128; text-decoration:none; line-height:1.55; }
-.fx-foot ul { margin:0; padding:0; list-style:none; }
-.fx-foot li { margin:0 0 6px; }
-.fx-foot__bar { max-width:1440px; margin:24px auto 0; padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
 @media (max-width: 980px) {
   .fx-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-  .fx-split, .fx-mosaic, .fx-perks, .fx-foot__grid { grid-template-columns:1fr; }
-  .fx-mosaic a, .fx-mosaic a:nth-child(2), .fx-mosaic a:nth-child(3) { transform:none; }
+  .fx-split, .fx-mosaic, .fx-perks { grid-template-columns:1fr 1fr; }
   .fx-split__photo { min-height:320px; }
 }
 @media (max-width: 680px) {
-  .fx-head__row { grid-template-columns:auto 1fr; }
-  .fx-logo { grid-column:1 / -1; }
-  .fx-nav { justify-content:flex-start; overflow:auto; gap:18px; }
+  .fx-head__row { grid-template-columns:auto 1fr auto; }
+  .fx-logo { grid-column:1 / -1; grid-row:1; }
+  .fx-head__row > div:first-child { grid-row:2; }
+  .fx-icons { grid-row:2; }
+  .fx-nav { justify-content:flex-start; flex-wrap:nowrap; overflow:auto; gap:18px; padding-bottom:12px; }
+  .fx-nav a { white-space:nowrap; }
+  .fx-split, .fx-mosaic, .fx-perks { grid-template-columns:1fr; }
   .fx-hero { min-height:70vh; }
   .fx-grid { grid-template-columns:1fr 1fr; gap:10px; }
 }
@@ -125,9 +119,11 @@ body.home #site-content { margin:0; padding:0; }
     <div class="fx-top">Consegna gratuita in tutta l’Italia · Legna, bricchetti, pellet e stufe a pellet · Assistenza telefonica e via e-mail</div>
     <header class="fx-head">
         <div class="fx-head__row">
-            <form class="fx-search" method="get" action="{{ route('shop') }}" style="display:flex;gap:8px;align-items:center;">
-                <input type="search" name="s" placeholder="Cerca" aria-label="Cerca prodotti" style="height:36px;border:0;border-bottom:1px solid #e6e6e6;outline:0;width:min(220px, 40vw);">
-            </form>
+            <div>
+                <button type="button" class="fx-iconbtn" data-search-open aria-label="Cerca" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm6.2-1.3L21 21"/></svg>
+                </button>
+            </div>
             <a class="fx-logo" href="{{ route('home') }}"><img src="{{ asset('images/logo-trasaghis.png') }}" alt="Legna da Ardere Trasaghis"></a>
             <div class="fx-icons">
                 <a href="{{ auth()->check() ? route('account') : route('login') }}" aria-label="Il mio account">
@@ -142,17 +138,15 @@ body.home #site-content { margin:0; padding:0; }
                 </a>
             </div>
         </div>
+        <form class="fx-search" data-search method="get" action="{{ route('shop') }}">
+            <input type="search" name="s" placeholder="Cerca prodotti" aria-label="Cerca prodotti">
+            <button type="submit">Cerca</button>
+        </form>
         <nav class="fx-nav" aria-label="Menu principale">
-            <a href="{{ route('home') }}">Pagina iniziale</a>
-            <a href="{{ route('shop') }}">Tutti i prodotti</a>
-            <div class="fx-drop">
-                <span>Categorie</span>
-                <div class="fx-drop__menu">
-                    @foreach($homeRails as $rail)
-                        <a href="{{ route('category', $rail['slug']) }}">{{ $rail['title'] }}</a>
-                    @endforeach
-                </div>
-            </div>
+            @foreach($homeRails as $rail)
+                <a href="{{ route('category', $rail['slug']) }}">{{ $rail['title'] }}</a>
+            @endforeach
+            <a href="{{ route('shop') }}">Negozio</a>
             <a href="{{ route('contact') }}">Contattaci</a>
             <a href="{{ route('tracking-order') }}">Traccia ordine</a>
         </nav>
@@ -179,7 +173,7 @@ body.home #site-content { margin:0; padding:0; }
         <p class="fx-lead">Legna, bricchetti, pellet e stufe a pellet per il riscaldamento di casa.</p>
         <ul class="fx-tabs" role="tablist">
             @foreach($panels as $index => $panel)
-                <li><button type="button" class="{{ $index === 0 ? 'is-on' : '' }}" data-tab="{{ $panel['key'] }}">{{ $panel['title'] }} <span>{{ $panel['products']->count() }}</span></button></li>
+                <li><button type="button" class="{{ $index === 0 ? 'is-on' : '' }}" data-tab="{{ $panel['key'] }}">{{ $panel['title'] }}</button></li>
             @endforeach
         </ul>
         @foreach($panels as $index => $panel)
@@ -187,24 +181,22 @@ body.home #site-content { margin:0; padding:0; }
                 <div class="fx-grid">
                     @foreach($panel['products'] as $product)
                         <article class="fx-card">
-                            <div class="fx-card__media">
-                                <a href="{{ route('product', $product->slug) }}">
-                                    <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
-                                </a>
-                                <span class="fx-card__cart">
-                                    @if($product->in_stock)
-                                        <form action="{{ route('cart.add', $product) }}" method="POST">
-                                            @csrf
-                                            <input type="hidden" name="quantity" value="1">
-                                            <button type="submit">Aggiungi al carrello</button>
-                                        </form>
-                                    @else
-                                        <button type="button" disabled>Esaurito</button>
-                                    @endif
-                                </span>
-                            </div>
+                            <a class="fx-card__media" href="{{ route('product', $product->slug) }}">
+                                <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
+                            </a>
                             <h3><a href="{{ route('product', $product->slug) }}">{{ $product->name }}</a></h3>
-                            <div class="price">{{ number_format($product->price, 2, ',', '.') }} €</div>
+                            <div class="price"><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price, 2) }}</div>
+                            <div class="fx-card__cart">
+                                @if($product->in_stock)
+                                    <form action="{{ route('cart.add', $product) }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="quantity" value="1">
+                                        <button type="submit">Aggiungi al carrello</button>
+                                    </form>
+                                @else
+                                    <button type="button" disabled>Esaurito</button>
+                                @endif
+                            </div>
                         </article>
                     @endforeach
                 </div>
@@ -218,10 +210,10 @@ body.home #site-content { margin:0; padding:0; }
         <p class="fx-lead">Dalla legna da ardere alle stufe a pellet, ogni prodotto è consegnato in Italia.</p>
         <div style="text-align:center;"><a class="fx-btn fx-btn--light" href="{{ route('shop') }}">Tutti i prodotti</a></div>
         <div class="fx-mosaic">
-            <a href="{{ route('category', 'legna-da-ardere') }}"><img src="{{ asset('wp-content/uploads/2026/05/pr-kaminholz-birke.jpg') }}" alt="Legna da ardere"></a>
-            <a href="{{ route('category', 'bricchetti-di-legno') }}"><img src="{{ asset('wp-content/uploads/2026/06/BNA10-Nestro-XL-Red-Hartholz-3erBrikett-schraeg.webp') }}" alt="Bricchetti di legno"></a>
-            <a href="{{ route('category', 'pellet-di-legno') }}"><img src="{{ asset('wp-content/uploads/2026/08/slider-934274-43347-44704.jpg') }}" alt="Pellet di legno"></a>
-            <a href="{{ route('category', 'stufe-a-pellet') }}"><img src="{{ asset('wp-content/uploads/2026/05/ID_191098_orig.jpg') }}" alt="Stufe a pellet"></a>
+            <a href="{{ route('category', 'legna-da-ardere') }}"><img src="{{ asset('wp-content/uploads/2026/05/pr-kaminholz-birke.jpg') }}" alt=""><span>Legna da ardere</span></a>
+            <a href="{{ route('category', 'bricchetti-di-legno') }}"><img src="{{ asset('wp-content/uploads/2026/06/BNA10-Nestro-XL-Red-Hartholz-3erBrikett-schraeg.webp') }}" alt=""><span>Bricchetti di legno</span></a>
+            <a href="{{ route('category', 'pellet-di-legno') }}"><img src="{{ asset('wp-content/uploads/2026/08/slider-934274-43347-44704.jpg') }}" alt=""><span>Pellet di legno</span></a>
+            <a href="{{ route('category', 'stufe-a-pellet') }}"><img src="{{ asset('wp-content/uploads/2026/05/ID_191098_orig.jpg') }}" alt=""><span>Stufe a pellet</span></a>
         </div>
     </section>
 
@@ -236,7 +228,7 @@ body.home #site-content { margin:0; padding:0; }
                     <li>
                         <a href="{{ route('category', $rail['slug']) }}">
                             <b>{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</b>
-                            <span><strong style="color:#1d2128;font-size:16px;">{{ $rail['title'] }}</strong>{{ $rail['products']->count() }} prodotti in evidenza</span>
+                            <span><strong style="color:#1d2128;font-size:16px;">{{ $rail['title'] }}</strong>Vedi la categoria</span>
                             <span>Vedi</span>
                         </a>
                     </li>
@@ -252,32 +244,6 @@ body.home #site-content { margin:0; padding:0; }
         <div class="fx-perk"><i>€</i><div><strong>Bonifico anticipato</strong><span>L’ordine parte dopo la ricezione del pagamento</span></div></div>
     </section>
 
-    <footer class="fx-foot">
-        <div class="fx-foot__grid">
-            <div>
-                <h2>Legna da Ardere Trasaghis</h2>
-                <p>LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC<br>Via Armando Diaz, SNC, 33010 Trasaghis (UD)<br>P.IVA e C.F. 03162980308</p>
-            </div>
-            <div>
-                <ul>
-                    <li><a href="{{ route('shop') }}">Tutti i prodotti</a></li>
-                    <li><a href="{{ route('contact') }}">Contattaci</a></li>
-                    <li><a href="{{ route('tracking-order') }}">Traccia ordine</a></li>
-                    <li><a href="{{ auth()->check() ? route('account') : route('login') }}">Il mio account</a></li>
-                </ul>
-            </div>
-            <div>
-                <ul>
-                    <li><a href="{{ url('/termini-e-condizioni') }}">Termini e condizioni</a></li>
-                    <li><a href="{{ url('/spedizione-e-consegna') }}">Spedizione e consegna</a></li>
-                    <li><a href="{{ url('/resi-e-rimborsi') }}">Resi e rimborsi</a></li>
-                    <li><a href="{{ url('/privacy') }}">Privacy</a></li>
-                    <li><a href="{{ url('/note-legali') }}">Note legali</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="fx-foot__bar">© {{ date('Y') }} Legna da Ardere Trasaghis</div>
-    </footer>
 </div>
 <script>
 const slides = @json($fashionSlides);
@@ -295,6 +261,15 @@ function showSlide(index) {
     dots.forEach((dot, dotIndex) => dot.classList.toggle('is-on', dotIndex === index));
 }
 dots.forEach((dot) => dot.addEventListener('click', () => showSlide(Number(dot.dataset.heroDot))));
+const searchForm = document.querySelector('[data-search]');
+const searchOpen = document.querySelector('[data-search-open]');
+searchOpen.addEventListener('click', () => {
+    const open = searchForm.classList.toggle('is-on');
+    searchOpen.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+        searchForm.querySelector('input').focus();
+    }
+});
 document.querySelectorAll('[data-tab]').forEach((tab) => {
     tab.addEventListener('click', () => {
         document.querySelectorAll('[data-tab]').forEach((item) => item.classList.toggle('is-on', item === tab));

@@ -7,7 +7,7 @@
 
 <div id="page-header" class="page-header page-header--products page-header--standard page-header--text-custom">
 	<div class="container clearfix">
-		<nav class="woocommerce-breadcrumb site-breadcrumb"><a href="{{ route('home') }}">Home</a><span class="motta-svg-icon motta-svg-icon--right" ><svg width="24" height="24" aria-hidden="true" role="img" focusable="false" viewBox="0 0 32 32"><path d="M11.42 29.42l-2.84-2.84 10.6-10.58-10.6-10.58 2.84-2.84 13.4 13.42z"></path></svg></span>{{ $category->name }}</nav>
+		<nav class="woocommerce-breadcrumb site-breadcrumb"><a href="{{ route('home') }}">Pagina iniziale</a><span class="motta-svg-icon motta-svg-icon--right" ><svg width="24" height="24" aria-hidden="true" role="img" focusable="false" viewBox="0 0 32 32"><path d="M11.42 29.42l-2.84-2.84 10.6-10.58-10.6-10.58 2.84-2.84 13.4 13.42z"></path></svg></span>{{ $category->name }}</nav>
 		<div class="page-header__content">
 			{{-- Hero image is locked in catalog.css (slider-zermatt-pellets-2.jpg) for all categories. --}}
 			<div class="page-header__image" aria-hidden="true"></div>

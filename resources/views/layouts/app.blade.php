@@ -667,7 +667,41 @@
         }
 
         .header-empty-space {
-            min-width: 266px;
+            min-width: 0;
+        }
+
+        .site-header__desktop .header-main .site-header__container,
+        .site-header__desktop .header-sticky .site-header__container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 1440px;
+        }
+
+        .site-header__desktop .header-left-items,
+        .site-header__desktop .header-right-items {
+            flex: 0 0 auto;
+        }
+
+        .site-header__desktop .header-right-items {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .site-header__desktop .header-center-items {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .site-header__desktop .header-search.header-search--form {
+            flex: 1 1 auto;
+            min-width: 180px;
+            max-width: none !important;
+            width: auto !important;
         }
 
         #site-header .header-v11 .header-main {
@@ -1125,22 +1159,22 @@
                                 <div class="header-category__content">
                                     <nav class="header-category__menu">
                                         <ul id="menu-category-menu-home-3" class="menu">
-                                            <li id="menu-item-21111"
-                                                class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21111">
-                                                <a href="/categoria-prodotto/pellet-di-legno/"
-                                                    data-title="Pellet di legno">Pellet di legno</a></li>
                                             <li id="menu-item-21112"
                                                 class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21112">
                                                 <a href="/categoria-prodotto/legna-da-ardere/"
                                                     data-title="Legna da ardere">Legna da ardere</a></li>
-                                            <li id="menu-item-21113"
-                                                class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21113">
-                                                <a href="/categoria-prodotto/stufe-a-pellet/"
-                                                    data-title="Stufe a pellet">Stufe a pellet</a></li>
                                             <li id="menu-item-21468"
                                                 class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21468">
                                                 <a href="/categoria-prodotto/bricchetti-di-legno/"
                                                     data-title="Bricchetti di legno">Bricchetti di legno</a></li>
+                                            <li id="menu-item-21111"
+                                                class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21111">
+                                                <a href="/categoria-prodotto/pellet-di-legno/"
+                                                    data-title="Pellet di legno">Pellet di legno</a></li>
+                                            <li id="menu-item-21113"
+                                                class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21113">
+                                                <a href="/categoria-prodotto/stufe-a-pellet/"
+                                                    data-title="Stufe a pellet">Stufe a pellet</a></li>
                                         </ul>
                                     </nav>
                                 </div>
@@ -1148,7 +1182,7 @@
 
 
                             <div class="header-search header-search--form header-search--large motta-skin--base header-search--outside"
-                                data-width="817" style="max-width:817px">
+                                data-width="100">
                                 @php
                                     $searchCat = collect((array) request('product_cat'))->first() ?: '0';
                                     if ($searchCat === '0' || $searchCat === '') {
@@ -1184,7 +1218,7 @@
                                             placeholder="Cerca prodotti" autocomplete="off">
                                         <div class="header-search__categories">
                                             <div class="header-search__categories-title">
-                                                <span>Select Categories</span>
+                                                <span>Seleziona una categoria</span>
                                                 <span
                                                     class="motta-svg-icon motta-svg-icon--close header-search__categories-close"
                                                     role="button" tabindex="0" aria-label="Chiudi"><svg
@@ -1335,21 +1369,21 @@
                                 <nav class="header-category__menu">
                                     <ul id="menu-category-menu-home-4" class="menu">
                                         <li
-                                            class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21111">
-                                            <a href="/categoria-prodotto/pellet-di-legno/"
-                                                data-title="Pellet di legno">Pellet di legno</a></li>
-                                        <li
                                             class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21112">
                                             <a href="/categoria-prodotto/legna-da-ardere/"
                                                 data-title="Legna da ardere">Legna da ardere</a></li>
                                         <li
-                                            class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21113">
-                                            <a href="/categoria-prodotto/stufe-a-pellet/"
-                                                data-title="Stufe a pellet">Stufe a pellet</a></li>
-                                        <li
                                             class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21468">
                                             <a href="/categoria-prodotto/bricchetti-di-legno/"
                                                 data-title="Bricchetti di legno">Bricchetti di legno</a></li>
+                                        <li
+                                            class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21111">
+                                            <a href="/categoria-prodotto/pellet-di-legno/"
+                                                data-title="Pellet di legno">Pellet di legno</a></li>
+                                        <li
+                                            class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21113">
+                                            <a href="/categoria-prodotto/stufe-a-pellet/"
+                                                data-title="Stufe a pellet">Stufe a pellet</a></li>
                                     </ul>
                                 </nav>
                             </div>
@@ -1357,7 +1391,7 @@
 
 
                         <div class="header-search header-search--form header-search--large motta-skin--base header-search--outside"
-                            data-width="817" style="max-width:817px">
+                            data-width="100">
                             @php
                                 $searchCat = collect((array) request('product_cat'))->first() ?: '0';
                                 if ($searchCat === '0' || $searchCat === '') {
@@ -1393,7 +1427,7 @@
                                         placeholder="Cerca prodotti" autocomplete="off">
                                     <div class="header-search__categories">
                                         <div class="header-search__categories-title">
-                                            <span>Select Categories</span>
+                                            <span>Seleziona una categoria</span>
                                             <span
                                                 class="motta-svg-icon motta-svg-icon--close header-search__categories-close"
                                                 role="button" tabindex="0" aria-label="Chiudi"><svg
@@ -2553,14 +2587,7 @@
         <hr class="mobile-menu__divider divider">
         <nav class="main-navigation primary-navigation">
             <ul id="menu-primary-menu" class="menu">
-                <li id="menu-item-21043"
-                    class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21043"><a
-                        href="/categoria-prodotto/pellet-di-legno/" data-title="Pellet di legno">Pellet di
-                        legno</a></li>
-                <li id="menu-item-21044"
-                    class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21044"><a
-                        href="/categoria-prodotto/stufe-a-pellet/" data-title="Stufe a pellet">Stufe a
-                        pellet</a></li>
+                <li class="menu-item"><a href="{{ route('shop') }}" data-title="Negozio">Negozio</a></li>
                 <li id="menu-item-21100"
                     class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21100"><a
                         href="/categoria-prodotto/legna-da-ardere/" data-title="Legna da ardere">Legna da
@@ -2569,6 +2596,15 @@
                     class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21473"><a
                         href="/categoria-prodotto/bricchetti-di-legno/"
                         data-title="Bricchetti di legno">Bricchetti di legno</a></li>
+                <li id="menu-item-21043"
+                    class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21043"><a
+                        href="/categoria-prodotto/pellet-di-legno/" data-title="Pellet di legno">Pellet di
+                        legno</a></li>
+                <li id="menu-item-21044"
+                    class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21044"><a
+                        href="/categoria-prodotto/stufe-a-pellet/" data-title="Stufe a pellet">Stufe a
+                        pellet</a></li>
+                <li class="menu-item"><a href="{{ route('contact') }}" data-title="Contattaci">Contattaci</a></li>
             </ul>
         </nav>
         <nav class="preferences-menu">
@@ -2776,18 +2812,20 @@
         <hr class="mobile-menu__divider divider">
         <nav class="main-navigation primary-navigation">
             <ul id="menu-primary-menu-1" class="menu">
-                <li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21043"><a
-                        href="/categoria-prodotto/pellet-di-legno/" data-title="Pellet di legno">Pellet di
-                        legno</a></li>
-                <li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21044"><a
-                        href="/categoria-prodotto/stufe-a-pellet/" data-title="Stufe a pellet">Stufe a
-                        pellet</a></li>
+                <li class="menu-item"><a href="{{ route('shop') }}" data-title="Negozio">Negozio</a></li>
                 <li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21100"><a
                         href="/categoria-prodotto/legna-da-ardere/" data-title="Legna da ardere">Legna da
                         ardere</a></li>
                 <li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21473"><a
                         href="/categoria-prodotto/bricchetti-di-legno/"
                         data-title="Bricchetti di legno">Bricchetti di legno</a></li>
+                <li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21043"><a
+                        href="/categoria-prodotto/pellet-di-legno/" data-title="Pellet di legno">Pellet di
+                        legno</a></li>
+                <li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-21044"><a
+                        href="/categoria-prodotto/stufe-a-pellet/" data-title="Stufe a pellet">Stufe a
+                        pellet</a></li>
+                <li class="menu-item"><a href="{{ route('contact') }}" data-title="Contattaci">Contattaci</a></li>
             </ul>
         </nav>
     </div>
