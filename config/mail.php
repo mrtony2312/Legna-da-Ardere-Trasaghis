@@ -1,5 +1,17 @@
 <?php
 
+$contactAddress = 'contatto@legnatrasaghis.it';
+
+$configuredFrom = env('MAIL_FROM_ADDRESS');
+$fromAddress = is_string($configuredFrom) && $configuredFrom !== '' && ! str_ends_with($configuredFrom, '@example.com')
+    ? $configuredFrom
+    : $contactAddress;
+
+$configuredAdmin = env('MAIL_ADMIN_ADDRESS');
+$adminAddress = is_string($configuredAdmin) && $configuredAdmin !== '' && ! str_ends_with($configuredAdmin, '@example.com')
+    ? $configuredAdmin
+    : $contactAddress;
+
 return [
 
     /*
@@ -111,11 +123,11 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'contatto@legnatrasaghis.it'),
+        'address' => $fromAddress,
         'name' => env('MAIL_FROM_NAME', 'Legna da Ardere Trasaghis'),
     ],
 
-    'admin_address' => env('MAIL_ADMIN_ADDRESS', 'contatto@legnatrasaghis.it'),
+    'admin_address' => $adminAddress,
 
     'markdown' => [
         'theme' => 'default',
