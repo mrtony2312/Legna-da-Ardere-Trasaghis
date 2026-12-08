@@ -40,20 +40,26 @@ body.home { background:#fff; }
 .sbh-home { --sbh-green:#6FA33F; --sbh-green-dark:#3E5C2E; --sbh-cream:#FBF7F1; --sbh-ink:#241C16; margin:0 auto 48px; max-width:1280px; padding:0 16px; }
 .sbh-more { display:flex; justify-content:center; margin:-8px 0 28px; }
 .sbh-more a { display:inline-flex; align-items:center; height:44px; padding:0 18px; border:1px solid #E4D6C5; border-radius:999px; color:#241C16; text-decoration:none; font-weight:700; }
-.sbh-block { margin:8px 0 34px; }
+.sbh-rails { background:#FBF7F1; margin:8px -16px 28px; padding:28px 16px 8px; }
+.sbh-block { margin:0 0 36px; }
 .sbh-block__head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin:0 0 14px; }
 .sbh-block__head p { margin:0; color:#6FA33F; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
 .sbh-block__head h2 { margin:4px 0 0; font-family:Georgia, "Times New Roman", serif; font-size:32px; font-weight:500; }
-.sbh-block__head a { color:#7A4423; font-weight:700; text-decoration:none; white-space:nowrap; }
-.sbh-rail { display:flex; gap:14px; overflow-x:auto; padding-bottom:8px; }
-.sbh-card { flex:0 0 250px; border:1px solid #E4D6C5; border-radius:14px; background:#fff; overflow:hidden; }
-.sbh-card img { display:block; width:100%; height:200px; object-fit:cover; background:#F6EEE4; }
-.sbh-card div { padding:12px 14px 14px; }
-.sbh-card h3 { margin:0 0 8px; font-size:15px; line-height:1.35; font-weight:650; }
+.sbh-block__tools { display:flex; align-items:center; gap:10px; }
+.sbh-block__tools a { color:#7A4423; font-weight:700; text-decoration:none; white-space:nowrap; }
+.sbh-arrow { width:40px; height:40px; border:1px solid #E4D6C5; border-radius:50%; background:#fff; color:#241C16; font-size:20px; line-height:1; cursor:pointer; }
+.sbh-rail { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:4px; }
+.sbh-rail::-webkit-scrollbar { display:none; }
+.sbh-card { flex:0 0 calc((100% - 42px) / 4); scroll-snap-align:start; display:flex; flex-direction:column; min-height:100%; border:1px solid #E4D6C5; border-radius:16px; background:#fff; overflow:hidden; }
+.sbh-card img { display:block; width:100%; height:230px; object-fit:contain; background:#f7f4ef; }
+.sbh-card div { display:flex; flex-direction:column; flex:1; padding:14px 14px 16px; }
+.sbh-card h3 { margin:0 0 10px; min-height:4.05em; font-size:15px; line-height:1.35; font-weight:650; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .sbh-card h3 a { color:#241C16; text-decoration:none; }
-.sbh-card .price { color:#3E5C2E; font-weight:700; }
-.sbh-card .ship { margin:6px 0 10px; color:#4E463D; font-size:13px; }
-.sbh-card button { width:100%; height:40px; border:0; border-radius:999px; background:#6FA33F; color:#fff; font-weight:700; cursor:pointer; }
+.sbh-card .price { color:#3E5C2E; font-weight:700; font-size:18px; }
+.sbh-card .ship { margin:6px 0 12px; color:#4E463D; font-size:13px; }
+.sbh-card form, .sbh-card .sbh-sold { margin-top:auto; }
+.sbh-card button { width:100%; height:42px; border:0; border-radius:999px; background:#6FA33F; color:#fff; font-weight:700; cursor:pointer; }
+.sbh-card button:disabled { background:#cfc8be; cursor:default; }
 .sbh-advice { display:grid; grid-template-columns:1.3fr .7fr; gap:22px; align-items:center; margin:10px 0 28px; padding:28px; border-radius:18px; background:#FBF7F1; }
 .sbh-advice p { margin:8px 0 16px; color:#4E463D; }
 .sbh-advice h2 { margin:6px 0 0; font-family:Georgia, "Times New Roman", serif; font-size:32px; font-weight:500; }
@@ -116,11 +122,14 @@ body.home { background:#fff; }
   .sbh-hero__inner { padding:40px 22px; }
   .sbh-hero h1 { font-size:40px; }
   .sbh-cats, .sbh-showcase { grid-template-columns:1fr 1fr; }
+  .sbh-card { flex-basis:calc((100% - 14px) / 2); }
   .sbh-perks, .sbh-values, .sbh-advice, .sbh-foot__inner { grid-template-columns:1fr; }
 }
 @media (max-width: 640px) {
   .sbh-account span { display:none; }
   .sbh-cats, .sbh-perks, .sbh-showcase, .sbh-values { grid-template-columns:1fr; }
+  .sbh-card { flex-basis:82%; }
+  .sbh-block__tools a { display:none; }
   .sbh-cat { min-height:260px; }
 }
 </style>
@@ -215,7 +224,7 @@ body.home { background:#fff; }
                     <span class="sbh-btn">Scopri →</span>
                 </span>
             </a>
-            <a class="sbh-cat" href="{{ route('category', 'stufe-a-pellet') }}" style="background-image:url('{{ asset('wp-content/uploads/2026/05/pelletofen-rekord-pellets_1280.webp') }}')">
+            <a class="sbh-cat" href="{{ route('category', 'stufe-a-pellet') }}" style="background-image:url('{{ asset('wp-content/uploads/2026/05/ID_191098_orig.jpg') }}')">
                 <span class="sbh-cat__body">
                     <h2>Stufe a pellet</h2>
                     <p>Calore costante per la casa</p>
@@ -249,19 +258,24 @@ body.home { background:#fff; }
             <div><strong>Pellet di legno</strong><span>Su pallet, per un riscaldamento pratico</span><em>Vedi →</em></div>
         </a>
         <a href="{{ route('category', 'stufe-a-pellet') }}">
-            <img src="{{ asset('wp-content/uploads/2026/05/pelletofen-rekord-pellets_1280.webp') }}" alt="Stufe a pellet">
+            <img src="{{ asset('wp-content/uploads/2026/05/ID_191098_orig.jpg') }}" alt="Stufe a pellet">
             <div><strong>Stufe a pellet</strong><span>Calore costante per la casa</span><em>Vedi →</em></div>
         </a>
     </section>
 <div class="sbh-more"><a href="{{ route('shop') }}">Tutti i prodotti</a></div>
+<div class="sbh-rails">
 @foreach($homeRails as $rail)
-<section class="sbh-block" aria-label="{{ $rail['title'] }}">
+<section class="sbh-block" data-rail aria-label="{{ $rail['title'] }}">
     <div class="sbh-block__head">
         <div>
             <p>Calore per la tua casa</p>
             <h2>{{ $rail['title'] }}</h2>
         </div>
-        <a href="{{ route('category', $rail['slug']) }}">Vedi tutto →</a>
+        <div class="sbh-block__tools">
+            <a href="{{ route('category', $rail['slug']) }}">Vedi tutto →</a>
+            <button class="sbh-arrow" type="button" data-rail-dir="-1" aria-label="Prodotti precedenti">‹</button>
+            <button class="sbh-arrow" type="button" data-rail-dir="1" aria-label="Prodotti successivi">›</button>
+        </div>
     </div>
     <div class="sbh-rail">
         @foreach($rail['products'] as $product)
@@ -278,7 +292,7 @@ body.home { background:#fff; }
                     <button type="submit">Aggiungi al carrello</button>
                 </form>
                 @else
-                <button type="button" disabled>Esaurito</button>
+                <button class="sbh-sold" type="button" disabled>Esaurito</button>
                 @endif
             </div>
         </article>
@@ -286,6 +300,19 @@ body.home { background:#fff; }
     </div>
 </section>
 @endforeach
+</div>
+<script>
+document.querySelectorAll('[data-rail]').forEach((block) => {
+    const rail = block.querySelector('.sbh-rail');
+    block.querySelectorAll('[data-rail-dir]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const card = rail.querySelector('.sbh-card');
+            const step = card ? card.getBoundingClientRect().width + 14 : 280;
+            rail.scrollBy({ left: Number(button.dataset.railDir) * step, behavior: 'smooth' });
+        });
+    });
+});
+</script>
 <section class="sbh-advice" aria-label="Consulenza">
     <div>
         <p class="sbh-intro__kicker">Consulenza</p>
