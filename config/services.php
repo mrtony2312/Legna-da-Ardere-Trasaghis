@@ -36,7 +36,7 @@ return [
     ],
 
     'whatsapp' => [
-        'number' => env('WHATSAPP_NUMBER', ''),
+        'number' => env('WHATSAPP_NUMBER', '+393471566134'),
         'message' => env('WHATSAPP_MESSAGE', 'Buongiorno, vorrei informazioni sui vostri prodotti.'),
     ],
 

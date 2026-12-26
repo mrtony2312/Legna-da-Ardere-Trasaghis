@@ -95,11 +95,23 @@
 </p>
 <p class="stock {{ $product->in_stock ? 'in-stock' : 'out-of-stock' }}">{{ $product->in_stock ? 'Disponibile' : 'Esaurito' }}</p>
 </div>
-@php($energyClass = (new \App\Support\MerchantListing($product))->energyEfficiencyClass())
-@php($merchantBrand = (new \App\Support\MerchantListing($product))->brand())
+@php($merchantListing = new \App\Support\MerchantListing($product))
+@php($energyClass = $merchantListing->energyEfficiencyClass())
+@php($merchantBrand = $merchantListing->brand())
+@php($merchantMpn = $merchantListing->mpn())
+@php($merchantGtin = $merchantListing->gtin())
+<p class="ph-product-condition">Condizione: Nuovo</p>
+<p class="ph-product-sku">SKU: {{ $merchantListing->id() }}</p>
 @if ($merchantBrand)
 <p class="ph-product-brand">Marca: {{ $merchantBrand }}</p>
 @endif
+@if ($merchantMpn)
+<p class="ph-product-mpn">MPN: {{ $merchantMpn }}</p>
+@endif
+@if ($merchantGtin)
+<p class="ph-product-gtin">GTIN / EAN: {{ $merchantGtin }}</p>
+@endif
+<p class="ph-product-total">Totale IVA inclusa, spedizione in Italia inclusa: €{{ number_format($product->price, 2) }}. Consegna in 2–4 giorni lavorativi.</p>
 @if ($energyClass)
 <p class="ph-energy-class">Classe di efficienza energetica: {{ $energyClass }}</p>
 @endif

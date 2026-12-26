@@ -45,7 +45,7 @@ Traccia ordine
 @if (filled(config('mail.admin_address')))
 Per domande sul tuo ordine scrivici in qualsiasi momento a [{{ config('mail.admin_address') }}](mailto:{{ config('mail.admin_address') }}).
 @else
-Per domande sul tuo ordine chiamaci al +39 347 156 6134.
+Per domande sul tuo ordine chiamaci al +39 347 156 6134 o al +39 333 232 0916.
 @endif
 
 Cordiali saluti,<br>

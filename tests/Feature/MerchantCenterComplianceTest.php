@@ -37,8 +37,12 @@ class MerchantCenterComplianceTest extends TestCase
         $response->assertSee('IVA inclusa', false);
         $response->assertSee('Reso entro 14 giorni', false);
         $response->assertSee('schema.org/InStock', false);
+        $response->assertSee('Condizione: Nuovo', false);
+        $response->assertSee('Disponibile', false);
+        $response->assertSee('Totale IVA inclusa, spedizione in Italia inclusa', false);
         $response->assertSee('4006381333931', false);
         $response->assertSee('Pfeifer', false);
+        $response->assertSee('"seller"', false);
         $response->assertDontSee('See Details', false);
         $response->assertDontSee('Delivery within 3-5', false);
         $response->assertDontSee('resi gratuiti', false);
@@ -76,14 +80,23 @@ class MerchantCenterComplianceTest extends TestCase
         $this->get('/resi-e-rimborsi')
             ->assertOk()
             ->assertSee('14 giorni', false)
-            ->assertSee('spese di restituzione sono a carico del cliente', false);
+            ->assertSee('spese di restituzione sono a carico del cliente', false)
+            ->assertSee('Via Armando Diaz', false)
+            ->assertDontSee('approvazione del reso', false);
 
         $this->get('/spedizione-e-consegna')
             ->assertOk()
             ->assertSee('1–2 giorni lavorativi', false)
             ->assertSee('2–4 giorni lavorativi', false)
             ->assertSee('gratuita in tutta l’Italia', false)
-            ->assertDontSee('7–10 giorni', false);
+            ->assertDontSee('7–10 giorni', false)
+            ->assertDontSee('tempi più lunghi', false);
+
+        $this->get('/termini-e-condizioni')
+            ->assertOk()
+            ->assertSee('La spedizione in Italia è gratuita', false)
+            ->assertDontSee('possono essere dovute spese di spedizione', false)
+            ->assertDontSee('autocisterna', false);
     }
 
     public function test_google_merchant_feed_lists_priced_products_with_free_italian_shipping(): void
@@ -167,13 +180,23 @@ class MerchantCenterComplianceTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('images/logo-trasaghis.png', false)
-            ->assertDontSee('images/logo-rizzo.png', false)
-            ->assertSee('height: 96px !important', false)
-            ->assertSee('Le nostre politiche', false)
+            ->assertSee('LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC', false)
+            ->assertSee('+39 347 156 6134', false)
+            ->assertSee('+39 333 232 0916', false)
+            ->assertSee('03162980308', false)
+            ->assertSee('contatto@legnatrasaghis.it', false)
+            ->assertDontSee('+39 377 396 6936', false)
             ->assertSee('/spedizione-e-consegna', false)
             ->assertDontSee('Unsere Richtlinien', false)
             ->assertDontSee('Garanzia sul prezzo', false);
+
+        $this->get('/contattaci')
+            ->assertOk()
+            ->assertSee('LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC', false)
+            ->assertSee('WhatsApp', false)
+            ->assertDontSee('da confermare', false);
+
+        $this->get('/contact')->assertRedirect('/contattaci');
     }
 
     public function test_checkout_shows_the_same_total_as_the_product_price(): void

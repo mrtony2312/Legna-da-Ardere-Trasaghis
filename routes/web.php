@@ -57,6 +57,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 Route::get('centro-assistenza', fn () => view('pages.help-center'))->name('help-center');
 Route::get('contattaci', [ContactController::class, 'show'])->name('contact');
 Route::post('contattaci', [ContactController::class, 'store'])->name('contact.store');
+Route::redirect('contact', '/contattaci', 301);
+Route::redirect('contatti', '/contattaci', 301);
 
 $staticPages = [
     'termini-e-condizioni', 'resi-e-rimborsi', 'spedizione-e-consegna',

@@ -1778,44 +1778,7 @@
                                     <img src="{{ asset('images/logo-trasaghis.png') }}" alt="Legna da Ardere Trasaghis"
                                         style="width:110px;height:auto;max-width:100%;margin-bottom:12px;">
 
-                                    <div style="font-size:14px;line-height:1.55;">
-
-                                        <div>
-                                            <span style="font-weight:600;">Legna da Ardere Trasaghis</span>
-                                            — SNC
-                                        </div>
-
-                                        <div>
-                                            <span style="color:#000;font-weight:600;">Telefono:</span>
-                                            <a href="tel:+393471566134">+39 347 156 6134</a>
-                                        </div>
-
-                                        <div>
-                                            <span style="font-weight:600;">E-mail:</span>
-                                            <a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a>
-                                        </div>
-
-                                        <div>
-                                            <span style="font-weight:600;">Telefono:</span>
-                                            <a href="tel:+393332320916">+39 333 232 0916</a>
-                                        </div>
-
-                                        <div>
-                                            <span style="font-weight:600;">Indirizzo:</span>
-                                            Via Armando Diaz, SNC, 33010 Trasaghis (UD), Italia
-                                        </div>
-
-                                        <div>
-                                            <span style="font-weight:600;">Partita IVA / C.F.:</span>
-                                            03162980308
-                                        </div>
-
-                                        <div>
-                                            <span style="font-weight:600;">REA:</span>
-                                            UD-374925
-                                        </div>
-
-                                    </div>
+                                    @include('partials.company-identity')
 
                                 </div>
                             </div>
@@ -2194,44 +2157,7 @@
                                     <img src="{{ asset('images/logo-trasaghis.png') }}" alt="Legna da Ardere Trasaghis"
                                         style="width:110px;height:auto;max-width:100%;margin-bottom:12px;">
 
-                                    <div style="font-size:14px;line-height:1.55;">
-
-                                        <div>
-                                            <span style="font-weight:600;">Legna da Ardere Trasaghis</span>
-                                            — SNC
-                                        </div>
-
-                                        <div>
-                                            <span style="color:#000;font-weight:600;">Telefono:</span>
-                                            <a href="tel:+393471566134">+39 347 156 6134</a>
-                                        </div>
-
-                                        <div>
-                                            <span style="font-weight:600;">E-mail:</span>
-                                            <a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a>
-                                        </div>
-
-                                        <div>
-                                            <span style="font-weight:600;">Telefono:</span>
-                                            <a href="tel:+393332320916">+39 333 232 0916</a>
-                                        </div>
-
-                                        <div>
-                                            <span style="font-weight:600;">Indirizzo:</span>
-                                            Via Armando Diaz, SNC, 33010 Trasaghis (UD), Italia
-                                        </div>
-
-                                        <div>
-                                            <span style="font-weight:600;">Partita IVA / C.F.:</span>
-                                            03162980308
-                                        </div>
-
-                                        <div>
-                                            <span style="font-weight:600;">REA:</span>
-                                            UD-374925
-                                        </div>
-
-                                    </div>
+                                    @include('partials.company-identity')
 
                                 </div>
                             </div>

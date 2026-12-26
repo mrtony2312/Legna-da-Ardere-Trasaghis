@@ -287,6 +287,11 @@ class MerchantListing
             'itemCondition' => 'https://schema.org/NewCondition',
             'shippingDetails' => $this->shippingDetails(),
             'hasMerchantReturnPolicy' => $this->returnPolicy(),
+            'seller' => [
+                '@type' => 'Organization',
+                'name' => (string) config('company.trade_name'),
+                'legalName' => (string) config('company.legal_name'),
+            ],
         ];
 
         if ($this->product->isOnSale() && $this->regularPrice() !== null) {
@@ -317,6 +322,8 @@ class MerchantListing
             'name' => $this->title(),
             'description' => $this->description(),
             'sku' => $this->id(),
+            'url' => $this->link(),
+            'itemCondition' => 'https://schema.org/NewCondition',
             'offers' => $offer,
         ];
 

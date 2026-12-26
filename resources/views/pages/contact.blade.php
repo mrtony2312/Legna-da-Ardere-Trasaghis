@@ -18,19 +18,29 @@
 
 			<div class="contact-info">
 				<div class="contact-info__item">
+					<span>LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC</span>
+				</div>
+				<div class="contact-info__item">
+					<span>Nome commerciale: Legna da Ardere Trasaghis</span>
+				</div>
+				<div class="contact-info__item">
 					<span class="contact-info__icon" aria-hidden="true">
 						<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.4 0 .7-.3 1l-2.2 2.2z"/></svg>
 					</span>
-					<a href="tel:+393471566134">+39 347 156 6134</a>
+					<span>
+						<a href="tel:+393471566134">+39 347 156 6134</a>
+						·
+						<a href="tel:+393332320916">+39 333 232 0916</a>
+					</span>
+				</div>
+				<div class="contact-info__item">
+					<span>WhatsApp: <a href="https://wa.me/393471566134" target="_blank" rel="noopener noreferrer">+39 347 156 6134</a></span>
 				</div>
 				<div class="contact-info__item">
 					<span class="contact-info__icon" aria-hidden="true">
 						<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
 					</span>
 					<a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a>
-				</div>
-				<div class="contact-info__item">
-					<a href="tel:+393332320916">+39 333 232 0916</a>
 				</div>
 				<div class="contact-info__item">
 					<span class="contact-info__icon" aria-hidden="true">
@@ -40,9 +50,6 @@
 				</div>
 				<div class="contact-info__item">
 					<span>Partita IVA e codice fiscale 03162980308 · IT03162980308 · REA UD-374925</span>
-				</div>
-				<div class="contact-info__item">
-					<span>Orari indicati pubblicamente, da confermare: lunedì–venerdì 08:30–12:00 e 14:00–17:00.</span>
 				</div>
 			</div>
 
