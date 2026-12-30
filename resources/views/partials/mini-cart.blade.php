@@ -35,7 +35,7 @@
 							<div class="woocommerce-mini-cart-item__qty">
 								<div class="quantity cart-panel-qty" data-update-url="{{ route('cart.update', $product) }}">
 									<button type="button" class="qty-btn qty-btn--minus" aria-label="Diminuisci quantità">&minus;</button>
-									<input type="number" class="input-text qty text ajax-cart-qty" value="{{ $qty }}" min="1" max="{{ $product->availableQuantity() }}" step="1" inputmode="numeric" aria-label="Quantità">
+									<input type="number" class="input-text qty text ajax-cart-qty" value="{{ $qty }}" min="1" @if ($product->quantityCap() !== null) max="{{ $product->quantityCap() }}" @endif step="1" inputmode="numeric" aria-label="Quantità">
 									<button type="button" class="qty-btn qty-btn--plus" aria-label="Aumenta quantità">&plus;</button>
 								</div>
 							</div>

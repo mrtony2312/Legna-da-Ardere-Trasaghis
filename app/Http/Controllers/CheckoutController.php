@@ -206,7 +206,7 @@ class CheckoutController extends Controller
             $product = $products->get((int) $productId) ?? $products->get($productId);
             $quantity = max(1, (int) $qty);
 
-            if (! $product || $product->availableQuantity() < $quantity) {
+            if (! $product || ! $product->isAvailable()) {
                 return 'Un articolo del carrello non è più disponibile nella quantità richiesta.';
             }
         }

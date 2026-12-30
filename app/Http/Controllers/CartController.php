@@ -20,9 +20,7 @@ class CartController extends Controller
 
     public function add(Request $request, Product $product): RedirectResponse|JsonResponse
     {
-        $available = $product->availableQuantity();
-
-        if ($available < 1) {
+        if (! $product->isAvailable()) {
             return $this->reject($request, 'Questo articolo non è attualmente disponibile.');
         }
 
@@ -30,8 +28,9 @@ class CartController extends Controller
         $cart = session('cart', []);
         $requested = (int) ($cart[$product->id] ?? 0) + $qty;
 
-        if ($requested > $available) {
-            return $this->reject($request, 'Sono disponibili solo '.$available.' unità di questo articolo.');
+        $cap = $product->quantityCap();
+        if ($cap !== null && $requested > $cap) {
+            return $this->reject($request, 'Sono disponibili solo '.$cap.' unità di questo articolo.');
         }
 
         $cart[$product->id] = $requested;
@@ -58,17 +57,16 @@ class CartController extends Controller
         if ($qty <= 0) {
             unset($cart[$product->id]);
         } else {
-            $available = $product->availableQuantity();
-
-            if ($available < 1) {
+            if (! $product->isAvailable()) {
                 unset($cart[$product->id]);
                 session(['cart' => $cart]);
 
                 return $this->reject($request, 'Questo articolo non è attualmente disponibile.');
             }
 
-            if ($qty > $available) {
-                return $this->reject($request, 'Sono disponibili solo '.$available.' unità di questo articolo.');
+            $cap = $product->quantityCap();
+            if ($cap !== null && $qty > $cap) {
+                return $this->reject($request, 'Sono disponibili solo '.$cap.' unità di questo articolo.');
             }
 
             $cart[$product->id] = $qty;

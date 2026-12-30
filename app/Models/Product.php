@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Schema;
 
 class Product extends Model
 {
@@ -76,22 +75,35 @@ class Product extends Model
         return $this->hasMany(Favorite::class);
     }
 
+    public function hasUnlimitedStock(): bool
+    {
+        return $this->in_stock;
+    }
+
     public function availableQuantity(): int
     {
         if (! $this->in_stock) {
             return 0;
         }
 
-        if ($this->stock_quantity === null) {
-            return self::DEFAULT_STOCK_QUANTITY;
+        return PHP_INT_MAX;
+    }
+
+    /**
+     * @return int|null Null means the quantity field has no upper bound.
+     */
+    public function quantityCap(): ?int
+    {
+        if (! $this->in_stock) {
+            return 0;
         }
 
-        return max(0, (int) $this->stock_quantity);
+        return null;
     }
 
     public function isAvailable(): bool
     {
-        return $this->availableQuantity() > 0;
+        return $this->in_stock;
     }
 
     public function stockLabel(): string
@@ -100,27 +112,12 @@ class Product extends Model
             return 'Esaurito';
         }
 
-        return 'Disponibile: '.$this->availableQuantity().' unità';
+        return 'Disponibile';
     }
 
     public function reserveStock(int $quantity): bool
     {
-        $quantity = max(1, $quantity);
-
-        if ($this->availableQuantity() < $quantity) {
-            return false;
-        }
-
-        if ($this->stock_quantity === null && ! Schema::hasColumn($this->getTable(), 'stock_quantity')) {
-            return true;
-        }
-
-        $remaining = (int) ($this->stock_quantity ?? self::DEFAULT_STOCK_QUANTITY) - $quantity;
-        $this->stock_quantity = max(0, $remaining);
-        $this->in_stock = $this->stock_quantity > 0;
-        $this->save();
-
-        return true;
+        return $this->isAvailable() && $quantity >= 1;
     }
 
     /**

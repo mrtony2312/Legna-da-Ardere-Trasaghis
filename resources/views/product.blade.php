@@ -124,7 +124,7 @@
 @csrf
 <div class="quantity motta-qty-stepper">
 	<button type="button" class="qty-btn qty-btn--minus" aria-label="Diminuisci quantità">&minus;</button>
-	<input type="number" name="quantity" value="1" min="1" max="{{ $product->availableQuantity() }}" class="input-text qty text" inputmode="numeric">
+	<input type="number" name="quantity" value="1" min="1" @if ($product->quantityCap() !== null) max="{{ $product->quantityCap() }}" @endif class="input-text qty text" inputmode="numeric">
 	<button type="button" class="qty-btn qty-btn--plus" aria-label="Aumenta quantità">&plus;</button>
 </div>
 <button type="submit" name="add-to-cart" value="{{ $product->id }}" class="single_add_to_cart_button button alt motta-button">

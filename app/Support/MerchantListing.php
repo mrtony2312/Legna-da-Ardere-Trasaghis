@@ -284,10 +284,6 @@ class MerchantListing
             'priceCurrency' => $this->currency(),
             'price' => $this->price(),
             'availability' => $this->schemaAvailability(),
-            'inventoryLevel' => [
-                '@type' => 'QuantitativeValue',
-                'value' => $this->product->availableQuantity(),
-            ],
             'itemCondition' => 'https://schema.org/NewCondition',
             'shippingDetails' => $this->shippingDetails(),
             'hasMerchantReturnPolicy' => $this->returnPolicy(),
