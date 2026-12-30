@@ -18,7 +18,7 @@ class MerchantAuditTest extends TestCase
             ->assertRedirect(route('admin.login'));
     }
 
-    public function test_admin_audit_reports_missing_bank_details_without_printing_an_iban(): void
+    public function test_admin_audit_reports_published_bank_details_without_printing_an_iban(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);
 
@@ -26,7 +26,8 @@ class MerchantAuditTest extends TestCase
             ->get(route('admin.merchant-audit'))
             ->assertOk()
             ->assertSee('Audit Merchant Center', false)
-            ->assertSee('Coordinate bancarie pubblicate: no', false)
+            ->assertSee('Coordinate bancarie pubblicate: sì', false)
+            ->assertDontSee('IT49M0347501605CC0013411283', false)
             ->assertDontSee('IT60', false);
     }
 
@@ -46,10 +47,9 @@ class MerchantAuditTest extends TestCase
             ->assertDontSee('Aggiungi al carrello', false);
     }
 
-    public function test_merchant_audit_command_fails_when_bank_details_are_missing(): void
+    public function test_merchant_audit_command_reports_bank_details_present(): void
     {
         $this->artisan('merchant:audit')
-            ->expectsOutputToContain('Bank details present: no')
-            ->assertFailed();
+            ->expectsOutputToContain('Bank details present: yes');
     }
 }

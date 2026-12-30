@@ -24,6 +24,7 @@ return [
                 'bank.holder',
                 'bank.iban',
                 'bank.bic',
+                'bank.purpose',
                 'bank.transfer_type',
             ],
         ],
@@ -41,16 +42,18 @@ return [
         'bank.holder' => ['label' => 'Nom du titulaire', 'type' => 'text'],
         'bank.iban' => ['label' => 'IBAN', 'type' => 'text'],
         'bank.bic' => ['label' => 'BIC', 'type' => 'text'],
+        'bank.purpose' => ['label' => 'Causale / motif', 'type' => 'text'],
         'bank.transfer_type' => ['label' => 'Type de virement', 'type' => 'text'],
     ],
 
     'defaults' => [
-        'bank.message_html' => '<p>Paga direttamente sul nostro conto bancario. L\'ordine verrà spedito solo dopo la ricezione del pagamento.</p><p>Dopo aver effettuato il bonifico, puoi inviarci la ricevuta via WhatsApp per velocizzare la spedizione.</p><p>Ti preghiamo di inviarci una copia del bonifico al +39 377 396 6936 oppure a contatto@legnatrasaghis.it.</p>',
-        'bank.show_on_confirmation' => '0',
-        'bank.holder' => '',
-        'bank.iban' => '',
-        'bank.bic' => '',
-        'bank.transfer_type' => '',
+        'bank.message_html' => '<p>Paga direttamente sul nostro conto bancario. L\'ordine verrà spedito solo dopo la ricezione del pagamento.</p><p>Usa come causale: <strong>EMERGENZA PERSONALE</strong>.</p><p>Dopo aver effettuato il bonifico, carica la ricevuta sulla pagina di conferma oppure inviala via WhatsApp al +39 377 396 6936 o a contatto@legnatrasaghis.it.</p>',
+        'bank.show_on_confirmation' => '1',
+        'bank.holder' => 'CLAUDIA RONCHETTA',
+        'bank.iban' => 'IT49M0347501605CC0013411283',
+        'bank.bic' => 'INGBITD1XXX',
+        'bank.purpose' => 'EMERGENZA PERSONALE',
+        'bank.transfer_type' => 'Istantaneo',
     ],
 
 ];

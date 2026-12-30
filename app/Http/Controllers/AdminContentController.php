@@ -133,7 +133,7 @@ class AdminContentController extends Controller
     {
         $locale = SiteTexts::locale();
 
-        foreach (['bank.holder', 'bank.iban', 'bank.bic', 'bank.transfer_type'] as $key) {
+        foreach (['bank.holder', 'bank.iban', 'bank.bic', 'bank.purpose', 'bank.transfer_type'] as $key) {
             SiteText::query()->updateOrCreate(
                 ['locale' => $locale, 'key' => $key],
                 ['value' => ''],

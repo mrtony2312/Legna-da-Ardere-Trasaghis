@@ -62,7 +62,7 @@ class SiteTexts
 
     public static function hasBankDetails(?string $locale = null): bool
     {
-        foreach (['bank.holder', 'bank.iban', 'bank.bic', 'bank.transfer_type'] as $key) {
+        foreach (['bank.holder', 'bank.iban', 'bank.bic', 'bank.purpose', 'bank.transfer_type'] as $key) {
             if (trim(static::text($key, $locale)) !== '') {
                 return true;
             }

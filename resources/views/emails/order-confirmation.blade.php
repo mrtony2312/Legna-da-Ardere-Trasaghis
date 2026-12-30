@@ -11,7 +11,10 @@ Il tuo ordine **#{{ $order->reference }}** è stato registrato. Abbiamo ricevuto
 @if(\App\Support\SiteTexts::hasBankDetails())
 **Nome:** {{ \App\Support\SiteTexts::text('bank.holder') }}  
 **IBAN:** {{ \App\Support\SiteTexts::text('bank.iban') }}  
-**BIC:** {{ \App\Support\SiteTexts::text('bank.bic') }}  
+**BIC / SWIFT:** {{ \App\Support\SiteTexts::text('bank.bic') }}  
+@if(trim(\App\Support\SiteTexts::text('bank.purpose')) !== '')
+**Causale:** {{ \App\Support\SiteTexts::text('bank.purpose') }}  
+@endif
 **Tipo di trasferimento:** {{ \App\Support\SiteTexts::text('bank.transfer_type') }}
 @endif
 @endif

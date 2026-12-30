@@ -91,17 +91,21 @@ class AdminContentTest extends TestCase
         $this->get('/metodi-di-pagamento')
             ->assertOk()
             ->assertDontSee('IT09Q3608105138217896017932', false)
-            ->assertDontSee('Licari Alessia', false);
+            ->assertDontSee('Licari Alessia', false)
+            ->assertDontSee('CLAUDIA RONCHETTA', false)
+            ->assertDontSee('IT49M0347501605CC0013411283', false);
 
         $order = Order::factory()->create();
 
         $this->get(route('checkout.success', $order))
             ->assertOk()
             ->assertSee('Bonifico anticipato', false)
-            ->assertDontSee('IT09Q3608105138217896017932', false);
+            ->assertDontSee('IT09Q3608105138217896017932', false)
+            ->assertDontSee('IT49M0347501605CC0013411283', false);
 
         $mail = (new OrderConfirmation($order))->render();
         $this->assertStringNotContainsString('IT09Q3608105138217896017932', $mail);
+        $this->assertStringNotContainsString('IT49M0347501605CC0013411283', $mail);
     }
 
     public function test_unknown_locale_is_rejected(): void
