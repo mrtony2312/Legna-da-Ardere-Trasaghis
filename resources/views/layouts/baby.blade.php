@@ -7,27 +7,7 @@
     <title>@yield('title', 'Legna da Ardere Trasaghis')</title>
     <meta name="description" content="@yield('meta_description', 'Legna da ardere, bricchetti, pellet e stufe a pellet. Consegna in Italia.')">
     <link rel="canonical" href="{{ url()->current() }}">
-    <script type="application/ld+json">
-    {
-        "@@context": "https://schema.org",
-        "@@type": "Organization",
-        "name": "{{ config('company.trade_name') }}",
-        "legalName": "{{ config('company.legal_name') }}",
-        "url": "{{ url('/') }}",
-        "telephone": "+39 377 396 6936",
-        "email": "{{ config('company.email') }}",
-        "vatID": "{{ config('company.vat_eu') }}",
-        "taxID": "{{ config('company.vat') }}",
-        "address": {
-            "@@type": "PostalAddress",
-            "streetAddress": "{{ config('company.street') }}",
-            "postalCode": "{{ config('company.postal_code') }}",
-            "addressLocality": "{{ config('company.city') }}",
-            "addressRegion": "{{ config('company.province') }}",
-            "addressCountry": "IT"
-        }
-    }
-    </script>
+    @include('partials.organization-schema')
     <link rel="stylesheet" href="{{ asset('omniva/assets/fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('omniva/assets/icon/icomoon/style.css') }}">
     <link rel="stylesheet" href="{{ asset('omniva/assets/css/bootstrap.min.css') }}">

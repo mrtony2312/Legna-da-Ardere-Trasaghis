@@ -421,11 +421,65 @@
 	max-width: 920px;
 } */
 
-.ph-order-received__thanks {
-	font-size: 1.35rem;
-	font-weight: 600;
-	margin: 0 0 28px;
+.ph-order-received__lead {
+	margin: 0 0 24px;
+	font-size: 1.05rem;
+	line-height: 1.5;
 	text-align: center;
+	color: #2c3d55;
+}
+
+.ph-order-received__banner {
+	margin: 0 0 24px;
+	padding: 22px 20px;
+	border-radius: 12px;
+	background: #e8f6ee;
+	border: 1px solid #b7e0c6;
+	text-align: center;
+}
+
+.ph-order-received__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: center;
+	margin: 0 0 32px;
+}
+
+.ph-order-received__action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 0 22px;
+	border-radius: 8px;
+	font-weight: 700;
+	text-decoration: none !important;
+}
+
+.ph-order-received__action--primary {
+	background: #1d4a2a;
+	color: #fff !important;
+}
+
+.ph-order-received__action--ghost {
+	background: #fff;
+	color: #1d2128 !important;
+	border: 1px solid #d5dbe3;
+}
+
+.ph-order-received__status {
+	margin: 0 0 8px;
+	font-size: clamp(1.25rem, 3.4vw, 1.7rem);
+	font-weight: 700;
+	color: #1c6b3a;
+}
+
+.ph-order-received__thanks {
+	font-size: 1.05rem;
+	font-weight: 500;
+	margin: 0;
+	color: #2c3d55;
 }
 
 .ph-order-received__overview {
@@ -615,10 +669,41 @@
 }
 
 .ph-order-received__proof-done {
-	margin: 0 0 28px;
+	margin: 0 0 16px;
 	padding: 12px 14px;
 	border-radius: 8px;
 	background: #eef3fb;
 	border: 1px solid #d3dceb;
 	color: #2c3d55;
+}
+
+.ph-order-received__proof-name {
+	margin: 0 0 12px;
+	font-weight: 600;
+	word-break: break-word;
+}
+
+.ph-order-received__proof-image {
+	display: block;
+	width: 100%;
+	max-width: 520px;
+	max-height: 70vh;
+	object-fit: contain;
+	border: 1px solid #ecf0f4;
+	border-radius: 8px;
+	background: #f8f9fb;
+}
+
+.ph-order-received__proof-pdf {
+	display: block;
+	width: 100%;
+	max-width: 720px;
+	height: min(70vh, 640px);
+	border: 1px solid #ecf0f4;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.ph-order-received__proof-open {
+	font-weight: 600;
 }

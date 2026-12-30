@@ -87,6 +87,7 @@ class MerchantSsotTest extends TestCase
 
         $robots = file_get_contents(public_path('robots.txt'));
         $this->assertStringContainsString('Sitemap: https://legnatrasaghis.it/sitemap.xml', $robots);
+        $this->assertStringContainsString('User-agent: Googlebot-image', $robots);
         $this->assertStringNotContainsString('rizzochristian.com', $robots);
     }
 

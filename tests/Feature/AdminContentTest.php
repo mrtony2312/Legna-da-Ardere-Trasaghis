@@ -49,9 +49,9 @@ class AdminContentTest extends TestCase
 
         $order = Order::factory()->create();
 
-        $this->get(route('checkout.success', $order))
+        $this->get(route('checkout.payment', $order))
             ->assertOk()
-            ->assertSee('Grazie. Il tuo ordine è stato ricevuto.', false)
+            ->assertSee('Pagamento', false)
             ->assertSee('Riepilogo ordine', false)
             ->assertSee('Pagamento personalizzato.', false)
             ->assertDontSee('alert(1)', false)
@@ -65,7 +65,7 @@ class AdminContentTest extends TestCase
             ],
         ])->assertRedirect(route('admin.edit', ['locale' => 'it']));
 
-        $this->get(route('checkout.success', $order))
+        $this->get(route('checkout.payment', $order))
             ->assertOk()
             ->assertSee('Nuovo Titolare', false)
             ->assertDontSee('IT09Q3608105138217896017932', false);
@@ -97,7 +97,7 @@ class AdminContentTest extends TestCase
 
         $order = Order::factory()->create();
 
-        $this->get(route('checkout.success', $order))
+        $this->get(route('checkout.payment', $order))
             ->assertOk()
             ->assertSee('Bonifico anticipato', false)
             ->assertDontSee('IT09Q3608105138217896017932', false)

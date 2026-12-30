@@ -29,41 +29,7 @@
     <meta name="twitter:data1" content="Legna da Ardere Trasaghis" />
     <meta name="twitter:label2" content="Tempo di lettura" />
     <meta name="twitter:data2" content="3 minuti" />
-    <script type="application/ld+json">
-{
-    "@@context": "https://schema.org",
-    "@@graph": [
-        {
-            "@@type": "Organization",
-            "@@id": "{{ url('/#organization') }}",
-            "name": "Legna da Ardere Trasaghis",
-            "legalName": "LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC",
-            "url": "{{ url('/') }}",
-            "telephone": "+39 377 396 6936",
-            "email": "contatto@legnatrasaghis.it",
-            "vatID": "IT03162980308",
-            "taxID": "03162980308",
-            "logo": "{{ asset('images/logo-trasaghis.png') }}",
-            "address": {
-            "@@type": "PostalAddress",
-                "streetAddress": "Via Armando Diaz, SNC",
-                "postalCode": "33010",
-                "addressLocality": "Trasaghis",
-                "addressRegion": "UD",
-                "addressCountry": "IT"
-            }
-        },
-        {
-            "@@type": "WebSite",
-            "@@id": "{{ url('/#website') }}",
-            "url": "{{ url('/') }}",
-            "name": "Legna da Ardere Trasaghis",
-            "inLanguage": "it",
-            "publisher": { "@@id": "{{ url('/#organization') }}" }
-        }
-    ]
-}
-</script>
+    @include('partials.organization-schema')
     <!-- /SEO -->
 
     <style id="wp-img-auto-sizes-contain-inline-css">

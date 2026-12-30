@@ -149,28 +149,60 @@ class MerchantListing
 
     public function imageUrl(): ?string
     {
-        $relative = ltrim(str_replace('\\', '/', (string) $this->product->image), '/');
+        $relative = $this->bestRelativeImage();
 
-        if ($this->isUsableImage($relative)) {
-            return $this->absoluteHttps(asset($relative));
-        }
+        return $relative !== null ? $this->absoluteHttps(asset($relative)) : null;
+    }
 
-        if ($this->product->relationLoaded('images')) {
-            foreach ($this->product->images as $image) {
-                $path = ltrim(str_replace('\\', '/', (string) $image->path), '/');
-                if ($this->isUsableImage($path)) {
-                    return $this->absoluteHttps(asset($path));
-                }
-            }
-        }
-
-        $resolved = $this->product->imageUrl();
-
-        if ($this->isLogo($resolved)) {
+    public function shippingWeight(): ?string
+    {
+        $kg = $this->shippingWeightKg();
+        if ($kg === null || $kg > 1000) {
             return null;
         }
 
-        return $this->absoluteHttps($resolved);
+        $formatted = fmod($kg, 1.0) === 0.0
+            ? (string) (int) $kg
+            : number_format($kg, 2, '.', '');
+
+        return $formatted.' kg';
+    }
+
+    public function shippingLabel(): ?string
+    {
+        $kg = $this->shippingWeightKg();
+        if ($kg !== null && $kg > 1000) {
+            return 'oversized_pallet';
+        }
+        if ($kg !== null && $kg >= 100) {
+            return 'pallet';
+        }
+
+        return null;
+    }
+
+    /**
+     * @return list<array{name: string, url: string}>
+     */
+    public function breadcrumbs(): array
+    {
+        $crumbs = [
+            ['name' => 'Pagina iniziale', 'url' => rtrim((string) config('app.url'), '/') ?: url('/')],
+        ];
+
+        if ($this->product->category) {
+            $crumbs[] = [
+                'name' => $this->product->category->name,
+                'url' => rtrim((string) route('category', $this->product->category->slug), '/'),
+            ];
+        }
+
+        $crumbs[] = [
+            'name' => $this->title(),
+            'url' => $this->link(),
+        ];
+
+        return $crumbs;
     }
 
     public function link(): string
@@ -327,16 +359,16 @@ class MerchantListing
             'offers' => $offer,
         ];
 
+        $images = array_values(array_filter([$this->imageUrl(), ...$this->additionalImageUrls()]));
+        if ($images !== []) {
+            $data['image'] = count($images) === 1 ? $images[0] : $images;
+        }
+
         if ($brand = $this->brand()) {
             $data['brand'] = [
                 '@type' => 'Brand',
                 'name' => $brand,
             ];
-        }
-
-        $image = $this->imageUrl();
-        if ($image !== null) {
-            $data['image'] = $image;
         }
 
         if ($gtin = $this->gtin()) {
@@ -400,12 +432,60 @@ class MerchantListing
         };
     }
 
+    private function bestRelativeImage(): ?string
+    {
+        $paths = [];
+        $primary = ltrim(str_replace('\\', '/', (string) $this->product->image), '/');
+        if ($primary !== '') {
+            $paths[] = $primary;
+        }
+
+        if ($this->product->relationLoaded('images')) {
+            foreach ($this->product->images as $image) {
+                $paths[] = ltrim(str_replace('\\', '/', (string) $image->path), '/');
+            }
+        }
+
+        $best = null;
+        $bestArea = 0;
+        foreach (array_unique($paths) as $path) {
+            if (! $this->isUsableImage($path)) {
+                continue;
+            }
+            $size = @getimagesize(public_path($path));
+            if (! is_array($size)) {
+                continue;
+            }
+            $area = (int) $size[0] * (int) $size[1];
+            if ($area > $bestArea) {
+                $bestArea = $area;
+                $best = $path;
+            }
+        }
+
+        return $best;
+    }
+
+    private function shippingWeightKg(): ?float
+    {
+        $text = $this->product->name.' '.$this->product->short_description;
+
+        if (preg_match('/(\d{3,4}(?:[.,]\d+)?)\s*kg\b/iu', $text, $matches) !== 1) {
+            return null;
+        }
+
+        return (float) str_replace(',', '.', $matches[1]);
+    }
+
     private function isUsableImage(string $relative): bool
     {
-        return $relative !== ''
-            && ! $this->isLogo($relative)
-            && is_file(public_path($relative))
-            && filesize(public_path($relative)) > 0;
+        if ($relative === '' || $this->isLogo($relative) || ! is_file(public_path($relative)) || filesize(public_path($relative)) <= 0) {
+            return false;
+        }
+
+        $size = @getimagesize(public_path($relative));
+
+        return is_array($size) && $size[0] >= 500 && $size[1] >= 500;
     }
 
     private function isLogo(string $path): bool

@@ -32,7 +32,7 @@ class MerchantCenterComplianceTest extends TestCase
         $response->assertOk();
         $response->assertSee('Spedizione gratuita in tutta l’Italia', false);
         $response->assertSee('1–2 giorni lavorativi', false);
-        $response->assertSee('2–4 giorni lavorativi', false);
+        $response->assertSee('2–4 giorni lavorativi dopo la conferma del pagamento', false);
         $response->assertDontSee('7–10 giorni', false);
         $response->assertSee('IVA inclusa', false);
         $response->assertSee('Reso entro 14 giorni', false);
@@ -73,10 +73,13 @@ class MerchantCenterComplianceTest extends TestCase
         $this->get('/metodi-di-pagamento')
             ->assertOk()
             ->assertSee('bonifico anticipato', false)
+            ->assertSee('fattura', false)
+            ->assertSee('LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC', false)
             ->assertSee('CLAUDIA RONCHETTA', false)
             ->assertSee('IT49M0347501605CC0013411283', false)
             ->assertSee('INGBITD1XXX', false)
-            ->assertSee('EMERGENZA PERSONALE', false)
+            ->assertSee('Numero ordine', false)
+            ->assertDontSee('EMERGENZA PERSONALE', false)
             ->assertSee('Istantaneo', false)
             ->assertDontSee('Licari Alessia', false)
             ->assertDontSee('IT09Q3608105138217896017932', false)
@@ -142,13 +145,49 @@ class MerchantCenterComplianceTest extends TestCase
         $response->assertSee('<g:min_transit_time>1</g:min_transit_time>', false);
         $response->assertSee('<g:max_transit_time>2</g:max_transit_time>', false);
         $response->assertSee('<g:energy_efficiency_class>A+</g:energy_efficiency_class>', false);
-        $response->assertDontSee('<g:mpn>', false);
         $response->assertDontSee('<g:brand>Legna da Ardere Trasaghis</g:brand>', false);
 
         $this->get(route('product', $product->slug))
             ->assertOk()
             ->assertSee('Classe di efficienza energetica: A+', false)
-            ->assertSee('EUEnergyEfficiencyCategoryA1Plus', false);
+            ->assertSee('EUEnergyEfficiencyCategoryA1Plus', false)
+            ->assertSee('BreadcrumbList', false)
+            ->assertSee('hasShippingService', false);
+    }
+
+    public function test_feed_includes_confirmed_mcz_mpn_and_pallet_shipping_weight(): void
+    {
+        $image = 'wp-content/uploads/2026/08/s-l1600-1.webp';
+        if (! is_file(public_path($image))) {
+            $this->markTestSkipped('Product image fixture is not present.');
+        }
+
+        $category = Category::factory()->create(['slug' => 'stufe-a-pellet', 'name' => 'Stufe a pellet']);
+        Product::factory()->create([
+            'category_id' => $category->id,
+            'name' => 'MCZ Cute Air 8 UP',
+            'slug' => 'mcz-cute-air-8-up-stufa-a-pellet-compatta-uscita-superiore',
+            'brand' => 'MCZ',
+            'price' => 1900,
+            'regular_price' => 1900,
+            'image' => $image,
+            'in_stock' => true,
+        ]);
+        Product::factory()->create([
+            'name' => 'Biber pellet 64×15 kg 960 kg pallet',
+            'slug' => 'biber-pellet-test-peso',
+            'brand' => 'Biber',
+            'price' => 409.18,
+            'regular_price' => 409.18,
+            'image' => $image,
+            'in_stock' => true,
+        ]);
+
+        $this->get(route('merchant.feed'))
+            ->assertOk()
+            ->assertSee('<g:mpn>7122002</g:mpn>', false)
+            ->assertSee('<g:shipping_weight>960 kg</g:shipping_weight>', false)
+            ->assertSee('<g:shipping_label>pallet</g:shipping_label>', false);
     }
 
     public function test_feed_omits_brand_fallback_and_uses_identifier_exists_only_without_brand(): void

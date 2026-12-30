@@ -48,7 +48,7 @@ class CheckoutOrderTest extends TestCase
         $this->assertCount(1, $order->items);
         $this->assertSame(2, (int) $order->items->first()->quantity);
 
-        $response->assertRedirect(route('checkout.success', $order));
+        $response->assertRedirect(route('checkout.payment', $order));
         $this->assertEmpty(session('cart', []));
         Mail::assertSent(OrderConfirmation::class, function (OrderConfirmation $mail) use ($order): bool {
             return $mail->order->is($order) && $mail->hasTo('cliente@example.com') && $mail->attachments() === [];
@@ -58,19 +58,24 @@ class CheckoutOrderTest extends TestCase
         });
 
         $this->get(route('checkout.success', $order))
+            ->assertRedirect(route('checkout.payment', $order));
+
+        $this->get(route('checkout.payment', $order))
             ->assertOk()
-            ->assertSee('Grazie. Il tuo ordine è stato ricevuto.', false)
-            ->assertSee('cliente@example.com', false)
+            ->assertSee('Pagamento', false)
+            ->assertSee('Importa la ricevuta', false)
+            ->assertSee('dopo la conferma del pagamento', false)
+            ->assertSee('Invia la ricevuta', false)
             ->assertSee('Bonifico anticipato', false)
-            ->assertSee('Paga direttamente sul nostro conto bancario.', false)
-            ->assertSee('Carica la prova del bonifico', false)
-            ->assertSee('Conferma l’ordine', false)
-            ->assertSee('Usa come causale:', false)
+            ->assertSee('bonifico anticipato (fattura)', false)
+            ->assertSee('numero d’ordine', false)
             ->assertSee('CLAUDIA RONCHETTA', false)
             ->assertSee('IT49M0347501605CC0013411283', false)
             ->assertSee('INGBITD1XXX', false)
-            ->assertSee('EMERGENZA PERSONALE', false)
+            ->assertSee('Ordine '.$order->reference, false)
+            ->assertDontSee('EMERGENZA PERSONALE', false)
             ->assertSee('Istantaneo', false)
+            ->assertDontSee('Ordine convalidato con successo.', false)
             ->assertDontSee('Licari Alessia', false)
             ->assertDontSee('IT09Q3608105138217896017932', false)
             ->assertDontSee('PPAYITR1XXX', false);
@@ -125,10 +130,70 @@ class CheckoutOrderTest extends TestCase
                 && $mail->attachments() !== [];
         });
 
+        $this->get(route('checkout.payment', $order))
+            ->assertRedirect(route('checkout.success', $order));
+
         $this->get(route('checkout.success', $order))
             ->assertOk()
-            ->assertSee('Abbiamo già ricevuto la tua prova di bonifico', false)
-            ->assertDontSee('Carica la prova del bonifico', false);
+            ->assertSee('Ordine convalidato con successo.', false)
+            ->assertSee('dopo la conferma del pagamento', false)
+            ->assertSee('Nuovo ordine', false)
+            ->assertSee('Esci dal sito', false)
+            ->assertSee(route('shop'), false)
+            ->assertSee(route('home'), false)
+            ->assertSee('ricevuta-bonifico.pdf', false)
+            ->assertSee(route('checkout.proof.show', $order), false)
+            ->assertSee('<iframe', false)
+            ->assertDontSee('Importa la ricevuta', false);
+
+        $this->get(route('checkout.proof.show', $order))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+    }
+
+    public function test_guest_sees_uploaded_payment_photo_on_confirmation(): void
+    {
+        Storage::fake('local');
+
+        $product = Product::factory()->create([
+            'price' => 80.50,
+            'regular_price' => 80.50,
+            'in_stock' => true,
+        ]);
+
+        $this->withSession(['cart' => [$product->id => 1]])
+            ->post(route('checkout.store'), [
+                'email' => 'cliente@example.com',
+                'first_name' => 'Mario',
+                'last_name' => 'Rossi',
+                'country' => 'IT',
+                'address' => 'Via Roma 1',
+                'postal_code' => '10121',
+                'city' => 'Torino',
+                'state' => 'TO',
+                'phone' => '+393331112233',
+                'payment_method' => 'bonifico',
+            ]);
+
+        $order = Order::query()->first();
+        $this->assertNotNull($order);
+
+        $proof = UploadedFile::fake()->image('scontrino.jpg', 640, 480);
+
+        $this->post(route('checkout.proof', $order), [
+            'payment_proof' => $proof,
+        ])->assertRedirect(route('checkout.success', $order));
+
+        $this->get(route('checkout.success', $order))
+            ->assertOk()
+            ->assertSee('Ordine convalidato con successo.', false)
+            ->assertSee('scontrino.jpg', false)
+            ->assertSee('<img', false)
+            ->assertSee(route('checkout.proof.show', $order), false);
+
+        $this->get(route('checkout.proof.show', $order))
+            ->assertOk()
+            ->assertHeader('content-type', 'image/jpeg');
     }
 
     public function test_stranger_cannot_upload_payment_proof_for_another_order(): void
@@ -143,6 +208,19 @@ class CheckoutOrderTest extends TestCase
         ])->assertForbidden();
 
         $this->assertFalse($order->fresh()->hasPaymentProof());
+    }
+
+    public function test_stranger_cannot_view_payment_proof(): void
+    {
+        Storage::fake('local');
+
+        $order = Order::factory()->create([
+            'payment_proof_path' => 'payment-proofs/1/ricevuta.pdf',
+            'payment_proof_original_name' => 'ricevuta.pdf',
+        ]);
+        Storage::disk('local')->put($order->payment_proof_path, 'fake-pdf');
+
+        $this->get(route('checkout.proof.show', $order))->assertForbidden();
     }
 
     public function test_checkout_page_is_compact_on_mobile_markup(): void

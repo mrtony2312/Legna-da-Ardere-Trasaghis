@@ -25,6 +25,7 @@
 		<li>Prodotti indicati disponibili: {{ $report['in_stock'] }}</li>
 		<li>Coordinate bancarie pubblicate: {{ $report['bank_details_present'] ? 'sì' : 'no' }}</li>
 		<li>Sitemap in robots.txt: {{ $report['robots_sitemap_ok'] ? 'corretta' : 'da correggere' }}</li>
+		<li>Account Merchant Center controllato: {{ ! empty($report['merchant_center_checked']) ? 'sì' : 'no — verifica manuale' }}</li>
 	</ul>
 
 	@if ($report['critical'] > 0)

@@ -13,9 +13,11 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\File;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CheckoutController extends Controller
 {
@@ -152,17 +154,64 @@ class CheckoutController extends Controller
         $this->rememberCheckoutOrder($order);
         $this->sendOrderMails($order);
 
-        return redirect()->route('checkout.success', $order);
+        return redirect()->route('checkout.payment', $order);
     }
 
-    public function success(Order $order): View
+    public function payment(Order $order): View|RedirectResponse
     {
+        $this->ensureCheckoutAccess($order);
         $order->load('items');
+
+        if ($order->hasPaymentProof()) {
+            return redirect()->route('checkout.success', $order);
+        }
+
+        return view('checkout-payment', [
+            'order' => $order,
+        ]);
+    }
+
+    public function success(Order $order): View|RedirectResponse
+    {
+        $this->ensureCheckoutAccess($order);
+        $order->load('items');
+
+        if (! $order->hasPaymentProof()) {
+            return redirect()->route('checkout.payment', $order);
+        }
 
         return view('checkout-success', [
             'order' => $order,
-            'canUploadProof' => $this->canUploadPaymentProof($order),
+            'canViewProof' => $this->canViewPaymentProof($order),
         ]);
+    }
+
+    public function legacyConfirmation(Order $order): RedirectResponse
+    {
+        $this->ensureCheckoutAccess($order);
+
+        if ($order->hasPaymentProof()) {
+            return redirect()->route('checkout.success', $order);
+        }
+
+        return redirect()->route('checkout.payment', $order);
+    }
+
+    public function showProof(Order $order): StreamedResponse
+    {
+        if (! $this->canViewPaymentProof($order)) {
+            abort(403);
+        }
+
+        $path = (string) $order->payment_proof_path;
+
+        if (! Storage::disk('local')->exists($path)) {
+            abort(404);
+        }
+
+        $name = $order->payment_proof_original_name ?: basename($path);
+
+        return Storage::disk('local')->response($path, $name);
     }
 
     public function uploadProof(Request $request, Order $order): RedirectResponse
@@ -192,9 +241,7 @@ class CheckoutController extends Controller
 
         $this->sendOrderMails($order->fresh(['items']));
 
-        return redirect()
-            ->route('checkout.success', $order)
-            ->with('success', 'Grazie. Abbiamo ricevuto la prova del bonifico e ti abbiamo inviato una conferma via e-mail.');
+        return redirect()->route('checkout.success', $order);
     }
 
     /**
@@ -242,12 +289,39 @@ class CheckoutController extends Controller
         session(['checkout_order_ids' => array_values(array_unique(array_map('intval', $ids)))]);
     }
 
+    private function ensureCheckoutAccess(Order $order): void
+    {
+        if (Auth::user()?->is_admin || $this->sessionOwnsCheckoutOrder($order)) {
+            return;
+        }
+
+        abort(403);
+    }
+
     private function canUploadPaymentProof(Order $order): bool
     {
         if ($order->hasPaymentProof()) {
             return false;
         }
 
+        return Auth::user()?->is_admin || $this->sessionOwnsCheckoutOrder($order);
+    }
+
+    private function canViewPaymentProof(Order $order): bool
+    {
+        if (! $order->hasPaymentProof()) {
+            return false;
+        }
+
+        if (Auth::user()?->is_admin) {
+            return true;
+        }
+
+        return $this->sessionOwnsCheckoutOrder($order);
+    }
+
+    private function sessionOwnsCheckoutOrder(Order $order): bool
+    {
         $ids = array_map('intval', session('checkout_order_ids', []));
 
         return in_array((int) $order->id, $ids, true);

@@ -45,6 +45,12 @@
 		@if ($item->energyEfficiencyClass())
 		<g:energy_efficiency_class>{{ $item->energyEfficiencyClass() }}</g:energy_efficiency_class>
 		@endif
+		@if ($item->shippingWeight())
+		<g:shipping_weight>{{ $item->shippingWeight() }}</g:shipping_weight>
+		@endif
+		@if ($item->shippingLabel())
+		<g:shipping_label>{{ $item->shippingLabel() }}</g:shipping_label>
+		@endif
 		<g:shipping>
 			<g:country>{{ $shipping['country'] }}</g:country>
 			<g:service>{{ $shipping['service'] }}</g:service>

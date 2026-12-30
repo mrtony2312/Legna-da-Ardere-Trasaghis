@@ -27,8 +27,11 @@ class MerchantAuditTest extends TestCase
             ->assertOk()
             ->assertSee('Audit Merchant Center', false)
             ->assertSee('Coordinate bancarie pubblicate: sì', false)
+            ->assertSee('Account Merchant Center controllato: no', false)
+            ->assertSee('titolare del conto pubblicato non coincide', false)
             ->assertDontSee('IT49M0347501605CC0013411283', false)
-            ->assertDontSee('IT60', false);
+            ->assertDontSee('IT60', false)
+            ->assertDontSee('EMERGENZA PERSONALE', false);
     }
 
     public function test_quick_view_hides_the_cart_button_when_the_product_is_unavailable(): void

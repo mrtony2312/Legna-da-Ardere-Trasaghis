@@ -25,12 +25,10 @@
 			<dt>BIC / SWIFT</dt>
 			<dd class="ph-bank-details__value">{{ \App\Support\SiteTexts::text('bank.bic') }}</dd>
 		</div>
-		@if(trim(\App\Support\SiteTexts::text('bank.purpose')) !== '')
-			<div>
-				<dt>Causale</dt>
-				<dd class="ph-bank-details__value">{{ \App\Support\SiteTexts::text('bank.purpose') }}</dd>
-			</div>
-		@endif
+		<div>
+			<dt>Causale</dt>
+			<dd class="ph-bank-details__value">{{ \App\Support\SiteTexts::transferPurpose($order ?? null) }}</dd>
+		</div>
 		<div>
 			<dt>Tipo di trasferimento</dt>
 			<dd>{{ \App\Support\SiteTexts::text('bank.transfer_type') }}</dd>

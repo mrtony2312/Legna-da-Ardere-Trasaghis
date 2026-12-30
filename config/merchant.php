@@ -52,7 +52,9 @@ return [
      * Empty until confirmed — e.g. MCZ Cute Air 8 UP! article 7122002 is NOT confirmed here yet.
      */
     'confirmed_mpns' => [
-        // 'mcz-cute-air-8-up-stufa-a-pellet-compatta-uscita-superiore' => '7122002',
+        // Manufacturer article codes published on mcz.it for the exact UP! variants sold.
+        'mcz-cute-air-8-up-stufa-a-pellet-compatta-uscita-superiore' => '7122002',
+        'mcz-stream-comfort-air-12-up-stufa-a-pellet-acciaio-o-pietra-naturale' => '7122059',
     ],
 
     'feed' => [

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Order;
 use App\Models\SiteText;
 use Illuminate\Support\Facades\Cache;
 use Throwable;
@@ -58,6 +59,17 @@ class SiteTexts
         }, $html) ?? $html;
 
         return trim($html);
+    }
+
+    public static function transferPurpose(?Order $order = null): string
+    {
+        if ($order !== null && filled($order->reference)) {
+            return 'Ordine '.$order->reference;
+        }
+
+        $stored = trim(static::text('bank.purpose'));
+
+        return $stored !== '' ? $stored : 'Numero ordine';
     }
 
     public static function hasBankDetails(?string $locale = null): bool

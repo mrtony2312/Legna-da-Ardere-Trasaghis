@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Mail\Mailables\Attachment;
+use Illuminate\Support\Facades\Storage;
 
 class Order extends Model
 {
@@ -76,6 +77,29 @@ class Order extends Model
     public function hasPaymentProof(): bool
     {
         return filled($this->payment_proof_path);
+    }
+
+    public function paymentProofIsImage(): bool
+    {
+        $mime = $this->paymentProofMime();
+
+        return is_string($mime) && str_starts_with($mime, 'image/');
+    }
+
+    public function paymentProofIsPdf(): bool
+    {
+        return $this->paymentProofMime() === 'application/pdf';
+    }
+
+    public function paymentProofMime(): ?string
+    {
+        if (! $this->hasPaymentProof()) {
+            return null;
+        }
+
+        $stored = Storage::disk('local')->mimeType((string) $this->payment_proof_path);
+
+        return is_string($stored) && $stored !== '' ? $stored : null;
     }
 
     public function paymentProofAttachment(): ?Attachment

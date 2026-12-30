@@ -31,8 +31,13 @@ Route::delete('carrello/remove/{product}', [CartController::class, 'remove'])->n
 
 Route::get('cassa', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('cassa', [CheckoutController::class, 'store'])->name('checkout.store');
-Route::get('ordine-confermato/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
-Route::post('ordine-confermato/{order}/prova-bonifico', [CheckoutController::class, 'uploadProof'])
+Route::get('pagamento/{order}', [CheckoutController::class, 'payment'])->name('checkout.payment');
+Route::get('ordine-validato/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
+Route::get('ordine-confermato/{order}', [CheckoutController::class, 'legacyConfirmation'])->name('checkout.confirmation');
+Route::get('pagamento/{order}/prova-bonifico', [CheckoutController::class, 'showProof'])
+    ->middleware('throttle:30,1')
+    ->name('checkout.proof.show');
+Route::post('pagamento/{order}/prova-bonifico', [CheckoutController::class, 'uploadProof'])
     ->middleware('throttle:8,1')
     ->name('checkout.proof');
 

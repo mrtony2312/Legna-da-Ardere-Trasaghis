@@ -142,7 +142,7 @@
 						</p>
 
 						<button type="submit" class="ph-checkout__submit ph-checkout__submit--desktop" data-checkout-submit>
-							Ordina con obbligo di pagamento
+							Continua al pagamento
 						</button>
 					</section>
 				</div>
@@ -199,13 +199,13 @@
 				</aside>
 			</div>
 
-			<div class="ph-checkout__mobile-bar" aria-label="Conferma ordine">
+			<div class="ph-checkout__mobile-bar" aria-label="Continua al pagamento">
 				<div class="ph-checkout__mobile-bar-total">
 					<span class="ph-checkout__mobile-bar-label">Totale IVA inclusa</span>
 					<span class="ph-checkout__mobile-bar-amount">€{{ number_format($total, 2) }}</span>
 				</div>
 				<button type="submit" class="ph-checkout__submit" data-checkout-submit>
-					Ordina
+					Continua
 				</button>
 			</div>
 		</form>

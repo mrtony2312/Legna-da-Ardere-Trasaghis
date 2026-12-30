@@ -2,6 +2,8 @@
 # Grazie per il tuo ordine, {{ $order->first_name ?: $order->name }}!
 
 Il tuo ordine **#{{ $order->reference }}** è stato registrato.
+
+{{ app(\App\Support\MerchantCatalog::class)->deliveryHeadline() }}
 @if($order->hasPaymentProof())
  Abbiamo ricevuto i tuoi dati e la prova del bonifico (in allegato).
 @else
@@ -17,9 +19,7 @@ Il tuo ordine **#{{ $order->reference }}** è stato registrato.
 **Nome:** {{ \App\Support\SiteTexts::text('bank.holder') }}  
 **IBAN:** {{ \App\Support\SiteTexts::text('bank.iban') }}  
 **BIC / SWIFT:** {{ \App\Support\SiteTexts::text('bank.bic') }}  
-@if(trim(\App\Support\SiteTexts::text('bank.purpose')) !== '')
-**Causale:** {{ \App\Support\SiteTexts::text('bank.purpose') }}  
-@endif
+**Causale:** {{ \App\Support\SiteTexts::transferPurpose($order) }}  
 **Tipo di trasferimento:** {{ \App\Support\SiteTexts::text('bank.transfer_type') }}
 @endif
 @endif

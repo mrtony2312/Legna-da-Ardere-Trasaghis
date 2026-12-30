@@ -114,7 +114,7 @@
 @if ($merchantGtin)
 <p class="ph-product-gtin">GTIN / EAN: {{ $merchantGtin }}</p>
 @endif
-<p class="ph-product-total">Totale IVA inclusa, spedizione in Italia inclusa: €{{ number_format($product->price, 2) }}. Consegna in 2–4 giorni lavorativi.</p>
+<p class="ph-product-total">Totale IVA inclusa, spedizione in Italia inclusa: €{{ number_format($product->price, 2) }}. {{ app(\App\Support\MerchantCatalog::class)->deliveryHeadline() }}</p>
 @if ($energyClass)
 <p class="ph-energy-class">Classe di efficienza energetica: {{ $energyClass }}</p>
 @endif

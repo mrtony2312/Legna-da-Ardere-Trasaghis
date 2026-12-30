@@ -8,5 +8,5 @@
 	·
 	<a href="{{ url('/resi-e-rimborsi') }}">Reso entro {{ $returns['days'] }} giorni</a>
 	·
-	<a href="{{ url('/metodi-di-pagamento') }}">Pagamento tramite bonifico anticipato</a>
+	<a href="{{ url('/metodi-di-pagamento') }}">Pagamento tramite bonifico anticipato (fattura)</a>
 </p>

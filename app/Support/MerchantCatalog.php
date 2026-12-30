@@ -79,7 +79,6 @@ class MerchantCatalog
 
         $handling = $shipping['handling_min'].'–'.$shipping['handling_max'].' giorni lavorativi';
         $transit = $shipping['transit_min'].'–'.$shipping['transit_max'].' giorni lavorativi';
-        $total = $shipping['total_min'].'–'.$shipping['total_max'].' giorni lavorativi';
 
         $returnFees = $returns['customer_pays_return_shipping']
             ? 'Le spese di reso sono a carico del cliente, salvo prodotto danneggiato o difettoso.'
@@ -90,8 +89,103 @@ class MerchantCatalog
             $shippingLine,
             'Preparazione dell’ordine: '.$handling.'.',
             'Spedizione: '.$transit.'.',
-            'Tempo totale di consegna: '.$total.'.',
+            $this->totalDeliveryAfterPaymentCopy().'.',
             $returnFees,
         ]));
+    }
+
+    public function totalDeliveryAfterPaymentCopy(): string
+    {
+        $shipping = $this->shipping();
+
+        return 'Tempo totale di consegna: '.$shipping['total_min'].'–'.$shipping['total_max'].' giorni lavorativi dopo la conferma del pagamento';
+    }
+
+    public function deliveryHeadline(): string
+    {
+        $shipping = $this->shipping();
+
+        return 'Consegna in Italia in '.$shipping['total_min'].'–'.$shipping['total_max'].' giorni lavorativi dopo la conferma del pagamento.';
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function organizationGraph(): array
+    {
+        $company = config('company');
+        $shipping = $this->shipping();
+        $returns = $this->returns();
+        $origin = rtrim((string) config('app.url'), '/');
+
+        return [
+            '@type' => 'Organization',
+            '@id' => $origin.'/#organization',
+            'name' => $company['trade_name'],
+            'legalName' => $company['legal_name'],
+            'url' => $origin,
+            'telephone' => $company['phones'][0]['display'] ?? null,
+            'email' => $company['email'],
+            'vatID' => $company['vat_eu'],
+            'taxID' => $company['vat'],
+            'logo' => asset('images/logo-trasaghis.png'),
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => $company['street'],
+                'postalCode' => $company['postal_code'],
+                'addressLocality' => $company['city'],
+                'addressRegion' => $company['province'],
+                'addressCountry' => 'IT',
+            ],
+            'contactPoint' => [
+                '@type' => 'ContactPoint',
+                'contactType' => 'customer service',
+                'telephone' => $company['phones'][0]['display'] ?? null,
+                'email' => $company['email'],
+                'areaServed' => 'IT',
+                'availableLanguage' => 'Italian',
+            ],
+            'hasMerchantReturnPolicy' => [
+                '@type' => 'MerchantReturnPolicy',
+                '@id' => $origin.'/resi-e-rimborsi#policy',
+                'applicableCountry' => $returns['applicable_country'],
+                'returnPolicyCategory' => $returns['return_policy_category'],
+                'merchantReturnDays' => $returns['days'],
+                'returnMethod' => $returns['return_method'],
+                'returnFees' => $returns['return_fees'],
+                'url' => $origin.'/resi-e-rimborsi',
+            ],
+            'hasShippingService' => [
+                '@type' => 'ShippingService',
+                '@id' => $origin.'/spedizione-e-consegna#policy',
+                'name' => $shipping['service'],
+                'description' => $this->purchaseTermsHtml(),
+                'fulfillmentType' => 'https://schema.org/FulfillmentTypeDelivery',
+                'handlingTime' => [
+                    '@type' => 'QuantitativeValue',
+                    'minValue' => $shipping['handling_min'],
+                    'maxValue' => $shipping['handling_max'],
+                    'unitCode' => 'DAY',
+                ],
+                'shippingConditions' => [
+                    '@type' => 'ShippingConditions',
+                    'shippingDestination' => [
+                        '@type' => 'DefinedRegion',
+                        'addressCountry' => $shipping['country'],
+                    ],
+                    'shippingRate' => [
+                        '@type' => 'MonetaryAmount',
+                        'value' => $shipping['price'],
+                        'currency' => $shipping['currency'],
+                    ],
+                    'transitTime' => [
+                        '@type' => 'QuantitativeValue',
+                        'minValue' => $shipping['transit_min'],
+                        'maxValue' => $shipping['transit_max'],
+                        'unitCode' => 'DAY',
+                    ],
+                ],
+            ],
+        ];
     }
 }

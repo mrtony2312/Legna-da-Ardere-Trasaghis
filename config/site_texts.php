@@ -47,12 +47,12 @@ return [
     ],
 
     'defaults' => [
-        'bank.message_html' => '<p>Paga direttamente sul nostro conto bancario. L\'ordine verrà spedito solo dopo la ricezione del pagamento.</p><p>Usa come causale: <strong>EMERGENZA PERSONALE</strong>.</p><p>Dopo aver effettuato il bonifico, carica la ricevuta sulla pagina di conferma oppure inviala via WhatsApp al +39 377 396 6936 o a contatto@legnatrasaghis.it.</p>',
+        'bank.message_html' => '<p>Il venditore è LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC (P.IVA 03162980308), Via Armando Diaz, SNC, 33010 Trasaghis (UD). Pagamento solo con bonifico anticipato (fattura). L’ordine viene spedito solo dopo l’accredito.</p><p>Usa come causale il <strong>numero d’ordine</strong> indicato nella conferma (es. Ordine 12345).</p><p>Dopo il bonifico, importa la ricevuta sulla pagina di pagamento oppure inviala via WhatsApp al +39 377 396 6936 o a contatto@legnatrasaghis.it.</p><p>Il bonifico va effettuato sul conto indicato, con l’intestatario pubblicato. Non sono accettate carte di credito.</p>',
         'bank.show_on_confirmation' => '1',
         'bank.holder' => 'CLAUDIA RONCHETTA',
         'bank.iban' => 'IT49M0347501605CC0013411283',
         'bank.bic' => 'INGBITD1XXX',
-        'bank.purpose' => 'EMERGENZA PERSONALE',
+        'bank.purpose' => 'Numero ordine',
         'bank.transfer_type' => 'Istantaneo',
     ],
 
