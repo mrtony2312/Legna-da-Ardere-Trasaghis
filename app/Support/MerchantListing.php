@@ -109,7 +109,7 @@ class MerchantListing
             return $override;
         }
 
-        return $this->product->in_stock
+        return $this->product->isAvailable()
             ? (string) config('merchant.availability.in_stock')
             : (string) config('merchant.availability.out_of_stock');
     }
@@ -284,6 +284,10 @@ class MerchantListing
             'priceCurrency' => $this->currency(),
             'price' => $this->price(),
             'availability' => $this->schemaAvailability(),
+            'inventoryLevel' => [
+                '@type' => 'QuantitativeValue',
+                'value' => $this->product->availableQuantity(),
+            ],
             'itemCondition' => 'https://schema.org/NewCondition',
             'shippingDetails' => $this->shippingDetails(),
             'hasMerchantReturnPolicy' => $this->returnPolicy(),

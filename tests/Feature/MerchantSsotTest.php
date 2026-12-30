@@ -86,8 +86,8 @@ class MerchantSsotTest extends TestCase
             ->assertSee(route('merchant.feed'), false);
 
         $robots = file_get_contents(public_path('robots.txt'));
-        $this->assertStringContainsString('Sitemap:', $robots);
-        $this->assertStringContainsString('sitemap.xml', $robots);
+        $this->assertStringContainsString('Sitemap: https://legnatrasaghis.it/sitemap.xml', $robots);
+        $this->assertStringNotContainsString('rizzochristian.com', $robots);
     }
 
     public function test_feed_and_product_page_share_config_shipping_copy(): void

@@ -17,12 +17,13 @@ class Product extends Model
         'category_id', 'name', 'slug', 'sku', 'brand', 'gtin', 'mpn', 'energy_efficiency_class',
         'price', 'regular_price', 'sale_price_starts_at', 'sale_price_ends_at',
         'short_description', 'description', 'attributes', 'image', 'in_stock',
-        'availability_override',
+        'stock_quantity', 'availability_override',
     ];
 
     protected $casts = [
         'attributes' => 'array',
         'in_stock' => 'boolean',
+        'stock_quantity' => 'integer',
         'price' => 'decimal:2',
         'regular_price' => 'decimal:2',
         'sale_price_starts_at' => 'datetime',
@@ -70,6 +71,45 @@ class Product extends Model
     public function favoritedBy(): HasMany
     {
         return $this->hasMany(Favorite::class);
+    }
+
+    public function availableQuantity(): int
+    {
+        if (! $this->in_stock) {
+            return 0;
+        }
+
+        return max(0, (int) $this->stock_quantity);
+    }
+
+    public function isAvailable(): bool
+    {
+        return $this->availableQuantity() > 0;
+    }
+
+    public function stockLabel(): string
+    {
+        if (! $this->isAvailable()) {
+            return 'Esaurito';
+        }
+
+        return 'Disponibile: '.$this->availableQuantity().' unità';
+    }
+
+    public function reserveStock(int $quantity): bool
+    {
+        $quantity = max(1, $quantity);
+
+        if ($this->availableQuantity() < $quantity) {
+            return false;
+        }
+
+        $remaining = (int) $this->stock_quantity - $quantity;
+        $this->stock_quantity = max(0, $remaining);
+        $this->in_stock = $this->stock_quantity > 0;
+        $this->save();
+
+        return true;
     }
 
     /**

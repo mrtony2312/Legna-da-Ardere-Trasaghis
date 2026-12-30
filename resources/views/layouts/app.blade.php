@@ -39,7 +39,7 @@
             "name": "Legna da Ardere Trasaghis",
             "legalName": "LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC",
             "url": "{{ url('/') }}",
-            "telephone": "+39 347 156 6134",
+            "telephone": "+39 377 396 6936",
             "email": "contatto@legnatrasaghis.it",
             "vatID": "IT03162980308",
             "taxID": "03162980308",
@@ -3151,7 +3151,7 @@ style="position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-directi
     window.isAuthenticated = @json(auth()->check());
     window.checkoutUrl = @json(route('checkout'));
 </script>
-<script src="{{ asset('js/site.js') }}?ver=8"></script>
+<script src="{{ asset('js/site.js') }}?ver=9"></script>
 @stack('scripts')
 </body>
 

@@ -22,12 +22,34 @@
 	<div class="container clearfix ph-order-received">
 		<p class="ph-order-received__thanks">Grazie. Il tuo ordine è stato ricevuto.</p>
 
+		@if(session('success'))
+			<p class="ph-order-received__flash" role="status">{{ session('success') }}</p>
+		@endif
+
 		@if($order->isBankTransfer())
 			<div class="ph-order-received__instructions">
 				@include('partials.bank-transfer-instructions', [
-					'showAccount' => \App\Support\SiteTexts::text('bank.show_on_confirmation') === '1',
+					'showAccount' => true,
 				])
 			</div>
+
+			@if($order->hasPaymentProof())
+				<p class="ph-order-received__proof-done">Abbiamo già ricevuto la tua prova di bonifico. L’ordine è in elaborazione.</p>
+			@elseif($canUploadProof ?? false)
+				<section class="ph-order-received__proof" aria-labelledby="payment-proof-title">
+					<h2 id="payment-proof-title">Carica la prova del bonifico</h2>
+					<p>Dopo il pagamento, importa la ricevuta in PDF oppure una foto dello scontrino e conferma l’ordine. Invieremo i tuoi dati e il file via e-mail.</p>
+					<form method="POST" action="{{ route('checkout.proof', $order) }}" enctype="multipart/form-data" class="ph-order-received__proof-form">
+						@csrf
+						<label class="ph-order-received__proof-label" for="payment_proof">File (PDF, JPG, PNG o WebP, max 8 MB)</label>
+						<input id="payment_proof" class="ph-order-received__proof-input" type="file" name="payment_proof" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" required>
+						@error('payment_proof')
+							<p class="ph-order-received__proof-error">{{ $message }}</p>
+						@enderror
+						<button type="submit" class="ph-order-received__proof-submit">Conferma l’ordine</button>
+					</form>
+				</section>
+			@endif
 		@endif
 
 		<section class="ph-order-received__details">

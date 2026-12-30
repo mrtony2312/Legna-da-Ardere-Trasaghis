@@ -565,6 +565,11 @@
         })
             .then(function (r) { return r.json(); })
             .then(function (data) {
+                if (data.success === false) {
+                    showToast(data.message || 'Quantità non disponibile.', 'error');
+                    return;
+                }
+
                 if (typeof data.count !== 'undefined') updateCartCount(data.count);
                 if (data.mini_cart_html) updateMiniCart(data.mini_cart_html);
 
@@ -600,8 +605,12 @@
         var input = btn.parentElement.querySelector('input[type="number"]');
         if (!input) return;
         var min = parseInt(input.min, 10) || 1;
+        var max = parseInt(input.max, 10);
         var value = parseInt(input.value, 10) || min;
         value = btn.classList.contains('qty-btn--plus') ? value + 1 : Math.max(min, value - 1);
+        if (!isNaN(max) && max > 0) {
+            value = Math.min(max, value);
+        }
         input.value = value;
         input.dispatchEvent(new Event('change', { bubbles: true }));
     });
@@ -626,6 +635,11 @@
         })
             .then(function (r) { return r.json(); })
             .then(function (data) {
+                if (data.success === false) {
+                    showToast(data.message || 'Quantità non disponibile.', 'error');
+                    return;
+                }
+
                 if (typeof data.count !== 'undefined') updateCartCount(data.count);
                 if (data.mini_cart_html) updateMiniCart(data.mini_cart_html);
             })
@@ -637,6 +651,10 @@
         if (!input) return;
         var stepper = input.closest('.cart-panel-qty');
         var qty = Math.max(1, parseInt(input.value, 10) || 1);
+        var max = parseInt(input.max, 10);
+        if (!isNaN(max) && max > 0) {
+            qty = Math.min(max, qty);
+        }
         input.value = qty;
         window.clearTimeout(qtyUpdateTimer);
         qtyUpdateTimer = window.setTimeout(function () {

@@ -14,14 +14,9 @@ return [
     'email' => 'contatto@legnatrasaghis.it',
     'phones' => [
         [
-            'display' => '+39 347 156 6134',
-            'tel' => '+393471566134',
+            'display' => '+39 377 396 6936',
+            'tel' => '+393773966936',
             'whatsapp' => true,
-        ],
-        [
-            'display' => '+39 333 232 0916',
-            'tel' => '+393332320916',
-            'whatsapp' => false,
         ],
     ],
 ];

@@ -20,18 +20,21 @@ class CartController extends Controller
 
     public function add(Request $request, Product $product): RedirectResponse|JsonResponse
     {
-        if (! $product->in_stock) {
-            $message = 'Questo articolo non è attualmente disponibile.';
-            if ($request->wantsJson() || $request->ajax()) {
-                return response()->json(['success' => false, 'message' => $message], 422);
-            }
+        $available = $product->availableQuantity();
 
-            return back()->with('error', $message);
+        if ($available < 1) {
+            return $this->reject($request, 'Questo articolo non è attualmente disponibile.');
         }
 
         $qty = max(1, (int) $request->input('quantity', 1));
         $cart = session('cart', []);
-        $cart[$product->id] = ($cart[$product->id] ?? 0) + $qty;
+        $requested = (int) ($cart[$product->id] ?? 0) + $qty;
+
+        if ($requested > $available) {
+            return $this->reject($request, 'Sono disponibili solo '.$available.' unità di questo articolo.');
+        }
+
+        $cart[$product->id] = $requested;
         session(['cart' => $cart]);
 
         if ($request->wantsJson() || $request->ajax()) {
@@ -55,6 +58,19 @@ class CartController extends Controller
         if ($qty <= 0) {
             unset($cart[$product->id]);
         } else {
+            $available = $product->availableQuantity();
+
+            if ($available < 1) {
+                unset($cart[$product->id]);
+                session(['cart' => $cart]);
+
+                return $this->reject($request, 'Questo articolo non è attualmente disponibile.');
+            }
+
+            if ($qty > $available) {
+                return $this->reject($request, 'Sono disponibili solo '.$available.' unità di questo articolo.');
+            }
+
             $cart[$product->id] = $qty;
         }
 
@@ -86,5 +102,14 @@ class CartController extends Controller
         }
 
         return back();
+    }
+
+    private function reject(Request $request, string $message): RedirectResponse|JsonResponse
+    {
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json(['success' => false, 'message' => $message], 422);
+        }
+
+        return back()->with('error', $message);
     }
 }

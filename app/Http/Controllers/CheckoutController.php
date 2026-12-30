@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
 use Illuminate\View\View;
 
 class CheckoutController extends Controller
@@ -67,18 +68,27 @@ class CheckoutController extends Controller
         ]);
 
         $products = Product::query()->whereIn('id', array_keys($cart))->get()->keyBy('id');
+        $stockError = $this->cartStockError($cart, $products);
 
-        foreach ($cart as $productId => $qty) {
-            $product = $products->get((int) $productId) ?? $products->get($productId);
-            if (! $product || ! $product->in_stock) {
-                return back()->withInput()->with('error', 'Un articolo del carrello non è più disponibile.');
-            }
+        if ($stockError !== null) {
+            return back()->withInput()->with('error', $stockError);
         }
 
         $total = $this->cartTotal($cart, $products);
 
         try {
-            $order = DB::transaction(function () use ($data, $cart, $products, $total) {
+            $order = DB::transaction(function () use ($data, $cart, $total) {
+                $products = Product::query()
+                    ->whereIn('id', array_keys($cart))
+                    ->lockForUpdate()
+                    ->get()
+                    ->keyBy('id');
+
+                $stockError = $this->cartStockError($cart, $products);
+                if ($stockError !== null) {
+                    throw new \DomainException($stockError);
+                }
+
                 $fullName = trim($data['first_name'].' '.$data['last_name']);
 
                 do {
@@ -112,17 +122,25 @@ class CheckoutController extends Controller
                         continue;
                     }
 
+                    $quantity = max(1, (int) $qty);
+
                     OrderItem::create([
                         'order_id' => $order->id,
                         'product_id' => $product->id,
                         'product_name' => $product->name,
-                        'quantity' => max(1, (int) $qty),
+                        'quantity' => $quantity,
                         'unit_price' => $product->price,
                     ]);
+
+                    if (! $product->reserveStock($quantity)) {
+                        throw new \DomainException('Un articolo del carrello non è più disponibile nella quantità richiesta.');
+                    }
                 }
 
                 return $order;
             });
+        } catch (\DomainException $e) {
+            return back()->withInput()->with('error', $e->getMessage());
         } catch (\Throwable $e) {
             report($e);
 
@@ -131,24 +149,7 @@ class CheckoutController extends Controller
 
         $order->load('items');
         session()->forget('cart');
-
-        $orderId = $order->id;
-        dispatch(function () use ($orderId) {
-            $order = Order::query()->with('items')->find($orderId);
-            if (! $order) {
-                return;
-            }
-
-            try {
-                $adminAddress = config('mail.admin_address');
-                if ($adminAddress) {
-                    Mail::to($adminAddress)->send(new NewOrderAdminNotification($order));
-                }
-                Mail::to($order->email)->send(new OrderConfirmation($order));
-            } catch (\Throwable $e) {
-                report($e);
-            }
-        })->afterResponse();
+        $this->rememberCheckoutOrder($order);
 
         return redirect()->route('checkout.success', $order);
     }
@@ -157,7 +158,60 @@ class CheckoutController extends Controller
     {
         $order->load('items');
 
-        return view('checkout-success', compact('order'));
+        return view('checkout-success', [
+            'order' => $order,
+            'canUploadProof' => $this->canUploadPaymentProof($order),
+        ]);
+    }
+
+    public function uploadProof(Request $request, Order $order): RedirectResponse
+    {
+        if (! $this->canUploadPaymentProof($order)) {
+            abort(403);
+        }
+
+        $request->validate([
+            'payment_proof' => [
+                'required',
+                File::types(['pdf', 'jpg', 'jpeg', 'png', 'webp'])->max(8 * 1024),
+            ],
+        ], [
+            'payment_proof.required' => 'Carica la ricevuta del bonifico in PDF o come foto.',
+        ]);
+
+        $file = $request->file('payment_proof');
+        $path = $file->store('payment-proofs/'.$order->id, 'local');
+
+        $order->update([
+            'payment_proof_path' => $path,
+            'payment_proof_original_name' => $file->getClientOriginalName(),
+            'payment_proof_uploaded_at' => now(),
+            'status' => 'processing',
+        ]);
+
+        $this->sendOrderMails($order->fresh(['items']));
+
+        return redirect()
+            ->route('checkout.success', $order)
+            ->with('success', 'Grazie. Abbiamo ricevuto la prova del bonifico e ti abbiamo inviato una conferma via e-mail.');
+    }
+
+    /**
+     * @param  array<int|string, mixed>  $cart
+     * @param  Collection<int|string, Product>  $products
+     */
+    private function cartStockError(array $cart, $products): ?string
+    {
+        foreach ($cart as $productId => $qty) {
+            $product = $products->get((int) $productId) ?? $products->get($productId);
+            $quantity = max(1, (int) $qty);
+
+            if (! $product || $product->availableQuantity() < $quantity) {
+                return 'Un articolo del carrello non è più disponibile nella quantità richiesta.';
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -178,5 +232,36 @@ class CheckoutController extends Controller
         }
 
         return round($total, 2);
+    }
+
+    private function rememberCheckoutOrder(Order $order): void
+    {
+        $ids = session('checkout_order_ids', []);
+        $ids[] = $order->id;
+        session(['checkout_order_ids' => array_values(array_unique(array_map('intval', $ids)))]);
+    }
+
+    private function canUploadPaymentProof(Order $order): bool
+    {
+        if ($order->hasPaymentProof()) {
+            return false;
+        }
+
+        $ids = array_map('intval', session('checkout_order_ids', []));
+
+        return in_array((int) $order->id, $ids, true);
+    }
+
+    private function sendOrderMails(Order $order): void
+    {
+        try {
+            $adminAddress = config('mail.admin_address');
+            if ($adminAddress) {
+                Mail::to($adminAddress)->send(new NewOrderAdminNotification($order));
+            }
+            Mail::to($order->email)->send(new OrderConfirmation($order));
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 }

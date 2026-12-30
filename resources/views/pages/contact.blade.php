@@ -16,31 +16,37 @@
 				<p>Il negozio è gestito da LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC, società in nome collettivo. Puoi chiamarci, scriverci a <a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a> o usare il modulo.</p>
 			</div>
 
+			@php
+				$company = config('company');
+				$whatsappPhone = collect($company['phones'])->firstWhere('whatsapp', true);
+			@endphp
 			<div class="contact-info">
 				<div class="contact-info__item">
-					<span>LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC</span>
+					<span>{{ $company['legal_name'] }}</span>
 				</div>
 				<div class="contact-info__item">
-					<span>Nome commerciale: Legna da Ardere Trasaghis</span>
+					<span>Nome commerciale: {{ $company['trade_name'] }}</span>
 				</div>
 				<div class="contact-info__item">
 					<span class="contact-info__icon" aria-hidden="true">
 						<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.4 0 .7-.3 1l-2.2 2.2z"/></svg>
 					</span>
 					<span>
-						<a href="tel:+393471566134">+39 347 156 6134</a>
-						·
-						<a href="tel:+393332320916">+39 333 232 0916</a>
+						@foreach ($company['phones'] as $phone)
+							<a href="tel:{{ $phone['tel'] }}">{{ $phone['display'] }}</a>@if (! $loop->last) · @endif
+						@endforeach
 					</span>
 				</div>
+				@if ($whatsappPhone)
 				<div class="contact-info__item">
-					<span>WhatsApp: <a href="https://wa.me/393471566134" target="_blank" rel="noopener noreferrer">+39 347 156 6134</a></span>
+					<span>WhatsApp: <a href="https://wa.me/{{ ltrim($whatsappPhone['tel'], '+') }}" target="_blank" rel="noopener noreferrer">{{ $whatsappPhone['display'] }}</a></span>
 				</div>
+				@endif
 				<div class="contact-info__item">
 					<span class="contact-info__icon" aria-hidden="true">
 						<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
 					</span>
-					<a href="mailto:contatto@legnatrasaghis.it">contatto@legnatrasaghis.it</a>
+					<a href="mailto:{{ $company['email'] }}">{{ $company['email'] }}</a>
 				</div>
 				<div class="contact-info__item">
 					<span class="contact-info__icon" aria-hidden="true">

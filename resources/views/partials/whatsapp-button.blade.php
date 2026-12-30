@@ -1,5 +1,6 @@
 @php
-    $whatsappNumber = preg_replace('/\D+/', '', (string) config('services.whatsapp.number', ''));
+    $whatsappPhone = collect(config('company.phones', []))->firstWhere('whatsapp', true);
+    $whatsappNumber = preg_replace('/\D+/', '', (string) ($whatsappPhone['tel'] ?? config('services.whatsapp.number', '')));
     $whatsappMessage = trim((string) config('services.whatsapp.message', ''));
     $whatsappUrl = $whatsappNumber !== ''
         ? 'https://wa.me/'.$whatsappNumber.($whatsappMessage !== '' ? '?text='.rawurlencode($whatsappMessage) : '')

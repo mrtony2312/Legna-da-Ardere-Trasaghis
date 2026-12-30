@@ -545,3 +545,80 @@
 	font-style: normal;
 	line-height: 1.6;
 }
+
+.ph-order-received__flash {
+	margin: 0 0 20px;
+	padding: 12px 14px;
+	border-radius: 8px;
+	background: #e8f6ee;
+	border: 1px solid #b7e0c6;
+	color: #1c6b3a;
+	text-align: center;
+}
+
+.ph-order-received__proof {
+	margin: 0 0 32px;
+	padding: 18px 20px;
+	border: 1px solid #ecf0f4;
+	border-radius: 10px;
+	background: #fff;
+}
+
+.ph-order-received__proof h2,
+.ph-order-received__section-title {
+	font-size: 1.25rem;
+	margin: 0 0 10px;
+}
+
+.ph-order-received__proof p {
+	margin: 0 0 16px;
+	line-height: 1.55;
+	color: #3a3f48;
+}
+
+.ph-order-received__proof-form {
+	display: grid;
+	gap: 10px;
+	max-width: 420px;
+}
+
+.ph-order-received__proof-label {
+	font-weight: 600;
+	font-size: 0.92rem;
+}
+
+.ph-order-received__proof-input {
+	padding: 10px;
+	border: 1px solid #d5dbe3;
+	border-radius: 8px;
+	background: #f8f9fb;
+}
+
+.ph-order-received__proof-error {
+	margin: 0;
+	color: #8a1f1f;
+	font-size: 0.9rem;
+}
+
+.ph-order-received__proof-submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 8px;
+	background: #1d4a2a;
+	color: #fff;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.ph-order-received__proof-done {
+	margin: 0 0 28px;
+	padding: 12px 14px;
+	border-radius: 8px;
+	background: #eef3fb;
+	border: 1px solid #d3dceb;
+	color: #2c3d55;
+}

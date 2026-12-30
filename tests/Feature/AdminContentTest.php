@@ -55,7 +55,7 @@ class AdminContentTest extends TestCase
             ->assertSee('Riepilogo ordine', false)
             ->assertSee('Pagamento personalizzato.', false)
             ->assertDontSee('alert(1)', false)
-            ->assertDontSee('Nuovo Titolare', false)
+            ->assertSee('Nuovo Titolare', false)
             ->assertDontSee('IT09Q3608105138217896017932', false);
 
         $this->post(route('admin.update'), [

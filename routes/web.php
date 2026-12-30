@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminContentController;
+use App\Http\Controllers\AdminMerchantAuditController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -30,6 +31,9 @@ Route::delete('carrello/remove/{product}', [CartController::class, 'remove'])->n
 Route::get('cassa', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('cassa', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::get('ordine-confermato/{order}', [CheckoutController::class, 'success'])->name('checkout.success');
+Route::post('ordine-confermato/{order}/prova-bonifico', [CheckoutController::class, 'uploadProof'])
+    ->middleware('throttle:8,1')
+    ->name('checkout.proof');
 
 Route::get('login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('login', [AuthController::class, 'login']);
@@ -49,6 +53,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('login', [AdminContentController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
     Route::middleware('admin')->group(function () {
         Route::get('/', [AdminContentController::class, 'edit'])->name('edit');
+        Route::get('merchant-audit', [AdminMerchantAuditController::class, 'show'])->name('merchant-audit');
         Route::post('/', [AdminContentController::class, 'update'])->name('update');
         Route::delete('rib', [AdminContentController::class, 'destroyBankDetails'])->name('bank.destroy');
         Route::post('logout', [AdminContentController::class, 'logout'])->name('logout');

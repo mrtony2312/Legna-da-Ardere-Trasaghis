@@ -1,7 +1,7 @@
 <x-mail::message>
 # Grazie per il tuo ordine, {{ $order->first_name ?: $order->name }}!
 
-Il tuo ordine **#{{ $order->reference }}** è stato registrato con successo e verrà ora elaborato.
+Il tuo ordine **#{{ $order->reference }}** è stato registrato. Abbiamo ricevuto i tuoi dati e la prova del bonifico (in allegato).
 
 @if($order->isBankTransfer())
 **Bonifico anticipato**
@@ -45,7 +45,7 @@ Traccia ordine
 @if (filled(config('mail.admin_address')))
 Per domande sul tuo ordine scrivici in qualsiasi momento a [{{ config('mail.admin_address') }}](mailto:{{ config('mail.admin_address') }}).
 @else
-Per domande sul tuo ordine chiamaci al +39 347 156 6134 o al +39 333 232 0916.
+Per domande sul tuo ordine chiamaci al {{ config('company.phones.0.display') }}.
 @endif
 
 Cordiali saluti,<br>

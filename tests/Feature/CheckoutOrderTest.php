@@ -2,10 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Mail\NewOrderAdminNotification;
+use App\Mail\OrderConfirmation;
 use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class CheckoutOrderTest extends TestCase
@@ -46,17 +50,91 @@ class CheckoutOrderTest extends TestCase
 
         $response->assertRedirect(route('checkout.success', $order));
         $this->assertEmpty(session('cart', []));
+        Mail::assertNothingSent();
 
         $this->get(route('checkout.success', $order))
             ->assertOk()
             ->assertSee('Grazie. Il tuo ordine è stato ricevuto.', false)
             ->assertSee('Bonifico anticipato', false)
             ->assertSee('Paga direttamente sul nostro conto bancario.', false)
+            ->assertSee('Carica la prova del bonifico', false)
+            ->assertSee('Conferma l’ordine', false)
             ->assertSee('velocizzare la spedizione', false)
             ->assertSee('copia del bonifico', false)
             ->assertDontSee('Licari Alessia', false)
             ->assertDontSee('IT09Q3608105138217896017932', false)
             ->assertDontSee('PPAYITR1XXX', false);
+    }
+
+    public function test_guest_uploads_payment_proof_then_order_mails_are_sent(): void
+    {
+        Mail::fake();
+        Storage::fake('local');
+
+        $product = Product::factory()->create([
+            'price' => 80.50,
+            'regular_price' => 80.50,
+            'in_stock' => true,
+        ]);
+
+        $this->withSession(['cart' => [$product->id => 1]])
+            ->post(route('checkout.store'), [
+                'email' => 'cliente@example.com',
+                'first_name' => 'Mario',
+                'last_name' => 'Rossi',
+                'country' => 'IT',
+                'address' => 'Via Roma 1',
+                'postal_code' => '10121',
+                'city' => 'Torino',
+                'state' => 'TO',
+                'phone' => '+393331112233',
+                'payment_method' => 'bonifico',
+            ])
+            ->assertRedirect();
+
+        $order = Order::query()->first();
+        $this->assertNotNull($order);
+
+        $proof = UploadedFile::fake()->create('ricevuta-bonifico.pdf', 80, 'application/pdf');
+
+        $this->post(route('checkout.proof', $order), [
+            'payment_proof' => $proof,
+        ])->assertRedirect(route('checkout.success', $order));
+
+        $order->refresh();
+        $this->assertTrue($order->hasPaymentProof());
+        $this->assertSame('processing', $order->status);
+        $this->assertSame('ricevuta-bonifico.pdf', $order->payment_proof_original_name);
+        Storage::disk('local')->assertExists($order->payment_proof_path);
+
+        Mail::assertSent(OrderConfirmation::class, function (OrderConfirmation $mail) use ($order): bool {
+            return $mail->order->is($order) && $mail->hasTo('cliente@example.com');
+        });
+        Mail::assertSent(NewOrderAdminNotification::class, function (NewOrderAdminNotification $mail) use ($order): bool {
+            return $mail->order->is($order);
+        });
+
+        $sent = Mail::sent(OrderConfirmation::class)->first();
+        $this->assertNotEmpty($sent->attachments());
+
+        $this->get(route('checkout.success', $order))
+            ->assertOk()
+            ->assertSee('Abbiamo già ricevuto la tua prova di bonifico', false)
+            ->assertDontSee('Carica la prova del bonifico', false);
+    }
+
+    public function test_stranger_cannot_upload_payment_proof_for_another_order(): void
+    {
+        Storage::fake('local');
+
+        $order = Order::factory()->create();
+        $proof = UploadedFile::fake()->image('bonifico.jpg');
+
+        $this->post(route('checkout.proof', $order), [
+            'payment_proof' => $proof,
+        ])->assertForbidden();
+
+        $this->assertFalse($order->fresh()->hasPaymentProof());
     }
 
     public function test_checkout_page_is_compact_on_mobile_markup(): void

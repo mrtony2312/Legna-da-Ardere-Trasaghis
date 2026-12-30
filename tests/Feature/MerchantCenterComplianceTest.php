@@ -53,6 +53,7 @@ class MerchantCenterComplianceTest extends TestCase
         $product = Product::factory()->create([
             'slug' => 'esaurito-pellet',
             'in_stock' => false,
+            'stock_quantity' => 0,
         ]);
 
         $this->get(route('product', $product->slug))
@@ -181,11 +182,13 @@ class MerchantCenterComplianceTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC', false)
-            ->assertSee('+39 347 156 6134', false)
-            ->assertSee('+39 333 232 0916', false)
+            ->assertSee('+39 377 396 6936', false)
+            ->assertDontSee('+39 347 156 6134', false)
+            ->assertDontSee('+39 333 232 0916', false)
+            ->assertSee('wa.me/393773966936', false)
             ->assertSee('03162980308', false)
             ->assertSee('contatto@legnatrasaghis.it', false)
-            ->assertDontSee('+39 377 396 6936', false)
+            ->assertDontSee('legnatrasaghis@pec.it', false)
             ->assertSee('/spedizione-e-consegna', false)
             ->assertDontSee('Unsere Richtlinien', false)
             ->assertDontSee('Garanzia sul prezzo', false);
@@ -194,7 +197,24 @@ class MerchantCenterComplianceTest extends TestCase
             ->assertOk()
             ->assertSee('LEGNA DA ARDERE TRASAGHIS DI FORGIARINI ALEX E MICHELE SNC', false)
             ->assertSee('WhatsApp', false)
+            ->assertSee('+39 377 396 6936', false)
+            ->assertSee('wa.me/393773966936', false)
+            ->assertSee('contatto@legnatrasaghis.it', false)
+            ->assertDontSee('legnatrasaghis@pec.it', false)
             ->assertDontSee('da confermare', false);
+
+        $this->get('/privacy')
+            ->assertOk()
+            ->assertSee('legna-da-ardere-trasaghis-session', false)
+            ->assertSee('XSRF-TOKEN', false)
+            ->assertSee('cookie tecnici', false)
+            ->assertSee('Non usa cookie di profilazione', false);
+
+        $this->get('/note-legali')
+            ->assertOk()
+            ->assertSee('contatto@legnatrasaghis.it', false)
+            ->assertDontSee('legnatrasaghis@pec.it', false)
+            ->assertDontSee('visura camerale', false);
 
         $this->get('/contact')->assertRedirect('/contattaci');
     }

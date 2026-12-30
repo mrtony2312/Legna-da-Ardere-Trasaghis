@@ -51,7 +51,7 @@ class OrderTrackingTest extends TestCase
     public function test_contact_and_help_center_pages_render(): void
     {
         $this->get(route('help-center'))->assertOk()->assertSee('Come possiamo aiutarti?', false);
-        $this->get(route('contact'))->assertOk()->assertSee('Contattaci', false)->assertSee('+39 347 156 6134', false)->assertSee('+39 333 232 0916', false);
+        $this->get(route('contact'))->assertOk()->assertSee('Contattaci', false)->assertSee('+39 377 396 6936', false)->assertDontSee('+39 347 156 6134', false)->assertDontSee('+39 333 232 0916', false)->assertSee('wa.me/393773966936', false);
         $this->get(route('login'))->assertOk()->assertSee('Accedi', false);
     }
 }

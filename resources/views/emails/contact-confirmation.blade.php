@@ -16,7 +16,7 @@ abbiamo ricevuto il tuo messaggio e ti risponderemo il prima possibile.
 @if (filled(config('mail.admin_address')))
 Per questioni urgenti puoi scriverci a [{{ config('mail.admin_address') }}](mailto:{{ config('mail.admin_address') }}).
 @else
-Per questioni urgenti puoi chiamarci al +39 347 156 6134 o al +39 333 232 0916.
+Per questioni urgenti puoi chiamarci al {{ config('company.phones.0.display') }}.
 @endif
 
 <x-mail::button :url="route('shop')" color="primary">

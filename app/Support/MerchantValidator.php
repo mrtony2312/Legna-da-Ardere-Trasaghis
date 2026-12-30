@@ -71,6 +71,23 @@ class MerchantValidator
 
         if ($listing->imageUrl() === null) {
             $issues[] = $this->issue($listing, 'image', '', 'HTTPS product image', 'CRITICAL', 'No usable product image for the feed.', 'Add a real product image file under public/.');
+        } else {
+            $relative = ltrim(str_replace('\\', '/', (string) $product->image), '/');
+            $localImage = $relative !== '' ? public_path($relative) : '';
+            if ($localImage !== '' && is_file($localImage)) {
+                $size = @getimagesize($localImage);
+                if (is_array($size) && ($size[0] < 500 || $size[1] < 500)) {
+                    $issues[] = $this->issue(
+                        $listing,
+                        'image_link',
+                        $size[0].'x'.$size[1],
+                        'at least 500x500 before 31 January 2027',
+                        'WARNING',
+                        'Primary image is below the upcoming Merchant Center minimum.',
+                        'Replace it with a real product photo of at least 500x500 pixels. Do not upscale a small image.'
+                    );
+                }
+            }
         }
 
         if (trim($listing->title()) === '') {

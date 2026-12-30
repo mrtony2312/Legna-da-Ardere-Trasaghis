@@ -17,16 +17,21 @@
 	<div class="woocommerce-product-details__short-description">
 		<p>{{ \Illuminate\Support\Str::limit($product->short_description, 220) }}</p>
 	</div>
+	<p class="stock {{ $product->isAvailable() ? 'in-stock' : 'out-of-stock' }}">{{ $product->stockLabel() }}</p>
+	@if ($product->isAvailable())
 	<form class="cart ajax-cart-form ph-product-cart" action="{{ route('cart.add', $product) }}" method="post">
 		@csrf
 		<div class="quantity motta-qty-stepper">
 			<button type="button" class="qty-btn qty-btn--minus" aria-label="Diminuisci quantità">&minus;</button>
-			<input type="number" name="quantity" value="1" min="1" class="input-text qty text" inputmode="numeric">
+			<input type="number" name="quantity" value="1" min="1" max="{{ $product->availableQuantity() }}" class="input-text qty text" inputmode="numeric">
 			<button type="button" class="qty-btn qty-btn--plus" aria-label="Aumenta quantità">&plus;</button>
 		</div>
 		<button type="submit" class="single_add_to_cart_button button alt motta-button">
 			<span class="add-to-cart-text">Aggiungi al carrello</span>
 		</button>
 	</form>
+	@else
+	<p class="stock out-of-stock">Questo articolo non è attualmente disponibile all’acquisto.</p>
+	@endif
 	<a href="{{ route('product', $product->slug) }}" class="motta-button motta-button--text motta-button--full-details">Vedi tutti i dettagli</a>
 </div>

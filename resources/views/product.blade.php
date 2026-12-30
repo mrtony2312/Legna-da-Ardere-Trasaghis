@@ -20,7 +20,7 @@
 	<span class="motta-button__text ">Stampa</span>
 </a></div></div>
 					
-			<div class="woocommerce-notices-wrapper"></div><div id="product-{{ $product->id }}" class="has-buy-now layout-1 product type-product post-{{ $product->id }} status-publish {{ $product->in_stock ? 'instock' : 'outofstock' }} {{ $product->category ? 'product_cat-'.$product->category->slug : '' }} has-post-thumbnail {{ $product->isOnSale() ? 'sale' : '' }} shipping-taxable purchasable product-type-simple">
+			<div class="woocommerce-notices-wrapper"></div><div id="product-{{ $product->id }}" class="has-buy-now layout-1 product type-product post-{{ $product->id }} status-publish {{ $product->isAvailable() ? 'instock' : 'outofstock' }} {{ $product->category ? 'product_cat-'.$product->category->slug : '' }} has-post-thumbnail {{ $product->isOnSale() ? 'sale' : '' }} shipping-taxable purchasable product-type-simple">
 
 	<div class="product-header-compact"><div class="product-header-main">
 	<a href="{{ route('home') }}" class="motta-button  motta-button--text motta-button--history">
@@ -93,7 +93,10 @@
 <span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&euro;</span>{{ number_format($product->price, 2) }}</bdi></span>
 @endif
 </p>
-<p class="stock {{ $product->in_stock ? 'in-stock' : 'out-of-stock' }}">{{ $product->in_stock ? 'Disponibile' : 'Esaurito' }}</p>
+<p class="stock {{ $product->isAvailable() ? 'in-stock' : 'out-of-stock' }}">{{ $product->stockLabel() }}</p>
+@if (session('error'))
+<p class="stock out-of-stock" role="alert">{{ session('error') }}</p>
+@endif
 </div>
 @php($merchantListing = new \App\Support\MerchantListing($product))
 @php($energyClass = $merchantListing->energyEfficiencyClass())
@@ -116,12 +119,12 @@
 <p class="ph-energy-class">Classe di efficienza energetica: {{ $energyClass }}</p>
 @endif
 	
-	@if ($product->in_stock)
+	@if ($product->isAvailable())
 	<form class="cart ph-product-cart" action="{{ route('cart.add', $product) }}" method="post">
 @csrf
 <div class="quantity motta-qty-stepper">
 	<button type="button" class="qty-btn qty-btn--minus" aria-label="Diminuisci quantità">&minus;</button>
-	<input type="number" name="quantity" value="1" min="1" class="input-text qty text" inputmode="numeric">
+	<input type="number" name="quantity" value="1" min="1" max="{{ $product->availableQuantity() }}" class="input-text qty text" inputmode="numeric">
 	<button type="button" class="qty-btn qty-btn--plus" aria-label="Aumenta quantità">&plus;</button>
 </div>
 <button type="submit" name="add-to-cart" value="{{ $product->id }}" class="single_add_to_cart_button button alt motta-button">

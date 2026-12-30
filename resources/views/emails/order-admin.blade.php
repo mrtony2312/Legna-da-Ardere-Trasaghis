@@ -1,7 +1,7 @@
 <x-mail::message>
 # Nuovo ordine #{{ $order->reference }}
 
-Un nuovo ordine è stato appena effettuato su **Legna da Ardere Trasaghis**.
+Un nuovo ordine è stato appena effettuato su **Legna da Ardere Trasaghis**. I dati del cliente e la prova del bonifico sono in allegato.
 
 <x-mail::panel>
 **Cliente:** {{ $order->name }} ([{{ $order->email }}](mailto:{{ $order->email }}))  

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Mail\Mailables\Attachment;
 
 class Order extends Model
 {
@@ -17,6 +18,12 @@ class Order extends Model
         'user_id', 'reference', 'name', 'first_name', 'last_name', 'company',
         'email', 'phone', 'country', 'address', 'address_2', 'city', 'state',
         'postal_code', 'notes', 'payment_method', 'total', 'status',
+        'payment_proof_path', 'payment_proof_original_name', 'payment_proof_uploaded_at',
+    ];
+
+    protected $casts = [
+        'total' => 'decimal:2',
+        'payment_proof_uploaded_at' => 'datetime',
     ];
 
     public function user(): BelongsTo
@@ -64,5 +71,22 @@ class Order extends Model
     public function isBankTransfer(): bool
     {
         return in_array($this->payment_method, ['bonifico', 'vorkasse'], true);
+    }
+
+    public function hasPaymentProof(): bool
+    {
+        return filled($this->payment_proof_path);
+    }
+
+    public function paymentProofAttachment(): ?Attachment
+    {
+        if (! $this->hasPaymentProof()) {
+            return null;
+        }
+
+        $name = $this->payment_proof_original_name ?: basename((string) $this->payment_proof_path);
+
+        return Attachment::fromStorageDisk('local', $this->payment_proof_path)
+            ->as($name);
     }
 }
