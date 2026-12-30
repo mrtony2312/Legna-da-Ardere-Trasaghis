@@ -50,11 +50,17 @@ class CheckoutOrderTest extends TestCase
 
         $response->assertRedirect(route('checkout.success', $order));
         $this->assertEmpty(session('cart', []));
-        Mail::assertNothingSent();
+        Mail::assertSent(OrderConfirmation::class, function (OrderConfirmation $mail) use ($order): bool {
+            return $mail->order->is($order) && $mail->hasTo('cliente@example.com') && $mail->attachments() === [];
+        });
+        Mail::assertSent(NewOrderAdminNotification::class, function (NewOrderAdminNotification $mail) use ($order): bool {
+            return $mail->order->is($order);
+        });
 
         $this->get(route('checkout.success', $order))
             ->assertOk()
             ->assertSee('Grazie. Il tuo ordine è stato ricevuto.', false)
+            ->assertSee('cliente@example.com', false)
             ->assertSee('Bonifico anticipato', false)
             ->assertSee('Paga direttamente sul nostro conto bancario.', false)
             ->assertSee('Carica la prova del bonifico', false)
@@ -111,15 +117,13 @@ class CheckoutOrderTest extends TestCase
         $this->assertSame('ricevuta-bonifico.pdf', $order->payment_proof_original_name);
         Storage::disk('local')->assertExists($order->payment_proof_path);
 
+        Mail::assertSent(OrderConfirmation::class, 2);
+        Mail::assertSent(NewOrderAdminNotification::class, 2);
         Mail::assertSent(OrderConfirmation::class, function (OrderConfirmation $mail) use ($order): bool {
-            return $mail->order->is($order) && $mail->hasTo('cliente@example.com');
+            return $mail->order->is($order)
+                && $mail->hasTo('cliente@example.com')
+                && $mail->attachments() !== [];
         });
-        Mail::assertSent(NewOrderAdminNotification::class, function (NewOrderAdminNotification $mail) use ($order): bool {
-            return $mail->order->is($order);
-        });
-
-        $sent = Mail::sent(OrderConfirmation::class)->first();
-        $this->assertNotEmpty($sent->attachments());
 
         $this->get(route('checkout.success', $order))
             ->assertOk()

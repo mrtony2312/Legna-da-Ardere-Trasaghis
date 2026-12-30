@@ -150,6 +150,7 @@ class CheckoutController extends Controller
         $order->load('items');
         session()->forget('cart');
         $this->rememberCheckoutOrder($order);
+        $this->sendOrderMails($order);
 
         return redirect()->route('checkout.success', $order);
     }

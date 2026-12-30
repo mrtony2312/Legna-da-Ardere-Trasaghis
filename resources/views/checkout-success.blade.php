@@ -20,7 +20,7 @@
 
 <div id="site-content" class="site-content">
 	<div class="container clearfix ph-order-received">
-		<p class="ph-order-received__thanks">Grazie. Il tuo ordine è stato ricevuto.</p>
+		<p class="ph-order-received__thanks">Grazie. Il tuo ordine è stato ricevuto. Ti abbiamo inviato una conferma a {{ $order->email }}.</p>
 
 		@if(session('success'))
 			<p class="ph-order-received__flash" role="status">{{ session('success') }}</p>
@@ -38,7 +38,7 @@
 			@elseif($canUploadProof ?? false)
 				<section class="ph-order-received__proof" aria-labelledby="payment-proof-title">
 					<h2 id="payment-proof-title">Carica la prova del bonifico</h2>
-					<p>Dopo il pagamento, importa la ricevuta in PDF oppure una foto dello scontrino e conferma l’ordine. Invieremo i tuoi dati e il file via e-mail.</p>
+					<p>Dopo il pagamento, importa la ricevuta in PDF oppure una foto dello scontrino. Ti invieremo di nuovo i dati con il file in allegato.</p>
 					<form method="POST" action="{{ route('checkout.proof', $order) }}" enctype="multipart/form-data" class="ph-order-received__proof-form">
 						@csrf
 						<label class="ph-order-received__proof-label" for="payment_proof">File (PDF, JPG, PNG o WebP, max 8 MB)</label>

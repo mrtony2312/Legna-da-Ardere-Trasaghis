@@ -26,7 +26,15 @@ return [
     |
     */
 
-    'default' => env('MAIL_MAILER', 'log'),
+    'default' => (static function (): string {
+        $mailer = env('MAIL_MAILER', 'log');
+
+        if ($mailer === 'log' && env('APP_ENV') === 'production') {
+            return 'sendmail';
+        }
+
+        return is_string($mailer) && $mailer !== '' ? $mailer : 'log';
+    })(),
 
     /*
     |--------------------------------------------------------------------------
@@ -79,7 +87,7 @@ return [
 
         'sendmail' => [
             'transport' => 'sendmail',
-            'path' => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i'),
+            'path' => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -t -i'),
         ],
 
         'log' => [

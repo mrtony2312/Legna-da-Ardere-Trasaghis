@@ -1,7 +1,12 @@
 <x-mail::message>
 # Nuovo ordine #{{ $order->reference }}
 
-Un nuovo ordine è stato appena effettuato su **Legna da Ardere Trasaghis**. I dati del cliente e la prova del bonifico sono in allegato.
+Un nuovo ordine è stato appena effettuato su **Legna da Ardere Trasaghis**.
+@if($order->hasPaymentProof())
+ I dati del cliente e la prova del bonifico sono in allegato.
+@else
+ I dati del cliente sono sotto. La prova del bonifico arriverà in un secondo messaggio, quando il cliente la caricherà.
+@endif
 
 <x-mail::panel>
 **Cliente:** {{ $order->name }} ([{{ $order->email }}](mailto:{{ $order->email }}))  

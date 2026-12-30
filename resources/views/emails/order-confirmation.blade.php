@@ -1,7 +1,12 @@
 <x-mail::message>
 # Grazie per il tuo ordine, {{ $order->first_name ?: $order->name }}!
 
-Il tuo ordine **#{{ $order->reference }}** è stato registrato. Abbiamo ricevuto i tuoi dati e la prova del bonifico (in allegato).
+Il tuo ordine **#{{ $order->reference }}** è stato registrato.
+@if($order->hasPaymentProof())
+ Abbiamo ricevuto i tuoi dati e la prova del bonifico (in allegato).
+@else
+ Ti confermiamo i dati dell’ordine. Dopo il bonifico, carica la ricevuta sulla pagina di conferma: te la invieremo in allegato.
+@endif
 
 @if($order->isBankTransfer())
 **Bonifico anticipato**
