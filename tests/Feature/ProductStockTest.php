@@ -25,6 +25,14 @@ class ProductStockTest extends TestCase
         }
     }
 
+    public function test_null_stock_quantity_is_treated_as_forty_units_when_in_stock(): void
+    {
+        $product = new Product(['in_stock' => true]);
+
+        $this->assertSame(40, $product->availableQuantity());
+        $this->assertTrue($product->isAvailable());
+    }
+
     public function test_product_page_shows_forty_available_units(): void
     {
         $product = Product::factory()->create([

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminCatalogSyncController;
 use App\Http\Controllers\AdminContentController;
 use App\Http\Controllers\AdminMerchantAuditController;
 use App\Http\Controllers\AuthController;
@@ -56,6 +57,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('merchant-audit', [AdminMerchantAuditController::class, 'show'])->name('merchant-audit');
         Route::post('/', [AdminContentController::class, 'update'])->name('update');
         Route::delete('rib', [AdminContentController::class, 'destroyBankDetails'])->name('bank.destroy');
+        Route::post('catalogo', [AdminCatalogSyncController::class, 'store'])->name('catalog.sync');
         Route::post('logout', [AdminContentController::class, 'logout'])->name('logout');
     });
 });

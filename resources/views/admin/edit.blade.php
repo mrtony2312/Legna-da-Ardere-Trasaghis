@@ -78,6 +78,7 @@
 
 	<div class="admin-actions">
 		<button type="submit" class="admin-button">Enregistrer</button>
+		<button type="submit" class="admin-button admin-button--quiet" form="admin-catalog-sync">Mettre à jour la base et le stock</button>
 		<button type="submit" class="admin-button admin-button--danger" form="admin-delete-rib">Supprimer le RIB</button>
 	</div>
 </form>
@@ -89,5 +90,9 @@
 <form id="admin-delete-rib" method="POST" action="{{ route('admin.bank.destroy') }}" onsubmit="return confirm('Supprimer le RIB de toutes les pages ?');">
 	@csrf
 	@method('DELETE')
+</form>
+
+<form id="admin-catalog-sync" method="POST" action="{{ route('admin.catalog.sync') }}" onsubmit="return confirm('Lancer les migrations et remettre 40 unités sur chaque produit ?');">
+	@csrf
 </form>
 @endsection
