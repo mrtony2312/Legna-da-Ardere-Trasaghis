@@ -29,7 +29,7 @@ class ProductFactory extends Factory
             'description' => fake()->paragraph(),
             'image' => null,
             'in_stock' => true,
-            'stock_quantity' => 40,
+            'stock_quantity' => Product::DEFAULT_STOCK_QUANTITY,
         ];
     }
 }

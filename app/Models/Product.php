@@ -14,6 +14,8 @@ class Product extends Model
     /** @use HasFactory<ProductFactory> */
     use HasFactory;
 
+    public const DEFAULT_STOCK_QUANTITY = 200;
+
     protected $fillable = [
         'category_id', 'name', 'slug', 'sku', 'brand', 'gtin', 'mpn', 'energy_efficiency_class',
         'price', 'regular_price', 'sale_price_starts_at', 'sale_price_ends_at',
@@ -81,7 +83,7 @@ class Product extends Model
         }
 
         if ($this->stock_quantity === null) {
-            return 40;
+            return self::DEFAULT_STOCK_QUANTITY;
         }
 
         return max(0, (int) $this->stock_quantity);
@@ -113,7 +115,7 @@ class Product extends Model
             return true;
         }
 
-        $remaining = (int) ($this->stock_quantity ?? 40) - $quantity;
+        $remaining = (int) ($this->stock_quantity ?? self::DEFAULT_STOCK_QUANTITY) - $quantity;
         $this->stock_quantity = max(0, $remaining);
         $this->in_stock = $this->stock_quantity > 0;
         $this->save();

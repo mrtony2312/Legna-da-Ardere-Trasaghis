@@ -17,7 +17,7 @@ class AdminCatalogSyncTest extends TestCase
             ->assertRedirect(route('admin.login'));
     }
 
-    public function test_admin_can_restore_forty_units_on_every_product(): void
+    public function test_admin_can_restore_default_stock_on_every_product(): void
     {
         $product = Product::factory()->create([
             'in_stock' => false,
@@ -33,6 +33,7 @@ class AdminCatalogSyncTest extends TestCase
 
         $product->refresh();
         $this->assertTrue($product->in_stock);
-        $this->assertSame(40, $product->stock_quantity);
+        $this->assertSame(Product::DEFAULT_STOCK_QUANTITY, $product->stock_quantity);
+        $this->assertNull($product->availability_override);
     }
 }

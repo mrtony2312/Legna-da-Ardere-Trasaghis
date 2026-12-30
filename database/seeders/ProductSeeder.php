@@ -67,8 +67,8 @@ class ProductSeeder extends Seeder
                 'description' => $p['description'],
                 'attributes' => $p['attributes'],
                 'image' => $p['images'][0] ?? null,
-                'stock_quantity' => (int) ($p['stock_quantity'] ?? 40),
-                'in_stock' => ($p['in_stock'] ?? true) && ((int) ($p['stock_quantity'] ?? 40)) > 0,
+                'stock_quantity' => (int) ($p['stock_quantity'] ?? Product::DEFAULT_STOCK_QUANTITY),
+                'in_stock' => ($p['in_stock'] ?? true) && ((int) ($p['stock_quantity'] ?? Product::DEFAULT_STOCK_QUANTITY)) > 0,
             ];
 
             $product = $this->upsertByIdOrSlug(Product::class, $p['id'] ?? null, $p['slug'], $attributes);

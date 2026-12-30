@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Order;
 use App\Models\Product;
+use Database\Seeders\ProductSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
@@ -12,7 +13,7 @@ class ProductStockTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_catalog_source_sets_forty_units_on_every_product(): void
+    public function test_catalog_source_keeps_every_product_in_stock(): void
     {
         $products = json_decode((string) file_get_contents(database_path('data/products.json')), true);
 
@@ -20,17 +21,33 @@ class ProductStockTest extends TestCase
         $this->assertCount(49, $products);
 
         foreach ($products as $product) {
-            $this->assertSame(40, $product['stock_quantity']);
+            $this->assertSame(Product::DEFAULT_STOCK_QUANTITY, $product['stock_quantity']);
             $this->assertTrue($product['in_stock']);
         }
     }
 
-    public function test_null_stock_quantity_is_treated_as_forty_units_when_in_stock(): void
+    public function test_null_stock_quantity_is_treated_as_default_units_when_in_stock(): void
     {
         $product = new Product(['in_stock' => true]);
 
-        $this->assertSame(40, $product->availableQuantity());
+        $this->assertSame(Product::DEFAULT_STOCK_QUANTITY, $product->availableQuantity());
         $this->assertTrue($product->isAvailable());
+    }
+
+    public function test_seeded_catalog_has_every_product_available_to_buy(): void
+    {
+        $this->seed(ProductSeeder::class);
+
+        $this->assertSame(49, Product::query()->count());
+        Product::query()->each(function (Product $product): void {
+            $this->assertTrue($product->isAvailable(), $product->slug);
+            $this->assertSame(Product::DEFAULT_STOCK_QUANTITY, $product->stock_quantity);
+        });
+
+        $this->get(route('shop'))
+            ->assertOk()
+            ->assertDontSee('Esaurito', false)
+            ->assertSee('Aggiungi al carrello', false);
     }
 
     public function test_product_page_shows_forty_available_units(): void

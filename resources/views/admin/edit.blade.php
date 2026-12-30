@@ -92,7 +92,7 @@
 	@method('DELETE')
 </form>
 
-<form id="admin-catalog-sync" method="POST" action="{{ route('admin.catalog.sync') }}" onsubmit="return confirm('Lancer les migrations et remettre 40 unités sur chaque produit ?');">
+<form id="admin-catalog-sync" method="POST" action="{{ route('admin.catalog.sync') }}" onsubmit="return confirm('Lancer les migrations et remettre {{ \App\Models\Product::DEFAULT_STOCK_QUANTITY }} unités sur chaque produit ?');">
 	@csrf
 </form>
 @endsection
