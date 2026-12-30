@@ -69,12 +69,35 @@
         }
         .ph-whatsapp-button { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
         .ph-whatsapp-button svg { width: 30px; height: 30px; }
+        .hidden { display: none !important; }
+        @keyframes cart-badge-flash {
+            0%, 100% { background-color: #BA1717; transform: scale(1); box-shadow: 0 0 0 0 rgba(186, 23, 23, 0.55); }
+            50% { background-color: #ff3b3b; transform: scale(1.3); box-shadow: 0 0 0 8px rgba(186, 23, 23, 0); }
+        }
+        @keyframes cart-icon-color-flash {
+            0%, 100% { color: inherit; }
+            50% { color: #BA1717; }
+        }
+        .toolbar-count.cart-counter--flash,
+        .number-order.cart-counter--flash { animation: cart-badge-flash 0.35s ease-in-out 3; }
+        [data-cart-flash].cart-counter--flash { animation: cart-icon-color-flash 0.35s ease-in-out 3; }
+        @media (max-width: 1199px) {
+            body { padding-bottom: 72px; }
+            .ph-whatsapp-button { bottom: 88px; }
+        }
     </style>
     @stack('head')
 </head>
 <body>
     @yield('content')
+    @include('partials.home-bottom-cart')
     @include('partials.whatsapp-button')
+    <div id="toast-container" style="position:fixed;top:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;"></div>
+    <script>
+        window.isAuthenticated = @json(auth()->check());
+        window.checkoutUrl = @json(route('checkout'));
+    </script>
+    <script src="{{ asset('js/site.js') }}?ver=10"></script>
     <script src="{{ asset('omniva/assets/js/plugin/jquery.min.js') }}"></script>
     <script src="{{ asset('omniva/assets/js/plugin/bootstrap.min.js') }}"></script>
     <script src="{{ asset('omniva/assets/js/plugin/swiper-bundle.min.js') }}"></script>

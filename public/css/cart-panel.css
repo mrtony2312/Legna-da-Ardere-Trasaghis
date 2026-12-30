@@ -417,3 +417,47 @@ body.offscreen-panel-open {
 	color: #7c818b;
 	margin: auto 0;
 }
+
+@keyframes cart-badge-flash {
+	0%,
+	100% {
+		background-color: #ff311c;
+		transform: scale(1);
+		box-shadow: 0 0 0 0 rgba(255, 49, 28, 0.55);
+	}
+	50% {
+		background-color: #ff6b5b;
+		transform: scale(1.28);
+		box-shadow: 0 0 0 8px rgba(255, 49, 28, 0);
+	}
+}
+
+.header-cart__counter,
+#motta-mobile-navigation-bar .cart-counter {
+	background-color: #ff311c;
+	color: #fff;
+}
+
+.header-cart__counter.cart-counter--flash,
+#motta-mobile-navigation-bar .cart-counter.cart-counter--flash,
+.toolbar-count.cart-counter--flash,
+.number-order.cart-counter--flash {
+	animation: cart-badge-flash 0.35s ease-in-out 3;
+}
+
+@keyframes cart-icon-color-flash {
+	0%,
+	100% {
+		color: inherit;
+		filter: none;
+	}
+	50% {
+		color: #ff311c;
+		filter: drop-shadow(0 0 6px rgba(255, 49, 28, 0.8));
+	}
+}
+
+#motta-mobile-navigation-bar .cart-icon.cart-counter--flash,
+[data-cart-flash].cart-counter--flash {
+	animation: cart-icon-color-flash 0.35s ease-in-out 3;
+}

@@ -516,7 +516,7 @@
     <link rel='stylesheet' id='swiper-css'
         href='/wp-content/plugins/elementor/assets/lib/swiper/v8/css/swiper.min.css?ver=8.4.5' media='all' />
     <link rel='stylesheet' id='motta-css' href='/wp-content/themes/motta/style.css?ver=20250115' media='all' />
-    <link rel='stylesheet' id='cart-panel-css' href="{{ asset('css/cart-panel.css') }}?ver=3" media='all' />
+    <link rel='stylesheet' id='cart-panel-css' href="{{ asset('css/cart-panel.css') }}?ver=4" media='all' />
     <link rel='stylesheet' id='catalog-css' href="{{ asset('css/catalog.css') }}?ver=7" media='all' />
     <link rel='stylesheet' id='checkout-css' href="{{ asset('css/checkout.css') }}?ver=4" media='all' />
     <link rel='stylesheet' id='pages-css' href="{{ asset('css/pages.css') }}?ver=7" media='all' />
@@ -2247,7 +2247,7 @@
         </svg></span> <em>Negozio</em>
 </a>
 
-<a href="/carrello/" class="motta-mobile-navigation-bar__icon cart-icon" data-toggle="off-canvas"
+<a href="/carrello/" class="motta-mobile-navigation-bar__icon cart-icon" data-cart-flash data-toggle="off-canvas"
     data-target="cart-panel">
     <span>
         <span class="motta-svg-icon motta-svg-icon--cart-trolley"><svg width="24" height="24"
@@ -2261,7 +2261,9 @@
                 <path
                     d="M14.4 26.4c0 1.325-1.075 2.4-2.4 2.4s-2.4-1.075-2.4-2.4c0-1.325 1.075-2.4 2.4-2.4s2.4 1.075 2.4 2.4z">
                 </path>
-            </svg></span> <span class="counter cart-counter hidden">0</span>
+            </svg></span> <span
+            class="counter cart-counter header-cart__counter {{ ($cartCount ?? collect(session('cart', []))->sum()) > 0 ? '' : 'hidden' }}"
+            data-cart-counter>{{ $cartCount ?? collect(session('cart', []))->sum() }}</span>
     </span>
     <em>Carrello</em>
 </a>
@@ -3151,7 +3153,7 @@ style="position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-directi
     window.isAuthenticated = @json(auth()->check());
     window.checkoutUrl = @json(route('checkout'));
 </script>
-<script src="{{ asset('js/site.js') }}?ver=9"></script>
+<script src="{{ asset('js/site.js') }}?ver=10"></script>
 @stack('scripts')
 </body>
 

@@ -73,14 +73,39 @@
     });
 
     /* ---------- AJAX add-to-cart / remove-from-cart ---------- */
+    function displayedCartCount() {
+        var el = document.querySelector('[data-cart-counter]');
+        return el ? parseInt(el.textContent, 10) || 0 : 0;
+    }
+
+    function flashCartBadges() {
+        qsa('[data-cart-counter], [data-cart-flash]').forEach(function (el) {
+            el.classList.remove('cart-counter--flash');
+            void el.offsetWidth;
+            el.classList.add('cart-counter--flash');
+            window.setTimeout(function () {
+                el.classList.remove('cart-counter--flash');
+            }, 1400);
+        });
+    }
+
     function updateCartCount(count) {
+        var previous = displayedCartCount();
         qsa('[data-cart-counter]').forEach(function (el) {
             el.textContent = count;
             el.classList.toggle('hidden', count <= 0);
+            el.hidden = count <= 0;
+            el.style.display = count <= 0 ? 'none' : '';
         });
         qsa('[data-cart-counter-paren]').forEach(function (el) {
             el.textContent = '(' + count + ')';
         });
+        qsa('[data-cart-link]').forEach(function (el) {
+            el.classList.toggle('has-number', count > 0);
+        });
+        if (count > previous) {
+            flashCartBadges();
+        }
     }
 
     function updateMiniCart(html) {

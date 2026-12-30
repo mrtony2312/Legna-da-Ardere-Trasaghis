@@ -99,9 +99,9 @@
                                 <a href="{{ route('wishlist') }}" class="nav-icon-item link" aria-label="Lista desideri"><i class="icon icon-HearchStroke"></i></a>
                             </li>
                             <li>
-                                <a href="{{ route('cart') }}" class="nav-icon-item link {{ $homeCartCount > 0 ? 'has-number' : '' }}" aria-label="Carrello">
+                                <a href="{{ route('cart') }}" class="nav-icon-item link {{ $homeCartCount > 0 ? 'has-number' : '' }}" data-cart-link data-cart-flash aria-label="Carrello">
                                     <i class="icon icon-ShoppingBag"></i>
-                                    @if($homeCartCount > 0)<span class="number-order">{{ $homeCartCount }}</span>@endif
+                                    <span class="number-order {{ $homeCartCount > 0 ? '' : 'hidden' }}" data-cart-counter>{{ $homeCartCount }}</span>
                                 </a>
                             </li>
                         </ul>
